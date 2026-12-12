@@ -1,0 +1,32 @@
+schema: roomfir.xo_measurement/1
+id: M0001
+side: right
+state: S0002
+session: SE0001
+taken: 2026-12-12T22:54:39Z
+kind: summed
+active_ways:
+- woofer
+- tweeter
+inactive_handling: disconnected
+effective_polarity:
+  tweeter: normal
+  woofer: normal
+position: P1
+drive:
+  vrms: 2.83
+timing:
+  reference: none
+sweep:
+  start_hz: 30.029296875
+  end_hz: 19938.90815275975
+source:
+  file: raw/6008a78a80d83a791f15ceb8f0c4bc0fef8fffaee9e2506533ec6e9a6116626c.mdat
+  sha256: 6008a78a80d83a791f15ceb8f0c4bc0fef8fffaee9e2506533ec6e9a6116626c
+  rew_index: 0
+  original_name: R both
+  format: mdat
+mic:
+  cal: embedded
+warnings:
+- no LCR value (measured) on 5 part(s) [tweeter.T_R1.R, tweeter.T_HP.C1, tweeter.T_HP.L1, tweeter.T_R2.R, woofer.W_LP.L1]; nominal ± tolerance used, impedance fit widened (D10)

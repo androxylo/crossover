@@ -15,3 +15,33 @@ object_id: SE0001
 summary: started session SE0001 (right, pos=P1)
 roomfir_version: 0.1.0
 roomfir_commit: 5906ff81669e
+
+---
+timestamp: 2026-12-12T22:54:39Z
+action: measurement_added
+actor: mcp
+side: right
+object_id: M0001
+summary: imported M0001 (Summed, side=right, ways=["woofer", "tweeter"]) from R both
+roomfir_version: 0.1.0
+roomfir_commit: 5906ff81669e
+
+---
+timestamp: 2026-12-12T22:54:39Z
+action: measurement_added
+actor: mcp
+side: right
+object_id: M0002
+summary: imported M0002 (DriverSolo, side=right, ways=["tweeter"]) from R tweeter
+roomfir_version: 0.1.0
+roomfir_commit: 5906ff81669e
+
+---
+timestamp: 2026-12-12T22:54:39Z
+action: measurement_added
+actor: mcp
+side: right
+object_id: M0003
+summary: imported M0003 (DriverSolo, side=right, ways=["woofer"]) from R woofer
+roomfir_version: 0.1.0
+roomfir_commit: 5906ff81669e
