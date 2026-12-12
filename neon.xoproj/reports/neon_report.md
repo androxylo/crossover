@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (3 states, 7 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0003"); champion L=None R=None.
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (3 states, 8 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0003"); champion L=None R=None.
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0003` (Add 8R shunt across tweeter (forms 4.3R/8R L-pad after HP))
-- **States:** 3 | **Measurements:** 7 | **Stale digests:** 0
+- **States:** 3 | **Measurements:** 8 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -51,8 +51,10 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Expected:** level_mean_db Down @ 6000–10000 Hz (-2.4 dB)
 - **Measurements:**
   - `M0007` (`DriverSolo`, ways `[tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 800–12000 Hz (SNR 68.2 dB), gated SNR 81.5 dB
+  - `M0008` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 69.6 dB), gated SNR 76.5 dB
 - **Bench notes & impressions:**
   - `N0004` (2026-12-12): Captured right tweeter solo M0007 on S0003 (1.2R -&gt; 10.1uF/0.13mH HP -&gt; 4.3R series + 8R shunt L-pad, normal polarity, UMIK-1 0 deg cal 7211809.txt at P1, D11 &gt;= 800 Hz floor). Two-pass capture: Pass 1 62.1 dB SNR / 0.035% THD, Pass 2 68.2 dB SNR (align +0.022 samples, 1.08 dB RMS agreement), gated SNR 81.5 dB. Ref level dropped from -28.34 dB (naked M0006) to -34.13 dB (-5.79 dB, now within 1.85 dB of naked woofer M0005 -35.98 dB); acoustic f6_low = 2487 Hz. Acoustic-ratio impedance fit (M0006+M0007, 0.92 dB RMS) revealed the W6-2313 tweeter actually presents ~6.5-8.2 Ohm across 3-19 kHz (Re ~ 4.4 Ohm, fs ~ 886 Hz), explaining both the -5.79 dB attenuation (vs -7.28 dB into 3.6 Ohm) and the remaining underdamped HP hump near 4.26-5.08 kHz (filter sees ~7.9 Ohm vs Z0 = sqrt(0.13mH/10.1uF) = 3.59 Ohm).
+  - `N0005` (2026-12-12): Captured M0008 on S0003 with both drivers connected and tweeter inverted (Pass 1 61.0 dB SNR / 0.17% THD, Pass 2 69.6 dB SNR, gated SNR 76.5 dB, UMIK-1 0 deg cal 7211809.txt). Confirmed prediction: with S0003's 1st-order LP / 2nd-order HP, inverted tweeter sums constructively across 2.0-2.6 kHz (-32.6 dB @ 2560 Hz, filling the baseline -9 dB hole) with tweeter shelf now matching woofer passband (-34 to -36 dB across 7.8-12 kHz), leaving only the underdamped 4.3-5.0 kHz HP hump. What-if optimization against M0005/M0006 + fitted tweeter Z(f) found that upgrading to 2nd-order woofer LP (0.6mH / 10uF) + 3rd-order tweeter HP (4.7uF / 0.47mH / 10.1uF) + L-pad (removing 1.2R pre-filter resistor), NORMAL polarity, aligns acoustic phase at ~1.9 kHz for a -30.2 dB null (with existing 4.3R/8R L-pad) or -35.3 dB null @ 1908 Hz (with 4.7R/6.8R L-pad) while raising Z_min from 2.63 to 3.41 Ohm.
 
 ## Driver Characterization & Bench Notes
 
@@ -166,4 +168,7 @@ _No comparisons recorded yet._
 | `2026-12-12T23:33:53Z` | `digest_computed` | right | `M0007` | computed digest v1 for M0007 |
 | `2026-12-12T23:34:05Z` | `impedance_estimated` | right | `tweeter` | Impedance estimate for right tweeter: Re=4.38 Ohm, fs=885.7 Hz, Qms=1.60, Le=0.02 mH, R2=3.7 Ohm \|\| L2=0.11 mH (fit RMS=0.92 dB from 180 obs across 3 measurement(s)). |
 | `2026-12-12T23:34:25Z` | `note_added` | right | `N0004` | added note N0004 |
+| `2026-12-12T23:42:29Z` | `measurement_captured` | right | `M0008` | captured M0008 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-12T23:42:29Z` | `digest_computed` | right | `M0008` | computed digest v1 for M0008 |
+| `2026-12-12T23:44:07Z` | `note_added` | right | `N0005` | added note N0005 |
 
