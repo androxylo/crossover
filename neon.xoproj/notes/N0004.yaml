@@ -1,0 +1,7 @@
+id: N0004
+created: 2026-12-12T23:34:25Z
+author: cli
+side: right
+state_id: S0003
+measurement_id: M0007
+text: 'Captured right tweeter solo M0007 on S0003 (1.2R -> 10.1uF/0.13mH HP -> 4.3R series + 8R shunt L-pad, normal polarity, UMIK-1 0 deg cal 7211809.txt at P1, D11 >= 800 Hz floor). Two-pass capture: Pass 1 62.1 dB SNR / 0.035% THD, Pass 2 68.2 dB SNR (align +0.022 samples, 1.08 dB RMS agreement), gated SNR 81.5 dB. Ref level dropped from -28.34 dB (naked M0006) to -34.13 dB (-5.79 dB, now within 1.85 dB of naked woofer M0005 -35.98 dB); acoustic f6_low = 2487 Hz. Acoustic-ratio impedance fit (M0006+M0007, 0.92 dB RMS) revealed the W6-2313 tweeter actually presents ~6.5-8.2 Ohm across 3-19 kHz (Re ~ 4.4 Ohm, fs ~ 886 Hz), explaining both the -5.79 dB attenuation (vs -7.28 dB into 3.6 Ohm) and the remaining underdamped HP hump near 4.26-5.08 kHz (filter sees ~7.9 Ohm vs Z0 = sqrt(0.13mH/10.1uF) = 3.59 Ohm).'

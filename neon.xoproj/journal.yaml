@@ -235,3 +235,13 @@ object_id: tweeter
 summary: 'Impedance estimate for right tweeter: Re=4.38 Ohm, fs=885.7 Hz, Qms=1.60, Le=0.02 mH, R2=3.7 Ohm || L2=0.11 mH (fit RMS=0.92 dB from 180 obs across 3 measurement(s)).'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:34:25Z
+action: note_added
+actor: cli
+side: right
+object_id: N0004
+summary: added note N0004
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
