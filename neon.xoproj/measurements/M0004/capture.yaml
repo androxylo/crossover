@@ -1,0 +1,20 @@
+schema: roomfir.xo_capture/1
+measurement_id: M0004
+started_utc: 2026-12-12T23:03:31Z
+finished_utc: 2026-12-12T23:03:36Z
+dac_device: Speakers (3- Gungnir 2 Unison 384)
+mic_device: Microphone (UMIK-1)
+playback_rate_hz: 48000
+capture_rate_hz: 48000
+sweep_start_hz: 20.0
+sweep_end_hz: 20000.0
+sweep_duration_s: 2.0
+sweep_level_dbfs: -12.0
+playback_gain_db: -3.0
+tweeter_floor_clamped: false
+clipped_samples: 0
+snr_db: 8.607800560285055
+full_recording_file: raw/59213a6fc0712871634043ba2b53840599acbfbb914f1a9db60dc38cb06227db.wav
+full_recording_sha256: 59213a6fc0712871634043ba2b53840599acbfbb914f1a9db60dc38cb06227db
+log:
+- 'peak-aligned deconvolution (no timing ref): lag=1207.10 ms, snr=8.6 dB'

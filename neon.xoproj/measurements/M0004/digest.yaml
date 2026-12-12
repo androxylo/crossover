@@ -1,0 +1,206 @@
+schema: roomfir.xo_digest/1
+measurement: M0004
+side: right
+kind: driver_naked
+state: null
+effective_polarity:
+  woofer: normal
+analyzer:
+  roomfir: 0.1.0
+  roomfir_commit: 5906ff81669e
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+  source_sha256: 8c608b41ad93e5c5cdcc03894ebb2e7ed7ea14ee1010516d8c8c944cb334efdf
+quality:
+  snr_db: 54.9
+  clipped_samples: 0
+  timing: none
+  phase_comparable: false
+  cal_state: 7211809.txt
+  gate_ms: 4.5
+  gate_valid_above_hz: 333.3
+  confidence: medium
+  reasons:
+  - mic calibration state is Unknown
+facts:
+  ref_level_db: -35.75
+  bandwidth:
+    f6_low_hz: null
+    f6_high_hz: 4496.0
+    note: LF below gate/floor validity (333 Hz)
+  features:
+  - type: peak
+    f_hz: 11715.0
+    magnitude_db: 19.9
+    q: 8.4
+  - type: peak
+    f_hz: 2809.0
+    magnitude_db: 16.4
+    q: 4.3
+  - type: peak
+    f_hz: 4020.0
+    magnitude_db: 16.3
+    q: 7.6
+  - type: peak
+    f_hz: 2115.0
+    magnitude_db: 13.4
+    q: 0.8
+  - type: dip
+    f_hz: 9429.0
+    magnitude_db: -13.3
+    q: 40.0
+  - type: peak
+    f_hz: 1160.0
+    magnitude_db: 11.1
+    q: 1.4
+  - type: peak
+    f_hz: 1511.0
+    magnitude_db: 10.8
+    q: 0.3
+  - type: peak
+    f_hz: 7646.0
+    magnitude_db: 9.6
+    q: 8.7
+  - type: peak
+    f_hz: 5148.0
+    magnitude_db: 9.4
+    q: 1.0
+  - type: peak
+    f_hz: 5912.0
+    magnitude_db: 7.9
+    q: 1.1
+  - type: peak
+    f_hz: 15566.0
+    magnitude_db: 4.7
+    q: 40.0
+  resonances:
+  - f_hz: 9527.0
+    excess_db: 22.4
+    bandwidth_oct: 0.04
+  - f_hz: 19053.0
+    excess_db: 21.8
+    bandwidth_oct: 0.04
+  - f_hz: 187.5
+    excess_db: 13.8
+    bandwidth_oct: 0.19
+  - f_hz: 15343.0
+    excess_db: 13.5
+    bandwidth_oct: 0.04
+  - f_hz: 386.1
+    excess_db: 12.1
+    bandwidth_oct: 0.08
+  - f_hz: 1918.0
+    excess_db: 10.5
+    bandwidth_oct: 0.13
+  - f_hz: 472.6
+    excess_db: 10.1
+    bandwidth_oct: 0.1
+  - f_hz: 6358.0
+    excess_db: 9.6
+    bandwidth_oct: 0.1
+  phase:
+    excess_gd_ms_by_band:
+      B2: 0.06
+      B3: -0.06
+      B4: -0.05
+      B5: -0.02
+    phase_ref: own_peak
+  naked:
+    driver: woofer
+    breakup_peaks:
+    - type: peak
+      f_hz: 11715.0
+      magnitude_db: 19.9
+      q: 8.4
+    - type: peak
+      f_hz: 2809.0
+      magnitude_db: 16.4
+      q: 4.3
+    - type: peak
+      f_hz: 4020.0
+      magnitude_db: 16.3
+      q: 7.6
+    - type: peak
+      f_hz: 7646.0
+      magnitude_db: 9.6
+      q: 8.7
+    - type: peak
+      f_hz: 15566.0
+      magnitude_db: 4.7
+      q: 40.0
+    required_network_db:
+      B2: -0.3
+      B3: -5.3
+      B4: -17.0
+      B5: -33.0
+evaluation:
+  goals_sha: 62f3305f1e961ee6
+  band_plan_sha: 53a6304ae6456446
+  alignment_intent_sha: bcc9599b2cb5256c
+  summary: 'M0004 (DriverNaked, right): ref -35.8 dB; 11 detected feature(s).'
+  bands:
+  - id: B1
+    name: lf
+    range_hz:
+    - 20.0
+    - 200.0
+    verdict: not_applicable
+    metrics: {}
+    issues:
+    - LF below far-field gate validity; use nearfield/port measurement
+  - id: B2
+    name: woofer_passband
+    range_hz:
+    - 200.0
+    - 1500.0
+    verdict: not_applicable
+    metrics:
+      level_mean_db: 0.18
+      tilt_db_per_oct: 0.94
+      dev_rms_db: 1.35
+      max_dev_db:
+        value_db: 2.99
+        at_hz: 1140.0
+      within_tolerance_pct: 79.8
+  - id: B3
+    name: xo:X1
+    range_hz:
+    - 1500.0
+    - 6000.0
+    verdict: not_applicable
+    metrics:
+      level_mean_db: -2.97
+      tilt_db_per_oct: -5.61
+      dev_rms_db: 5.02
+      max_dev_db:
+        value_db: -12.72
+        at_hz: 5915.0
+      within_tolerance_pct: 40.6
+  - id: B4
+    name: tweeter_passband
+    range_hz:
+    - 6000.0
+    - 10000.0
+    verdict: not_applicable
+    metrics:
+      level_mean_db: -16.11
+      tilt_db_per_oct: -10.85
+      dev_rms_db: 16.38
+      max_dev_db:
+        value_db: -22.73
+        at_hz: 9390.0
+      within_tolerance_pct: 0.0
+  - id: B5
+    name: air
+    range_hz:
+    - 10000.0
+    - 20000.0
+    verdict: not_applicable
+    metrics:
+      level_mean_db: -21.01
+      tilt_db_per_oct: -28.9
+      dev_rms_db: 22.88
+      max_dev_db:
+        value_db: -35.25
+        at_hz: 19897.0
+      within_tolerance_pct: 0.0

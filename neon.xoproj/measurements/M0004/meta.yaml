@@ -1,0 +1,32 @@
+schema: roomfir.xo_measurement/1
+id: M0004
+side: right
+state: null
+session: SE0002
+taken: 2026-12-12T23:03:36Z
+kind: driver_naked
+active_ways:
+- woofer
+inactive_handling: disconnected
+effective_polarity:
+  woofer: normal
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 20.0
+  end_hz: 20000.0
+  length_s: 2.0
+mounting: in_cabinet
+source:
+  file: raw/8c608b41ad93e5c5cdcc03894ebb2e7ed7ea14ee1010516d8c8c944cb334efdf.wav
+  sha256: 8c608b41ad93e5c5cdcc03894ebb2e7ed7ea14ee1010516d8c8c944cb334efdf
+  original_name: M0004_DriverNaked.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0
