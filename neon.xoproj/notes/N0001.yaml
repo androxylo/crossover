@@ -1,0 +1,7 @@
+id: N0001
+created: 2026-12-12T23:24:17Z
+author: cli
+side: right
+state_id: S0002
+measurement_id: M0001
+text: 'Baseline bench measurement imported from neon.mdat (Dayton iMM-6 at P1: 21 in, 15 deg inward, normal polarity on both drivers). Rudimentary crossover (woofer 0.6 mH 1st-order LP; tweeter 1.2R -> 10.1uF/0.13mH 2nd-order HP -> 4.3R) crosses acoustically at 2340 Hz with asymmetric slopes (-10.0 / +17.9 dB/oct), 7.0 mm coaxial offset, -135 deg phase cancellation dip (-6.5 to -9.1 dB across 1.8-2.3 kHz), +7.9 dB hot tweeter shelf in B4, underdamped HP peak near 4.3-5.0 kHz, and low simulated Z_min = 2.63 Ohm @ 4305 Hz (EPDR 1.46 Ohm).'
