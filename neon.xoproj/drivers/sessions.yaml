@@ -1,0 +1,6 @@
+sessions:
+- id: SE0001
+  side: right
+  position: P1
+  started_utc: 2026-12-12T22:54:39Z
+  notes: Initial rudimentary crossover bench measurements from Jan27R/neon.mdat (iMM-6 at 21 in, 15 deg inward).
