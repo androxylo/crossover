@@ -1,0 +1,7 @@
+id: N0005
+created: 2026-12-12T23:44:07Z
+author: cli
+side: right
+state_id: S0003
+measurement_id: M0008
+text: 'Captured M0008 on S0003 with both drivers connected and tweeter inverted (Pass 1 61.0 dB SNR / 0.17% THD, Pass 2 69.6 dB SNR, gated SNR 76.5 dB, UMIK-1 0 deg cal 7211809.txt). Confirmed prediction: with S0003''s 1st-order LP / 2nd-order HP, inverted tweeter sums constructively across 2.0-2.6 kHz (-32.6 dB @ 2560 Hz, filling the baseline -9 dB hole) with tweeter shelf now matching woofer passband (-34 to -36 dB across 7.8-12 kHz), leaving only the underdamped 4.3-5.0 kHz HP hump. What-if optimization against M0005/M0006 + fitted tweeter Z(f) found that upgrading to 2nd-order woofer LP (0.6mH / 10uF) + 3rd-order tweeter HP (4.7uF / 0.47mH / 10.1uF) + L-pad (removing 1.2R pre-filter resistor), NORMAL polarity, aligns acoustic phase at ~1.9 kHz for a -30.2 dB null (with existing 4.3R/8R L-pad) or -35.3 dB null @ 1908 Hz (with 4.7R/6.8R L-pad) while raising Z_min from 2.63 to 3.41 Ohm.'
