@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (2 states, 5 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0002"); champion L=None R=None.
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (2 states, 6 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0002"); champion L=None R=None.
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0002` (Rudimentary baseline crossover (right))
-- **States:** 2 | **Measurements:** 5 | **Stale digests:** 0
+- **States:** 2 | **Measurements:** 6 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -52,10 +52,12 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 
 - `M0004` (`DriverNaked`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, gated SNR 54.9 dB, f6_hi=4496 Hz
 - `M0005` (`DriverNaked`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 62.6 dB, pass1/2 RMS 0.48 dB), gated SNR 64.9 dB, f6_hi=4496 Hz
+- `M0006` (`DriverNaked`, ways `[tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 800–12000 Hz (SNR 73.6 dB, pass1/2 RMS 1.57 dB), gated SNR 88.0 dB, f6_hi=19053 Hz
 
 ### Bench Notes & Observations
 
 - **`N0002`** (2026-12-12) [`M0005`]: Switched bench rig to calibrated UMIK-1 (0 deg horizontal, cal 7211809.txt) at the same P1 spot driven directly by Gungnir 2 WASAPI Exclusive (no room convolution). Captured naked right woofer in-cabinet: single-pass broadband M0004 (54.9 dB gated SNR), then upgraded capture procedure to automatic two-pass broadband (20-20k Hz, 2s) + detailed crossover-region sweep (750-12k Hz, 4s) for M0005 — raising crossover SNR by +10 dB to 64.9 dB gated (62.6 dB Pass 2, 0.48 dB Pass 1/2 RMS agreement, 0.61% THD). Naked woofer shows smooth B2 passband (+0.14 dB mean, 1.43 dB RMS), natural f6 rolloff at 4496 Hz, cone-edge features at 2.75 kHz (+5.2 dB) &amp; 4.04 kHz (+6.1 dB), and cone breakup at 11.98 kHz (down ~14 dB below passband).
+- **`N0003`** (2026-12-12) [`M0006`]: Captured naked right tweeter in-cabinet (normal polarity, UMIK-1 0 deg horizontal cal 7211809.txt at P1, Gungnir 2 direct, D11 &gt;= 800 Hz safety floor) using two-pass capture (Pass 1 800-20k Hz 2s, SNR 62.9 dB, THD 0.031%; Pass 2 800-12k Hz 4s, SNR 73.6 dB, align_shift -0.090 samples; gated SNR 88.0 dB). Key finding: naked tweeter ref level is -28.34 dB vs naked woofer M0005 -35.98 dB (+7.64 dB hotter at 2.83 V), confirming ~7-8 dB padding is needed via a proper impedance-matched L-pad rather than unbalanced series resistance. Usable range 818 Hz - 19.05 kHz; mild coaxial waveguide ripples at 3.52 kHz (-4.2 dB), 5.05 kHz (+5.0 dB), and 11.1/13.0 kHz.
 
 ## State Tree
 
@@ -146,4 +148,7 @@ _No comparisons recorded yet._
 | `2026-12-12T23:17:05Z` | `digest_computed` | right | `M0005` | computed digest v1 for M0005 |
 | `2026-12-12T23:24:17Z` | `note_added` | right | `N0001` | added note N0001 |
 | `2026-12-12T23:24:17Z` | `note_added` | right | `N0002` | added note N0002 |
+| `2026-12-12T23:26:16Z` | `measurement_captured` | right | `M0006` | captured M0006 (right, DriverNaked, ways=tweeter, pos=P1, timing=None, start=800Hz) |
+| `2026-12-12T23:26:16Z` | `digest_computed` | right | `M0006` | computed digest v1 for M0006 |
+| `2026-12-12T23:26:38Z` | `note_added` | right | `N0003` | added note N0003 |
 
