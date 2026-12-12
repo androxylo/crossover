@@ -245,3 +245,23 @@ object_id: N0004
 summary: added note N0004
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:42:29Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0008
+summary: captured M0008 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:42:29Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0008
+summary: computed digest v1 for M0008
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
