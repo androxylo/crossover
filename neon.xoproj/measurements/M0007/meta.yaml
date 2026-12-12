@@ -1,0 +1,33 @@
+schema: roomfir.xo_measurement/1
+id: M0007
+side: right
+state: S0003
+session: SE0002
+taken: 2026-12-12T23:33:52Z
+kind: driver_solo
+active_ways:
+- tweeter
+inactive_handling: disconnected
+effective_polarity:
+  tweeter: normal
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 800.0
+  end_hz: 20000.0
+  length_s: 2.0
+source:
+  file: raw/bfd9c5f34ef74e64891b10cee33da2dd027352cfd728e2b176aab408c22b7188.wav
+  sha256: bfd9c5f34ef74e64891b10cee33da2dd027352cfd728e2b176aab408c22b7188
+  original_name: M0007_DriverSolo.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0
+warnings:
+- 'D11 HARD FLOOR: tweeter sweep starts at >= 800 Hz (no override).'
