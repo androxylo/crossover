@@ -1,0 +1,4 @@
+# roomfir transient files (§3.1)
+*.tmp
+.lock
+**/.lock

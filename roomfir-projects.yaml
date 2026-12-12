@@ -1,0 +1,7 @@
+schema: roomfir.xo_repo/1
+git:
+  auto_commit: true
+  auto_push: false
+  lfs: required
+defaults:
+  drive_vrms: 2.83
