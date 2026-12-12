@@ -1,0 +1,6 @@
+id: N0003
+created: 2026-12-12T23:26:38Z
+author: cli
+side: right
+measurement_id: M0006
+text: 'Captured naked right tweeter in-cabinet (normal polarity, UMIK-1 0 deg horizontal cal 7211809.txt at P1, Gungnir 2 direct, D11 >= 800 Hz safety floor) using two-pass capture (Pass 1 800-20k Hz 2s, SNR 62.9 dB, THD 0.031%; Pass 2 800-12k Hz 4s, SNR 73.6 dB, align_shift -0.090 samples; gated SNR 88.0 dB). Key finding: naked tweeter ref level is -28.34 dB vs naked woofer M0005 -35.98 dB (+7.64 dB hotter at 2.83 V), confirming ~7-8 dB padding is needed via a proper impedance-matched L-pad rather than unbalanced series resistance. Usable range 818 Hz - 19.05 kHz; mild coaxial waveguide ripples at 3.52 kHz (-4.2 dB), 5.05 kHz (+5.0 dB), and 11.1/13.0 kHz.'
