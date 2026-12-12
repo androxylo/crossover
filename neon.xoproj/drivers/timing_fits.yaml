@@ -1,0 +1,9 @@
+entries:
+  right:X1:P1:
+    side: right
+    crossover: X1
+    position: P1
+    tau_ms: 0.0203
+    acoustic_offset_mm: 6.9
+    residual_rms_db: 0.29
+    state_id: S0002
