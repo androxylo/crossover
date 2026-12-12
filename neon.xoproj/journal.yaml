@@ -85,3 +85,13 @@ object_id: M0003
 summary: computed digest v1 for M0003
 roomfir_version: 0.1.0
 roomfir_commit: 5906ff81669e
+
+---
+timestamp: 2026-12-12T23:03:31Z
+action: session_started
+actor: cli
+side: right
+object_id: SE0002
+summary: started session SE0002 (right, pos=P1)
+roomfir_version: 0.1.0
+roomfir_commit: 5906ff81669e

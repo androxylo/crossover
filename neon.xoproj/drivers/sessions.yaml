@@ -4,3 +4,8 @@ sessions:
   position: P1
   started_utc: 2026-12-12T22:54:39Z
   notes: Initial rudimentary crossover bench measurements from Jan27R/neon.mdat (iMM-6 at 21 in, 15 deg inward).
+- id: SE0002
+  side: right
+  position: P1
+  started_utc: 2026-12-12T23:03:31Z
+  notes: UMIK-1 horizontal (0 deg, cal 7211809.txt) at P1 (21 in, 15 deg inward), direct Gungnir 2 WASAPI Exclusive.
