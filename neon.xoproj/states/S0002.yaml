@@ -1,0 +1,47 @@
+schema: roomfir.xo_state/1
+id: S0002
+side: right
+title: Rudimentary baseline crossover (right)
+parent: null
+based_on: S0001
+asymmetry_reason: null
+rationale: 'Initial bench crossover on Tang Band W6-2313 measured in neon.mdat: 1st-order 0.6 mH woofer LP; 1.2R + 2nd-order 10.1uF/0.13mH tweeter HP + 4.3R series, normal polarity.'
+created: 2026-12-12T22:55:00Z
+author: human
+tags:
+- baseline
+- rudimentary
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.13mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 1
+      parts:
+        L1:
+          L: 0.6mH

@@ -1,0 +1,7 @@
+---
+timestamp: 2026-12-12T22:54:38Z
+action: project_initialized
+actor: mcp
+summary: initialized project 'Neon (Tang Band W6-2313 Coaxial)' with S0001 (left) and S0002 (right)
+roomfir_version: 0.1.0
+roomfir_commit: 5906ff81669e

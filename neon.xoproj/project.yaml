@@ -1,0 +1,77 @@
+schema: roomfir.xo_project/1
+name: Neon (Tang Band W6-2313 Coaxial)
+created: 2026-12-12T22:55:00Z
+description: External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
+sides:
+- left
+- right
+active_state:
+  left: S0001
+  right: S0002
+champion_state:
+  left: null
+  right: null
+speaker:
+  ways:
+  - woofer
+  - tweeter
+drivers:
+  tweeter:
+    model: Tang Band W6-2313 (1-inch coaxial Al/Mg dome tweeter)
+    role: tweeter
+    nominal_impedance_ohm: 4.0
+    datasheet:
+      re_ohm: 3.6
+      le_mh: 0.02
+      fs_hz: 800.0
+      sensitivity_db: 88.0
+  woofer:
+    model: Tang Band W6-2313 (6.5-inch woofer)
+    role: woofer
+    nominal_impedance_ohm: 4.0
+    datasheet:
+      re_ohm: 3.6
+      le_mh: 0.02
+      fs_hz: 50.0
+      qms: 6.02
+      qes: 0.41
+      sensitivity_db: 87.0
+crossovers:
+- id: X1
+  between:
+  - woofer
+  - tweeter
+  target_hz: 3000.0
+  tolerance_oct: 0.25
+  min_null_depth_db: 20.0
+goals:
+  target:
+    kind: flat
+    ref_band_hz:
+    - 300.0
+    - 3000.0
+  tolerance_db: 1.5
+  priorities:
+  - null_depth
+  - on_axis_flatness
+  - distortion
+  - phase_tracking
+band_plan: auto
+measurement:
+  reference_drive_vrms: 2.83
+  timing_default: none
+  mic: Dayton Audio iMM-6
+  default_position: P1
+  positions:
+    LP:
+      description: Normal listening position, 35 in (0.889 m)
+      distance_m: 0.889
+      axis: coaxial
+      h_deg: 0.0
+      v_deg: 0.0
+    P1:
+      description: 21 in (0.533 m), 15 deg inward toward listening position
+      distance_m: 0.533
+      axis: coaxial
+      h_deg: 15.0
+      v_deg: 0.0
