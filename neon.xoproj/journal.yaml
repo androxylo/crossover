@@ -165,3 +165,23 @@ object_id: N0002
 summary: added note N0002
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:26:16Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0006
+summary: captured M0006 (right, DriverNaked, ways=tweeter, pos=P1, timing=None, start=800Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:26:16Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0006
+summary: computed digest v1 for M0006
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

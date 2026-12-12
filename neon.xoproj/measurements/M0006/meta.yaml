@@ -1,0 +1,35 @@
+schema: roomfir.xo_measurement/1
+id: M0006
+side: right
+state: null
+session: SE0002
+taken: 2026-12-12T23:26:15Z
+kind: driver_naked
+active_ways:
+- tweeter
+inactive_handling: disconnected
+effective_polarity:
+  tweeter: normal
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 800.0
+  end_hz: 20000.0
+  length_s: 2.0
+mounting: in_cabinet
+source:
+  file: raw/9217456b65ae6ca8fa839e4984ba904f6fc00d5fd95ada4d3786fe7612111c5b.wav
+  sha256: 9217456b65ae6ca8fa839e4984ba904f6fc00d5fd95ada4d3786fe7612111c5b
+  original_name: M0006_DriverNaked.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0
+warnings:
+- 'D11 HARD FLOOR: tweeter sweep starts at >= 800 Hz (no override).'
+- Pass 1 (broadband) and Pass 2 (xo-detail 800-12000 Hz) differed by 1.57 dB RMS; check bench stability or background noise
