@@ -75,3 +75,8 @@ measurement:
       axis: coaxial
       h_deg: 15.0
       v_deg: 0.0
+  repeatability:
+    right:
+      P1:
+        static: 0.19
+        repositioned: null

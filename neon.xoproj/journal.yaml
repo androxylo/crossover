@@ -115,3 +115,33 @@ object_id: M0004
 summary: computed digest v1 for M0004
 roomfir_version: 0.1.0
 roomfir_commit: 5906ff81669e
+
+---
+timestamp: 2026-12-12T23:17:05Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0005
+summary: captured M0005 (right, DriverNaked, ways=woofer, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: c49d7b206e40-dirty
+
+---
+timestamp: 2026-12-12T23:17:05Z
+action: repeatability_updated
+actor: cli
+side: right
+object_id: M0005
+summary: 'auto-updated static repeatability at P1 (right) from M0004 vs M0005: sigma=0.19 dB'
+roomfir_version: 0.1.0
+roomfir_commit: c49d7b206e40-dirty
+
+---
+timestamp: 2026-12-12T23:17:05Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0005
+summary: computed digest v1 for M0005
+roomfir_version: 0.1.0
+roomfir_commit: c49d7b206e40-dirty
