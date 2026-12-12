@@ -1,20 +1,61 @@
 # Crossover Development Report — Neon (Tang Band W6-2313 Coaxial)
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (2 states, 3 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0002"); champion L=None R=None.
+External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
+
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (2 states, 5 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0002"); champion L=None R=None.
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0002` (Rudimentary baseline crossover (right))
-- **States:** 2 | **Measurements:** 3 | **Stale digests:** 0
+- **States:** 2 | **Measurements:** 5 | **Stale digests:** 0
+- **Measurement mic:** Dayton Audio iMM-6
+- **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
+- **Drivers:**
+  - `tweeter`: Tang Band W6-2313 (1-inch coaxial Al/Mg dome tweeter) — 4.0 Ω nom (Re=3.60 Ω, fs=800 Hz, 88.0 dB)
+  - `woofer`: Tang Band W6-2313 (6.5-inch woofer) — 4.0 Ω nom (Re=3.60 Ω, fs=50 Hz, 87.0 dB)
+- **Mic positions:**
+  - `LP`: Normal listening position, 35 in (0.889 m)
+  - `P1`: 21 in (0.533 m), 15 deg inward toward listening position
 
 ## Acoustic & Electrical Curves
 
-### Summed & Reverse-Null Response
+### Summed, Solo & Reverse-Null Response
 
-![Summed & Reverse-Null Response](charts/neon_summed_and_null.svg)
+![Summed, Solo & Reverse-Null Response](charts/neon_summed_and_null.svg)
+
+### Naked Driver Responses (Unfiltered)
+
+![Naked Driver Responses (Unfiltered)](charts/neon_naked_drivers.svg)
 
 ### Simulated Electrical Transfer
 
 ![Simulated Electrical Transfer](charts/neon_electrical_transfer.svg)
+
+### Simulated Input Impedance & EPDR
+
+![Simulated Input Impedance & EPDR](charts/neon_impedance.svg)
+
+## Step-by-Step Build & Design Log (`right` side)
+
+### Step 1 — `S0002`: Rudimentary baseline crossover (right) [ACTIVE] (2026-12-12)
+
+- **Rationale:** Initial bench crossover on Tang Band W6-2313 measured in neon.mdat: 1st-order 0.6 mH woofer LP; 1.2R + 2nd-order 10.1uF/0.13mH tweeter HP + 4.3R series, normal polarity.
+- **Measurements:**
+  - `M0001` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`embedded`, gated SNR 102.0 dB, XO 2340 Hz, slopes -10.0/17.9 dB/oct, phase Some(-135.2)°
+  - `M0002` (`DriverSolo`, ways `[tweeter]`, pos `P1`) — cal=`embedded`, gated SNR 102.6 dB, XO 2340 Hz, slopes -10.0/17.9 dB/oct, phase Some(-135.2)°
+  - `M0003` (`DriverSolo`, ways `[woofer]`, pos `P1`) — cal=`embedded`, gated SNR 85.7 dB, XO 2340 Hz, slopes -10.0/17.9 dB/oct, phase Some(-135.2)°
+- **Bench notes & impressions:**
+  - `N0001` (2026-12-12): Baseline bench measurement imported from neon.mdat (Dayton iMM-6 at P1: 21 in, 15 deg inward, normal polarity on both drivers). Rudimentary crossover (woofer 0.6 mH 1st-order LP; tweeter 1.2R -&gt; 10.1uF/0.13mH 2nd-order HP -&gt; 4.3R) crosses acoustically at 2340 Hz with asymmetric slopes (-10.0 / +17.9 dB/oct), 7.0 mm coaxial offset, -135 deg phase cancellation dip (-6.5 to -9.1 dB across 1.8-2.3 kHz), +7.9 dB hot tweeter shelf in B4, underdamped HP peak near 4.3-5.0 kHz, and low simulated Z_min = 2.63 Ohm @ 4305 Hz (EPDR 1.46 Ohm).
+
+## Driver Characterization & Bench Notes
+
+### Unfiltered Driver & Probe Measurements
+
+- `M0004` (`DriverNaked`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, gated SNR 54.9 dB, f6_hi=4496 Hz
+- `M0005` (`DriverNaked`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 62.6 dB, pass1/2 RMS 0.48 dB), gated SNR 64.9 dB, f6_hi=4496 Hz
+
+### Bench Notes & Observations
+
+- **`N0002`** (2026-12-12) [`M0005`]: Switched bench rig to calibrated UMIK-1 (0 deg horizontal, cal 7211809.txt) at the same P1 spot driven directly by Gungnir 2 WASAPI Exclusive (no room convolution). Captured naked right woofer in-cabinet: single-pass broadband M0004 (54.9 dB gated SNR), then upgraded capture procedure to automatic two-pass broadband (20-20k Hz, 2s) + detailed crossover-region sweep (750-12k Hz, 4s) for M0005 — raising crossover SNR by +10 dB to 64.9 dB gated (62.6 dB Pass 2, 0.48 dB Pass 1/2 RMS agreement, 0.61% THD). Naked woofer shows smooth B2 passband (+0.14 dB mean, 1.43 dB RMS), natural f6 rolloff at 4496 Hz, cone-edge features at 2.75 kHz (+5.2 dB) &amp; 4.04 kHz (+6.1 dB), and cone breakup at 11.98 kHz (down ~14 dB below passband).
 
 ## State Tree
 
@@ -83,4 +124,26 @@ AMP+--[0.6mH]-- WOOFER(+)
 ## Comparison & Verdict History
 
 _No comparisons recorded yet._
+
+## Chronological Project Journal
+
+| Timestamp (UTC) | Action | Side | Object | Summary |
+|---|---|---|---|---|
+| `2026-12-12T22:54:38Z` | `project_initialized` | - | `-` | initialized project 'Neon (Tang Band W6-2313 Coaxial)' with S0001 (left) and S0002 (right) |
+| `2026-12-12T22:54:39Z` | `session_started` | right | `SE0001` | started session SE0001 (right, pos=P1) |
+| `2026-12-12T22:54:39Z` | `measurement_added` | right | `M0001` | imported M0001 (Summed, side=right, ways=\["woofer", "tweeter"\]) from R both |
+| `2026-12-12T22:54:39Z` | `measurement_added` | right | `M0002` | imported M0002 (DriverSolo, side=right, ways=\["tweeter"\]) from R tweeter |
+| `2026-12-12T22:54:39Z` | `measurement_added` | right | `M0003` | imported M0003 (DriverSolo, side=right, ways=\["woofer"\]) from R woofer |
+| `2026-12-12T22:54:40Z` | `digest_computed` | right | `M0001` | computed digest v1 for M0001 |
+| `2026-12-12T22:54:40Z` | `problem_updated` | right | `M0001` | problems updated: new=\["P001", "P002", "P003", "P004", "P005", "P006", "P007", "P008", "P009", "P010", "P011", "P012", "P013", "P014", "P015", "P016", "P017", "P018", "P019", "P020", "P021", "P022", "P023", "P024", "P025", "P026", "P027", "P028", "P029", "P030", "P031", "P032", "P033", "P034"\] improved=\["P003", "P008", "P010", "P011", "P008", "P015"\] regressed=\[\] resolved=\[\] |
+| `2026-12-12T22:54:40Z` | `digest_computed` | right | `M0002` | computed digest v1 for M0002 |
+| `2026-12-12T22:54:40Z` | `digest_computed` | right | `M0003` | computed digest v1 for M0003 |
+| `2026-12-12T23:03:31Z` | `session_started` | right | `SE0002` | started session SE0002 (right, pos=P1) |
+| `2026-12-12T23:03:37Z` | `measurement_captured` | right | `M0004` | captured M0004 (right, DriverNaked, ways=woofer, pos=P1, timing=None, start=20Hz) |
+| `2026-12-12T23:03:37Z` | `digest_computed` | right | `M0004` | computed digest v1 for M0004 |
+| `2026-12-12T23:17:05Z` | `measurement_captured` | right | `M0005` | captured M0005 (right, DriverNaked, ways=woofer, pos=P1, timing=None, start=20Hz) |
+| `2026-12-12T23:17:05Z` | `repeatability_updated` | right | `M0005` | auto-updated static repeatability at P1 (right) from M0004 vs M0005: sigma=0.19 dB |
+| `2026-12-12T23:17:05Z` | `digest_computed` | right | `M0005` | computed digest v1 for M0005 |
+| `2026-12-12T23:24:17Z` | `note_added` | right | `N0001` | added note N0001 |
+| `2026-12-12T23:24:17Z` | `note_added` | right | `N0002` | added note N0002 |
 
