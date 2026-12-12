@@ -195,3 +195,13 @@ object_id: N0003
 summary: added note N0003
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:33:32Z
+action: state_created
+actor: mcp
+side: right
+object_id: S0003
+summary: 'S0003 (right) from S0002: added tweeter.T_R_SHUNT'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
