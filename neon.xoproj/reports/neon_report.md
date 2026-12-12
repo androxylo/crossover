@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (2 states, 6 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0002"); champion L=None R=None.
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (3 states, 7 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0003"); champion L=None R=None.
 
 - **Project slug:** `neon`
-- **Focus side / state:** `right` / `S0002` (Rudimentary baseline crossover (right))
-- **States:** 2 | **Measurements:** 6 | **Stale digests:** 0
+- **Focus side / state:** `right` / `S0003` (Add 8R shunt across tweeter (forms 4.3R/8R L-pad after HP))
+- **States:** 3 | **Measurements:** 7 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -17,10 +17,6 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
   - `P1`: 21 in (0.533 m), 15 deg inward toward listening position
 
 ## Acoustic & Electrical Curves
-
-### Summed, Solo & Reverse-Null Response
-
-![Summed, Solo & Reverse-Null Response](charts/neon_summed_and_null.svg)
 
 ### Naked Driver Responses (Unfiltered)
 
@@ -36,7 +32,7 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 
 ## Step-by-Step Build & Design Log (`right` side)
 
-### Step 1 — `S0002`: Rudimentary baseline crossover (right) [ACTIVE] (2026-12-12)
+### Step 1 — `S0002`: Rudimentary baseline crossover (right) (2026-12-12)
 
 - **Rationale:** Initial bench crossover on Tang Band W6-2313 measured in neon.mdat: 1st-order 0.6 mH woofer LP; 1.2R + 2nd-order 10.1uF/0.13mH tweeter HP + 4.3R series, normal polarity.
 - **Measurements:**
@@ -45,6 +41,18 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
   - `M0003` (`DriverSolo`, ways `[woofer]`, pos `P1`) — cal=`embedded`, gated SNR 85.7 dB, XO 2340 Hz, slopes -10.0/17.9 dB/oct, phase Some(-135.2)°
 - **Bench notes & impressions:**
   - `N0001` (2026-12-12): Baseline bench measurement imported from neon.mdat (Dayton iMM-6 at P1: 21 in, 15 deg inward, normal polarity on both drivers). Rudimentary crossover (woofer 0.6 mH 1st-order LP; tweeter 1.2R -&gt; 10.1uF/0.13mH 2nd-order HP -&gt; 4.3R) crosses acoustically at 2340 Hz with asymmetric slopes (-10.0 / +17.9 dB/oct), 7.0 mm coaxial offset, -135 deg phase cancellation dip (-6.5 to -9.1 dB across 1.8-2.3 kHz), +7.9 dB hot tweeter shelf in B4, underdamped HP peak near 4.3-5.0 kHz, and low simulated Z_min = 2.63 Ohm @ 4305 Hz (EPDR 1.46 Ohm).
+
+### Step 2 — `S0003`: Add 8R shunt across tweeter (forms 4.3R/8R L-pad after HP) [ACTIVE] (2026-12-12)
+
+- **Parent state:** `S0002`
+- **Rationale:** Convert post-HP 4.3R series resistor into a 4.3R/8R L-pad across the tweeter to tame the +7.6 dB tweeter sensitivity surplus and damp the underdamped 10.1uF/0.13mH HP filter.
+- **Change:** added tweeter.T_R_SHUNT
+- **Hypothesis:** Adding 8R shunt across the tweeter reduces tweeter passband level by ~2.4 dB (B4/B5), damps the underdamped HP hump near 4-5 kHz, and raises Z_min from 2.63 to 2.82 Ohm.
+- **Expected:** level_mean_db Down @ 6000–10000 Hz (-2.4 dB)
+- **Measurements:**
+  - `M0007` (`DriverSolo`, ways `[tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 800–12000 Hz (SNR 68.2 dB), gated SNR 81.5 dB
+- **Bench notes & impressions:**
+  - `N0004` (2026-12-12): Captured right tweeter solo M0007 on S0003 (1.2R -&gt; 10.1uF/0.13mH HP -&gt; 4.3R series + 8R shunt L-pad, normal polarity, UMIK-1 0 deg cal 7211809.txt at P1, D11 &gt;= 800 Hz floor). Two-pass capture: Pass 1 62.1 dB SNR / 0.035% THD, Pass 2 68.2 dB SNR (align +0.022 samples, 1.08 dB RMS agreement), gated SNR 81.5 dB. Ref level dropped from -28.34 dB (naked M0006) to -34.13 dB (-5.79 dB, now within 1.85 dB of naked woofer M0005 -35.98 dB); acoustic f6_low = 2487 Hz. Acoustic-ratio impedance fit (M0006+M0007, 0.92 dB RMS) revealed the W6-2313 tweeter actually presents ~6.5-8.2 Ohm across 3-19 kHz (Re ~ 4.4 Ohm, fs ~ 886 Hz), explaining both the -5.79 dB attenuation (vs -7.28 dB into 3.6 Ohm) and the remaining underdamped HP hump near 4.26-5.08 kHz (filter sees ~7.9 Ohm vs Z0 = sqrt(0.13mH/10.1uF) = 3.59 Ohm).
 
 ## Driver Characterization & Bench Notes
 
@@ -64,19 +72,21 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 | ID | Side | Parent | Status | Role | Title |
 |---|---|---|---|---|---|
 | `S0001` | left | `-` | Active | ACTIVE | Rudimentary baseline crossover (left) |
-| `S0002` | right | `-` | Active | ACTIVE | Rudimentary baseline crossover (right) |
+| `S0002` | right | `-` | Active | - | Rudimentary baseline crossover (right) |
+| `S0003` | right | `S0002` | Active | ACTIVE | Add 8R shunt across tweeter (forms 4.3R/8R L-pad after HP) |
 
-## Current Circuit Description (`S0002`)
+## Current Circuit Description (`S0003`)
 
-Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.13mH shunt\] -&gt; 4.3R series resistor. Nominal T_HP electrical -3 dB ~= 3.45 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.13mH shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.45 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
 Woofer (normal): 1st-order low-pass \[0.6mH series\]. Nominal W_LP electrical -3 dB ~= 955 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
 ### ASCII Ladders
 
 **Way `tweeter`:**
 ```text
-AMP+--[1.2R]--[10.1uF]--T1--[4.3R]-- TWEETER(+)
+AMP+--[1.2R]--[10.1uF]--T1--[4.3R]--T2-- TWEETER(+)
   T1 (T_HP -> GND): 0.13mH
+  T2 (T_R_SHUNT -> GND): 8R
 ```
 
 **Way `woofer`:**
@@ -151,4 +161,9 @@ _No comparisons recorded yet._
 | `2026-12-12T23:26:16Z` | `measurement_captured` | right | `M0006` | captured M0006 (right, DriverNaked, ways=tweeter, pos=P1, timing=None, start=800Hz) |
 | `2026-12-12T23:26:16Z` | `digest_computed` | right | `M0006` | computed digest v1 for M0006 |
 | `2026-12-12T23:26:38Z` | `note_added` | right | `N0003` | added note N0003 |
+| `2026-12-12T23:33:32Z` | `state_created` | right | `S0003` | S0003 (right) from S0002: added tweeter.T_R_SHUNT |
+| `2026-12-12T23:33:53Z` | `measurement_captured` | right | `M0007` | captured M0007 (right, DriverSolo, ways=tweeter, pos=P1, timing=None, start=800Hz) |
+| `2026-12-12T23:33:53Z` | `digest_computed` | right | `M0007` | computed digest v1 for M0007 |
+| `2026-12-12T23:34:05Z` | `impedance_estimated` | right | `tweeter` | Impedance estimate for right tweeter: Re=4.38 Ohm, fs=885.7 Hz, Qms=1.60, Le=0.02 mH, R2=3.7 Ohm \|\| L2=0.11 mH (fit RMS=0.92 dB from 180 obs across 3 measurement(s)). |
+| `2026-12-12T23:34:25Z` | `note_added` | right | `N0004` | added note N0004 |
 
