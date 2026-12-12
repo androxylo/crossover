@@ -155,3 +155,13 @@ object_id: N0001
 summary: added note N0001
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-12T23:24:17Z
+action: note_added
+actor: cli
+side: right
+object_id: N0002
+summary: added note N0002
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

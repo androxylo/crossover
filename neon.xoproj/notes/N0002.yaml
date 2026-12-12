@@ -1,0 +1,6 @@
+id: N0002
+created: 2026-12-12T23:24:17Z
+author: cli
+side: right
+measurement_id: M0005
+text: 'Switched bench rig to calibrated UMIK-1 (0 deg horizontal, cal 7211809.txt) at the same P1 spot driven directly by Gungnir 2 WASAPI Exclusive (no room convolution). Captured naked right woofer in-cabinet: single-pass broadband M0004 (54.9 dB gated SNR), then upgraded capture procedure to automatic two-pass broadband (20-20k Hz, 2s) + detailed crossover-region sweep (750-12k Hz, 4s) for M0005 — raising crossover SNR by +10 dB to 64.9 dB gated (62.6 dB Pass 2, 0.48 dB Pass 1/2 RMS agreement, 0.61% THD). Naked woofer shows smooth B2 passband (+0.14 dB mean, 1.43 dB RMS), natural f6 rolloff at 4496 Hz, cone-edge features at 2.75 kHz (+5.2 dB) & 4.04 kHz (+6.1 dB), and cone breakup at 11.98 kHz (down ~14 dB below passband).'
