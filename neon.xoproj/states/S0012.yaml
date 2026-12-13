@@ -1,0 +1,70 @@
+schema: roomfir.xo_state/1
+id: S0012
+side: right
+title: Keep 10.1uF Alumen solo on S0010 and increase woofer C1 16uF -> 18.2uF
+parent: S0010
+based_on: null
+asymmetry_reason: null
+rationale: 'Branching from S0010 (10.1uF Jantzen Alumen pure solo, 0.27mH/0.25R tweeter coil, 1.2R pre-LC, 1.0mH/0.51R woofer coil) after S0011 confirmed tweeter C1 > 10.1uF enters the tweeter fs phase skirt: increase woofer W_LP.C1 from 16uF to 18.2uF to close the remaining phase gap with 0.27mH while keeping S0010 record-flat B3 response and Z_min ~3.56 Ohm.'
+created: 2026-12-13T14:19:27Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: woofer.W_LP.C1 16uF -> 18.2uF
+  ops:
+  - op: set_value
+    target: woofer.W_LP.C1
+    to: 18.2uF
+  hypothesis: Increasing W_LP.C1 from 16uF to 18.2uF on S0010 deepens the reverse-polarity null from M0021 (-14.9 dB / -53.2 dB @ 1701 Hz) toward -31 dB around ~1564-1680 Hz while keeping Z_min ~3.56 Ohm.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 18.2uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
