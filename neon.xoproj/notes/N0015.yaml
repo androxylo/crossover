@@ -1,0 +1,7 @@
+id: N0015
+created: 2026-12-13T13:37:15Z
+author: cli
+side: right
+state_id: S0009
+measurement_id: M0018
+text: 'S0009 live reverse-polarity null (M0018, W_LP.C1 13 -> 16 uF, recording actual W_LP.L1 DCR = 0.51 Ohm; final custom-wound coil target <= 1.0 mH @ ~0.25 Ohm DCR; tweeter still inverted, keeping 1.2R pre-LC and 10.1 uF Jantzen Alumen untouched): Pass 1/2 SNR 58.7/68.2 dB, Pass 1/2 RMS 0.61 dB, 4000 Hz repeatability 0.00 dB vs M0017. MASSIVE null lock-in: 4.5 ms gated curves.csv plunged -3.76 dB to -57.82 dB @ 1836.5 Hz (1/6-oct -55.79 dB), and un-broadened 6.5 ms gated IR (still before first room reflection) hits -65.17 dB @ 1819.3 Hz (-8.0 dB deeper than M0017''s -57.18 dB and -21.3 dB deeper than M0015''s -43.90 dB; 15 ms window reaches -66.24 dB). Matches our +0.0625 ms / 0.51R DCR model (-65.2 dB) within 0.03 dB! Next: either (A) flip tweeter to normal for M0019 summed check on S0009 to measure exact underlap dip & xo null/verdict, or (B) keep tweeter inverted and raise T_HP.L1 from 0.18 to ~0.27 mH (then +2.2-3.3 uF parallel to Alumen) to fill the ~1.8 kHz underlap and lift Z_min to ~3.67 Ohm (3.43 Ohm on final 0.25R coil), followed by resonance/ringing damping.'
