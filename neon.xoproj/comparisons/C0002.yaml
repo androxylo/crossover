@@ -1,0 +1,130 @@
+schema: roomfir.xo_comparison/1
+id: C0002
+type: iteration
+side: right
+a:
+  measurement: M0009
+  state: S0003
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+b:
+  measurement: M0010
+  state: S0004
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+kind: summed
+position: P1
+state_diff:
+  summary: set woofer.W_LP.order; replaced woofer.W_LP
+  ops:
+  - op: set_param
+    target: woofer.W_LP
+    key: order
+    to: 2
+  - op: replace_block
+    way: woofer
+    block_id: W_LP
+    block:
+      block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 9.2uF
+          measured: 9.2uF
+        L1:
+          L: 0.6mH
+  attribution: multi_change_ambiguous
+normalization:
+  band: B4
+  offset_db: -0.68
+  control_band_residual_db: 0.42
+  threshold_db: 0.38
+  ok: false
+  warning: 'unaffected band B4 (tweeter_passband) changed by 0.42 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+verdict: regressed
+confidence: low
+reasons:
+- 'unaffected band B4 (tweeter_passband) changed by 0.42 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+- 'multi-change state: attribution is ambiguous'
+summary: 'M0009 (S0003) -> M0010 (S0004) [Summed, P1]: verdict=Regressed, confidence=Low; 4 significant delta(s), 1 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.67
+  b: 3.73
+  delta: 2.06
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B2
+  metric: level_mean_db
+  a: 1.15
+  b: 3.38
+  delta: 2.23
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 3.99
+  b: 7.53
+  delta: 3.54
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B3
+  metric: level_mean_db
+  a: -0.65
+  b: 6.99
+  delta: 7.64
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B4
+  metric: dev_rms_db
+  a: 3.05
+  b: 3.11
+  delta: 0.05
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B4
+  metric: level_mean_db
+  a: 2.84
+  b: 2.84
+  delta: -0.0
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B5
+  metric: dev_rms_db
+  a: 1.52
+  b: 1.68
+  delta: 0.16
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B5
+  metric: level_mean_db
+  a: -0.46
+  b: -0.73
+  delta: -0.27
+  threshold: 0.38
+  significant: false
+  better: false
+hypothesis_check:
+- expectation: summed 1500-6000 Hz dev_rms_db NotWorse
+  observed: +7.64 dB
+  result: contradicted
+anomalies:
+- 'anomaly: observed effect (+7.64 dB) is opposite to expected (summed 1500-6000 Hz dev_rms_db NotWorse). Check wiring/polarity, part value, or soldered state.'
+problems:
+  resolved: []
+  improved:
+  - P008
+  - P012
+  regressed:
+  - P008
+  - P012
+  new: []
