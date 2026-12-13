@@ -1105,3 +1105,23 @@ object_id: M0025
 summary: 'problems updated: new=[] improved=["P035", "P014", "P026", "P028"] regressed=["P018", "P006", "P010", "P008", "P039", "P014", "P020", "P045", "P024", "P036", "P029", "P030", "P037", "P038"] resolved=["P011", "P023", "P033"]'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T14:43:13Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0025
+summary: 'problems updated: new=[] improved=["P014"] regressed=["P014"] resolved=[]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T14:43:13Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0008
+summary: 'C0008: M0020 vs M0025 -> Improved'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
