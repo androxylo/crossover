@@ -345,3 +345,33 @@ object_id: S0004
 summary: 'S0004 (right) from S0003: set woofer.W_LP.order; replaced woofer.W_LP'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:24:53Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0010
+summary: captured M0010 (right, Summed, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:24:53Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0010
+summary: computed digest v1 for M0010
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:24:53Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0010
+summary: 'problems updated: new=["P039", "P040", "P041", "P042", "P043", "P044"] improved=["P008", "P012", "P011", "P025"] regressed=["P008", "P035", "P018", "P012", "P017", "P014", "P023", "P026", "P027", "P036", "P028", "P029", "P030", "P033"] resolved=["P006", "P009", "P010", "P024", "P037", "P038"]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
