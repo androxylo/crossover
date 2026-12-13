@@ -110,11 +110,24 @@ facts:
       B4: -0.01
       B5: 0.02
     phase_ref: own_peak
+null_test:
+  crossover: X1
+  paired_sum: M0019
+  null_freq_hz: 1826.0
+  null_depth_db: -16.9
+  null_width_oct: 0.4
+  null_offset_oct: -0.72
+  equiv_phase_error_deg: 16.2
+  shape: deep_narrow
+  quadrature_expected: false
+  meets_target: false
+  warnings:
+  - null measurement taken off-axis (h=15.0 deg, v=0.0 deg)
 evaluation:
   goals_sha: 62f3305f1e961ee6
   band_plan_sha: 53a6304ae6456446
   alignment_intent_sha: 16af9daf0e80ad74
-  summary: 'M0018 (NullReverse, right): ref -38.2 dB; worst band B3 (xo:X1, Acceptable, n/a); 12 feature(s).'
+  summary: Reverse null at 1826 Hz (-0.72 oct vs 3000 Hz target), -16.9 dB deep (~16.2 deg equiv phase error, shape DeepNarrow).
   bands:
   - id: B1
     name: lf
@@ -137,8 +150,9 @@ evaluation:
     range_hz:
     - 1500.0
     - 6000.0
-    verdict: acceptable
-    metrics: {}
+    verdict: needs_work
+    metrics:
+      null_depth_db: -16.9
   - id: B4
     name: tweeter_passband
     range_hz:

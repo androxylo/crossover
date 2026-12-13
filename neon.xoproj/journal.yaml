@@ -805,3 +805,23 @@ object_id: M0019
 summary: 'problems updated: new=["P047", "P048"] improved=["P008", "P008", "P014", "P020", "P010", "P027"] regressed=["P018", "P035", "P006", "P017", "P020", "P039", "P014", "P010", "P046", "P024", "P036", "P028", "P029", "P030", "P032", "P033"] resolved=["P011", "P012", "P023", "P038", "P044", "P045"]'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:42:33Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0019
+summary: 'problems updated: new=[] improved=["P008", "P014", "P020", "P010"] regressed=["P008", "P020", "P014", "P010"] resolved=[]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:42:33Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0005
+summary: 'C0005: M0013 vs M0019 -> Regressed'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
