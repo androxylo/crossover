@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 420" width="860" height="420">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="66" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111827">Neon (Tang Band W6-2313 Coaxial) — S0004 Input Impedance (Z_min=2.59 Ohm @ 2416 Hz, EPDR=1.19 Ohm)</text>
+<text x="66" y="28" font-family="sans-serif" font-size="15" font-weight="bold" fill="#111827">Neon (Tang Band W6-2313 Coaxial) — S0005 Input Impedance (Z_min=2.67 Ohm @ 4305 Hz, EPDR=1.60 Ohm)</text>
 <line x1="66.0" y1="48.0" x2="66.0" y2="366.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="66.0" y="384.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b7280">20</text>
 <line x1="167.6" y1="48.0" x2="167.6" y2="366.0" stroke="#e5e7eb" stroke-width="1"/>
@@ -21,23 +21,21 @@
 <text x="755.1" y="384.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b7280">10k</text>
 <line x1="832.0" y1="48.0" x2="832.0" y2="366.0" stroke="#e5e7eb" stroke-width="1"/>
 <text x="832.0" y="384.0" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#6b7280">20k</text>
-<line x1="66.0" y1="366.0" x2="832.0" y2="366.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="370.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">100</text>
-<line x1="66.0" y1="313.0" x2="832.0" y2="313.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="317.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">110</text>
-<line x1="66.0" y1="260.0" x2="832.0" y2="260.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="264.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">120</text>
-<line x1="66.0" y1="207.0" x2="832.0" y2="207.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="211.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">130</text>
-<line x1="66.0" y1="154.0" x2="832.0" y2="154.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="158.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">140</text>
-<line x1="66.0" y1="101.0" x2="832.0" y2="101.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="105.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">150</text>
-<line x1="66.0" y1="48.0" x2="832.0" y2="48.0" stroke="#e5e7eb" stroke-width="1"/>
-<text x="58.0" y="52.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">160</text>
+<line x1="66.0" y1="339.5" x2="832.0" y2="339.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="343.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">90</text>
+<line x1="66.0" y1="286.5" x2="832.0" y2="286.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="290.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">100</text>
+<line x1="66.0" y1="233.5" x2="832.0" y2="233.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="237.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">110</text>
+<line x1="66.0" y1="180.5" x2="832.0" y2="180.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="184.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">120</text>
+<line x1="66.0" y1="127.5" x2="832.0" y2="127.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="131.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">130</text>
+<line x1="66.0" y1="74.5" x2="832.0" y2="74.5" stroke="#e5e7eb" stroke-width="1"/>
+<text x="58.0" y="78.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#6b7280">140</text>
 <line x1="621.6" y1="48.0" x2="621.6" y2="366.0" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4,4"/>
 <rect x="66.0" y="48.0" width="766.0" height="318.0" fill="none" stroke="#9ca3af" stroke-width="1"/>
-<polyline fill="none" stroke="#0284c7" stroke-width="2" points="66.0,366.0 78.6,366.0 98.0,366.0 111.0,366.0 129.9,366.0 142.9,366.0 162.2,340.3 174.9,83.7 194.1,274.8 207.0,366.0 226.2,366.0 238.9,366.0 258.1,366.0 271.0,366.0 290.2,366.0 303.0,366.0 322.2,366.0 341.4,366.0 354.2,366.0 373.5,366.0 386.3,366.0 405.5,366.0 418.3,366.0 437.5,366.0 450.3,366.0 469.5,366.0 482.3,366.0 501.6,366.0 514.4,366.0 533.6,366.0 546.4,366.0 565.6,366.0 584.8,366.0 597.6,366.0 616.9,366.0 629.7,366.0 648.9,366.0 661.7,366.0 680.9,366.0 693.7,366.0 712.9,366.0 725.7,366.0 745.0,366.0 757.8,366.0 777.0,366.0 789.8,366.0 809.0,366.0 828.2,366.0"/>
+<polyline fill="none" stroke="#0284c7" stroke-width="2" points="66.0,366.0 78.6,366.0 98.0,366.0 111.0,366.0 129.9,366.0 142.9,366.0 162.2,95.9 174.9,223.7 194.1,366.0 207.0,366.0 226.2,366.0 238.9,366.0 258.1,366.0 271.0,366.0 290.2,366.0 303.0,366.0 322.2,366.0 341.4,366.0 354.2,366.0 373.5,366.0 386.3,366.0 405.5,366.0 418.3,366.0 437.5,366.0 450.3,366.0 469.5,366.0 482.3,366.0 501.6,366.0 514.4,366.0 533.6,366.0 546.4,366.0 565.6,366.0 584.8,366.0 597.6,366.0 616.9,366.0 629.7,366.0 648.9,366.0 661.7,366.0 680.9,366.0 693.7,366.0 712.9,366.0 725.7,366.0 745.0,366.0 757.8,366.0 777.0,366.0 789.8,366.0 809.0,366.0 828.2,366.0"/>
 <rect x="74.0" y="400.0" width="12" height="4" fill="#0284c7"/>
 <text x="90.0" y="406.0" font-family="sans-serif" font-size="11" fill="#374151">|Z_in| (Ohm)</text>
 <text x="16" y="207.0" transform="rotate(-90 16 207.0)" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#374151">Impedance (Ohm)</text>
