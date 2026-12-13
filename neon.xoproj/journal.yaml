@@ -1005,3 +1005,23 @@ object_id: S0012
 summary: 'S0012 (right) from S0010: woofer.W_LP.C1 16uF -> 18.2uF'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T14:19:48Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0023
+summary: captured M0023 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T14:19:48Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0023
+summary: computed digest v1 for M0023
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
