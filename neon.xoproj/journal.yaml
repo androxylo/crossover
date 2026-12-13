@@ -395,3 +395,13 @@ object_id: C0002
 summary: 'C0002: M0009 vs M0010 -> Regressed'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:25:12Z
+action: impedance_estimated
+actor: cli
+side: right
+object_id: woofer
+summary: 'Impedance estimate for right woofer: Re=3.72 Ohm, fs=48.4 Hz, Qms=6.45, Le=0.02 mH, R2=83.2 Ohm || L2=0.71 mH (fit RMS=1.39 dB from 98 obs across 2 measurement(s)).'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
