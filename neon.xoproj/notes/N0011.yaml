@@ -1,0 +1,7 @@
+id: N0011
+created: 2026-12-13T03:56:43Z
+author: cli
+side: right
+state_id: S0005
+measurement_id: M0014
+text: 'Captured S0005 reverse-polarity null test M0014 (tweeter inverted; Pass 1 59.1 dB SNR / 0.27% THD, Pass 2 68.5 dB SNR, Pass 1/2 RMS 0.56 dB). Null test (M0014 vs M0013): centered normal-polarity null at 2332 Hz (within 55 Hz of 2387 Hz prediction!), depth = -10.1 dB (equiv phase error = 34.5 deg; broad -8.7 to -10.1 dB trough across 2.18-2.87 kHz). Promoted S0005 to current right-side CHAMPION (B2 +0.54 dB / 1.75 dB RMS, B3 -0.37 dB / 2.01 dB RMS, B4 -0.97 dB / 1.56 dB RMS). Physical diagnosis of remaining 34.5 deg phase error: woofer (0.6mH/9.2uF + Zobel) now rolls off at ~3rd-order acoustic (~18 dB/oct) while tweeter is still on the 2nd-order underdamped HP (10.1uF/0.13mH), leaving ~35 deg insufficient tweeter phase lead + 4.3-5.0 kHz hump + Z_min 2.66 Ohm. Next step (S0006): upgrade tweeter HP to 3rd-order (keeping 1.2R pre-LC & 4.3R/8R L-pad) to close the remaining 34.5 deg phase gap to < 5 deg for a deep -25 to -35 dB V-notch null and raise Z_min > 4.0 Ohm.'

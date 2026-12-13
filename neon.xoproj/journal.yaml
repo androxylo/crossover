@@ -605,3 +605,13 @@ object_id: S0005
 summary: champion_state[right] = S0005
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:56:43Z
+action: note_added
+actor: cli
+side: right
+object_id: N0011
+summary: added note N0011
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
