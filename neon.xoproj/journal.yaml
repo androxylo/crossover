@@ -825,3 +825,13 @@ object_id: C0005
 summary: 'C0005: M0013 vs M0019 -> Regressed'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:43:30Z
+action: note_added
+actor: cli
+side: right
+object_id: N0016
+summary: added note N0016
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

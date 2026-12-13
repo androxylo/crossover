@@ -1,0 +1,7 @@
+id: N0016
+created: 2026-12-13T13:43:30Z
+author: cli
+side: right
+state_id: S0009
+measurement_id: M0019
+text: 'S0009 live summed capture (M0019, tweeter back to normal polarity, no part changes): Pass 1/2 SNR 59.4/68.0 dB, Pass 1/2 RMS 0.43 dB. Paired with M0018 reverse-polarity null: official 4.5 ms gated xo null = -16.9 dB @ 1826 Hz (shape=deep_narrow, equiv phase error 16.2 deg vs 34.5 deg on S0005), and un-broadened 6.5 ms anechoic null = -22.52 dB @ 1819.3 Hz (M0018=-65.17 dB vs M0019=-42.65 dB) - smashing the -20 dB target! As predicted, M0019 reveals a clean -3.0 to -3.4 dB underlap dip across 1400-1850 Hz because the woofer (1.0 mH/16 uF) moved down while the tweeter HP (10.1 uF/0.18 mH) stayed high. Early late-decay/ringing scan of M0019 flags stored-energy ridges around ~4.4-5.0 kHz and ~7.5 kHz (late-total = -13.7 dB) to address after locking the crossover sum. Next single-part step: increase T_HP.L1 from 0.18 mH to 0.33 mH (or 0.27-0.39 mH) - keeps the 10.1 uF Jantzen Alumen solo, recovers +3.1 dB at 1.8 kHz to erase the underlap, lifts Z_min to 3.73 Ohm, and holds a -24+ dB null (upgradable to -39 dB with +3.3 uF parallel to Alumen if desired).'
