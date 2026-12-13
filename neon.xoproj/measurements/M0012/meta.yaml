@@ -1,0 +1,31 @@
+schema: roomfir.xo_measurement/1
+id: M0012
+side: right
+state: S0005
+session: SE0002
+taken: 2026-12-13T03:45:54Z
+kind: driver_solo
+active_ways:
+- woofer
+inactive_handling: disconnected
+effective_polarity:
+  woofer: normal
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 20.0
+  end_hz: 20000.0
+  length_s: 2.0
+source:
+  file: raw/c7802c217499dda1ea422764085c8d3fdfe264c2be95e3556fe55d99870884e3.wav
+  sha256: c7802c217499dda1ea422764085c8d3fdfe264c2be95e3556fe55d99870884e3
+  original_name: M0012_DriverSolo.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0

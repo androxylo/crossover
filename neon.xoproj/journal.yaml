@@ -465,3 +465,23 @@ object_id: S0005
 summary: 'S0005 (right) from S0004: added woofer.W_ZOB'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:45:54Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0012
+summary: captured M0012 (right, DriverSolo, ways=woofer, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:45:54Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0012
+summary: computed digest v1 for M0012
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
