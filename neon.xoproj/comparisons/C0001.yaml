@@ -1,0 +1,115 @@
+schema: roomfir.xo_comparison/1
+id: C0001
+type: iteration
+side: right
+a:
+  measurement: M0001
+  state: S0002
+  digest_version: 1
+  config_sha: a9419273b2ffd84e
+b:
+  measurement: M0009
+  state: S0003
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+kind: summed
+position: P1
+state_diff:
+  summary: added tweeter.T_R_SHUNT
+  ops:
+  - op: add_block
+    way: tweeter
+    after: T_R2
+    block:
+      block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  attribution: single_change
+normalization:
+  band: B2
+  offset_db: -1.95
+  control_band_residual_db: 0.85
+  threshold_db: 0.38
+  ok: false
+  warning: 'unaffected band B2 (woofer_passband) changed by 0.85 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+verdict: improved
+confidence: low
+reasons:
+- 'unaffected band B2 (woofer_passband) changed by 0.85 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+summary: 'M0001 (S0002) -> M0009 (S0003) [Summed, P1]: verdict=Improved, confidence=Low; 8 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 4.34
+  b: 1.69
+  delta: -2.65
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B2
+  metric: level_mean_db
+  a: 2.88
+  b: 1.18
+  delta: -1.7
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B3
+  metric: dev_rms_db
+  a: 5.53
+  b: 3.98
+  delta: -1.54
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B3
+  metric: level_mean_db
+  a: 0.86
+  b: -0.62
+  delta: -1.48
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B4
+  metric: dev_rms_db
+  a: 7.93
+  b: 3.08
+  delta: -4.86
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B4
+  metric: level_mean_db
+  a: 7.89
+  b: 2.87
+  delta: -5.03
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B5
+  metric: dev_rms_db
+  a: 4.35
+  b: 1.51
+  delta: -2.84
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B5
+  metric: level_mean_db
+  a: 3.72
+  b: -0.43
+  delta: -4.15
+  threshold: 0.38
+  significant: true
+  better: true
+problems:
+  resolved: []
+  improved:
+  - P012
+  - P008
+  regressed:
+  - P008
+  - P012
+  new: []
