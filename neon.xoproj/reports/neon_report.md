@@ -2,11 +2,34 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (13 states, 25 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0013"); champion L=None R=Some("S0013").
+## Current Circuit Description & Best Schematic (`S0013` — `right`, Champion & Active)
+
+**State:** `S0013` — Swap woofer C1 from 18.2uF to single Audyn 22uF base cap
+
+**Way `tweeter`:**
+```text
+AMP+--[1.2R]--[10.1uF]--T1--[4.3R]--T2-- TWEETER(+)
+  T1 (T_HP -> GND): 0.27mH
+  T2 (T_R_SHUNT -> GND): 8R
+```
+
+**Way `woofer`:**
+```text
+AMP+--[1mH]--T1--T2-- WOOFER(+)
+  T1 (W_LP -> GND): 22uF
+  T2 (W_ZOB -> GND): 4.3R+22uF
+```
+
+Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 840 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
+
+## Project Overview
+
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (13 states, 25 measurements, 25 stale digests); active L=Some("S0001") R=Some("S0013"); champion L=None R=Some("S0013").
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0013` (Swap woofer C1 from 18.2uF to single Audyn 22uF base cap)
-- **States:** 13 | **Measurements:** 25 | **Stale digests:** 0
+- **States:** 13 | **Measurements:** 25 | **Stale digests:** 25
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -231,27 +254,6 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 | `S0011` | right | `S0010` | Active | - | Parallel 2.7uF onto 10.1uF Jantzen Alumen (T_HP.C1 -&gt; 12.8uF) |
 | `S0012` | right | `S0010` | Active | - | Keep 10.1uF Alumen solo on S0010 and increase woofer C1 16uF -&gt; 18.2uF |
 | `S0013` | right | `S0012` | Active | ACTIVE, CHAMPION | Swap woofer C1 from 18.2uF to single Audyn 22uF base cap |
-
-## Current Circuit Description (`S0013`)
-
-Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
-Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 840 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
-
-### ASCII Ladders
-
-**Way `tweeter`:**
-```text
-AMP+--[1.2R]--[10.1uF]--T1--[4.3R]--T2-- TWEETER(+)
-  T1 (T_HP -> GND): 0.27mH
-  T2 (T_R_SHUNT -> GND): 8R
-```
-
-**Way `woofer`:**
-```text
-AMP+--[1mH]--T1--T2-- WOOFER(+)
-  T1 (W_LP -> GND): 22uF
-  T2 (W_ZOB -> GND): 4.3R+22uF
-```
 
 ## Problems Ledger
 
