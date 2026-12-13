@@ -1,0 +1,76 @@
+schema: roomfir.xo_state/1
+id: S0007
+side: right
+title: Swap woofer shunt cap C1 from 9.2uF to 13uF (staying 2nd-order, keeping 10.1uF Alumen)
+parent: S0006
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-variable 2nd-order step keeping the Jantzen Alumen 10.1uF tweeter cap and 1.2R pre-LC resistor: increase woofer shunt C1 from 9.2uF to 13uF to add woofer phase lag and pull the woofer corner down to lock in phase with the 0.18mH/10.1uF tweeter HP.'
+created: 2026-12-13T04:12:30Z
+author: mcp
+tags:
+- baseline
+- rudimentary
+change:
+  summary: woofer.W_LP.C1 9.2uF -> 13uF
+  ops:
+  - op: set_value
+    target: woofer.W_LP.C1
+    to: 13uF
+  hypothesis: Increasing W_LP.C1 from 9.2uF to 13uF aligns woofer and tweeter acoustic phase around ~2.15 kHz and deepens the reverse-polarity null significantly relative to M0015.
+  expected:
+  - measurement_kind: null_reverse
+    band_hz:
+    - 1500.0
+    - 6000.0
+    metric: null_depth_db
+    direction: down
+    tolerance_db: 2.0
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.18mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 13uF
+        L1:
+          L: 0.6mH
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
