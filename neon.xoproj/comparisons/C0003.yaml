@@ -1,0 +1,108 @@
+schema: roomfir.xo_comparison/1
+id: C0003
+type: iteration
+side: right
+a:
+  measurement: M0011
+  state: S0004
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+b:
+  measurement: M0012
+  state: S0005
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+kind: driver_solo
+position: P1
+state_diff:
+  summary: added woofer.W_ZOB
+  ops:
+  - op: add_block
+    way: woofer
+    after: W_LP
+    block:
+      block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
+  attribution: single_change
+verdict: regressed
+confidence: medium
+summary: 'M0011 (S0004) -> M0012 (S0005) [DriverSolo, P1]: verdict=Regressed, confidence=Medium; 7 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.64
+  b: 1.61
+  delta: -0.03
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B2
+  metric: level_mean_db
+  a: -0.2
+  b: 0.51
+  delta: 0.71
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 11.91
+  b: 15.65
+  delta: 3.74
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B3
+  metric: level_mean_db
+  a: -4.66
+  b: -12.66
+  delta: -8.0
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B4
+  metric: dev_rms_db
+  a: 38.31
+  b: 40.48
+  delta: 2.18
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B4
+  metric: level_mean_db
+  a: -37.88
+  b: -40.15
+  delta: -2.27
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B5
+  metric: dev_rms_db
+  a: 51.65
+  b: 52.61
+  delta: 0.96
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B5
+  metric: level_mean_db
+  a: -50.84
+  b: -51.81
+  delta: -0.97
+  threshold: 0.38
+  significant: true
+  better: false
+hypothesis_check:
+- expectation: driver_solo 1500-6000 Hz level_mean_db Down -3.5±1.5 dB
+  observed: -8.00 dB
+  result: partially_met
+problems:
+  resolved: []
+  improved: []
+  regressed: []
+  new: []
