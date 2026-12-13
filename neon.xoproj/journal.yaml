@@ -445,3 +445,13 @@ object_id: woofer
 summary: 'Impedance estimate for right woofer: Re=8.92 Ohm, fs=66.1 Hz, Qms=3.30, Le=0.02 mH, R2=49.0 Ohm || L2=0.97 mH (fit RMS=1.10 dB from 188 obs across 3 measurement(s)).'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:32:47Z
+action: note_added
+actor: cli
+side: right
+object_id: N0008
+summary: added note N0008
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
