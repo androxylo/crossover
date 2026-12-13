@@ -1,0 +1,70 @@
+schema: roomfir.xo_state/1
+id: S0011
+side: right
+title: Parallel 2.7uF onto 10.1uF Jantzen Alumen (T_HP.C1 -> 12.8uF)
+parent: S0010
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-part cap parallel addition keeping the 10.1uF Jantzen Alumen untouched (10.1uF || 2.7uF = 12.8uF), 1.2R pre-LC, 0.27mH (0.25R) tweeter coil, and 1.0mH (0.51R) / 16uF woofer: lowers tweeter HP corner slightly to fill the remaining ~1.5 dB dip at 1.4-1.7 kHz and pull tweeter phase back into alignment with the woofer.'
+created: 2026-12-13T14:08:42Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: tweeter.T_HP.C1 10.1uF -> 12.8uF
+  ops:
+  - op: set_value
+    target: tweeter.T_HP.C1
+    to: 12.8uF
+  hypothesis: Increasing T_HP.C1 from 10.1uF to 12.8uF deepens the reverse-polarity null substantially below M0021 (-14.9 dB @ 1701 Hz) toward -24 to -30 dB around ~1460-1600 Hz while keeping Z_min ~3.67 Ohm.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 12.8uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 16uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
