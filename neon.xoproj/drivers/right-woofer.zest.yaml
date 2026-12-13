@@ -1,672 +1,673 @@
 schema: roomfir.xo_zest/1
 side: right
 way: woofer
-updated_utc: 2026-12-13T03:31:19Z
+updated_utc: 2026-12-13T03:46:09Z
 roomfir_commit: 737c9ea1cb7f-dirty
 model:
-  re_ohm: 8.92206223083054
-  le_mh: 0.019451720554894202
-  r2_ohm: 48.95152702935634
-  l2_mh: 0.9731960019334438
-  res_ohm: 162.54660181889807
-  fs_hz: 66.1392382240524
-  qms: 3.3040369104915697
+  re_ohm: 8.228233763239995
+  le_mh: 0.01964897006566044
+  r2_ohm: 52.04516400941428
+  l2_mh: 1.0487768936313786
+  res_ohm: 161.55523981769684
+  fs_hz: 65.53168248387306
+  qms: 3.4187270653703132
 params:
 - name: re_ohm
-  value: 8.922
-  sigma: 1.299
-  rel_sigma_pct: 14.6
-  prior_dominated: true
+  value: 8.228
+  sigma: 0.813
+  rel_sigma_pct: 9.9
+  prior_dominated: false
 - name: le_mh
-  value: 0.019
-  sigma: 0.03
-  rel_sigma_pct: 155.5
+  value: 0.02
+  sigma: 0.028
+  rel_sigma_pct: 144.4
   prior_dominated: true
 - name: r2_ohm
-  value: 48.952
-  sigma: 17.89
-  rel_sigma_pct: 36.5
+  value: 52.045
+  sigma: 15.263
+  rel_sigma_pct: 29.3
   prior_dominated: false
 - name: l2_mh
-  value: 0.973
-  sigma: 0.108
-  rel_sigma_pct: 11.1
+  value: 1.049
+  sigma: 0.095
+  rel_sigma_pct: 9.1
   prior_dominated: false
 - name: res_ohm
-  value: 162.547
-  sigma: 152.297
-  rel_sigma_pct: 93.7
+  value: 161.555
+  sigma: 139.329
+  rel_sigma_pct: 86.2
   prior_dominated: true
 - name: fs_hz
-  value: 66.139
-  sigma: 42.432
-  rel_sigma_pct: 64.2
+  value: 65.532
+  sigma: 39.006
+  rel_sigma_pct: 59.5
   prior_dominated: true
 - name: qms
-  value: 3.304
-  sigma: 2.87
-  rel_sigma_pct: 86.9
+  value: 3.419
+  sigma: 2.751
+  rel_sigma_pct: 80.5
   prior_dominated: true
-derived_qts_est: 0.172
-derived_z_min_ohm: 9.44
-derived_z_min_freq_hz: 678.1
-fit_rms_db: 1.1
+derived_qts_est: 0.166
+derived_z_min_ohm: 8.74
+derived_z_min_freq_hz: 640.0
+fit_rms_db: 0.96
 measurements_used:
 - M0003
 - M0005
 - M0011
-observations_count: 188
+- M0012
+observations_count: 278
 curve_12oct:
 - freq_hz: 20.0
-  z_mag_ohm: 19.45
-  z_phase_deg: 57.1
-  z_mag_ci_pct: 110.1
+  z_mag_ohm: 18.65
+  z_phase_deg: 58.4
+  z_mag_ci_pct: 104.3
   unconstrained: true
 - freq_hz: 21.2
-  z_mag_ohm: 20.56
-  z_phase_deg: 58.3
-  z_mag_ci_pct: 114.5
+  z_mag_ohm: 19.74
+  z_phase_deg: 59.5
+  z_mag_ci_pct: 108.2
   unconstrained: true
 - freq_hz: 22.4
-  z_mag_ohm: 21.79
-  z_phase_deg: 59.4
-  z_mag_ci_pct: 118.9
+  z_mag_ohm: 20.96
+  z_phase_deg: 60.6
+  z_mag_ci_pct: 112.2
   unconstrained: true
 - freq_hz: 23.8
-  z_mag_ohm: 23.17
-  z_phase_deg: 60.5
-  z_mag_ci_pct: 123.4
+  z_mag_ohm: 22.31
+  z_phase_deg: 61.6
+  z_mag_ci_pct: 116.4
   unconstrained: true
 - freq_hz: 25.2
-  z_mag_ohm: 24.71
-  z_phase_deg: 61.4
-  z_mag_ci_pct: 128.1
+  z_mag_ohm: 23.82
+  z_phase_deg: 62.5
+  z_mag_ci_pct: 120.6
   unconstrained: true
 - freq_hz: 26.7
-  z_mag_ohm: 26.44
-  z_phase_deg: 62.2
-  z_mag_ci_pct: 132.9
+  z_mag_ohm: 25.52
+  z_phase_deg: 63.3
+  z_mag_ci_pct: 125.1
   unconstrained: true
 - freq_hz: 28.3
-  z_mag_ohm: 28.39
-  z_phase_deg: 63.0
-  z_mag_ci_pct: 138.1
+  z_mag_ohm: 27.44
+  z_phase_deg: 64.0
+  z_mag_ci_pct: 129.9
   unconstrained: true
 - freq_hz: 30.0
-  z_mag_ohm: 30.62
-  z_phase_deg: 63.6
-  z_mag_ci_pct: 143.6
+  z_mag_ohm: 29.63
+  z_phase_deg: 64.6
+  z_mag_ci_pct: 135.0
   unconstrained: true
 - freq_hz: 31.7
-  z_mag_ohm: 33.17
-  z_phase_deg: 64.0
-  z_mag_ci_pct: 149.6
+  z_mag_ohm: 32.15
+  z_phase_deg: 65.0
+  z_mag_ci_pct: 140.6
   unconstrained: true
 - freq_hz: 33.6
-  z_mag_ohm: 36.12
-  z_phase_deg: 64.3
-  z_mag_ci_pct: 156.2
+  z_mag_ohm: 35.06
+  z_phase_deg: 65.3
+  z_mag_ci_pct: 146.9
   unconstrained: true
 - freq_hz: 35.6
-  z_mag_ohm: 39.57
-  z_phase_deg: 64.4
-  z_mag_ci_pct: 163.7
+  z_mag_ohm: 38.47
+  z_phase_deg: 65.3
+  z_mag_ci_pct: 154.0
   unconstrained: true
 - freq_hz: 37.8
-  z_mag_ohm: 43.65
-  z_phase_deg: 64.3
-  z_mag_ci_pct: 172.2
+  z_mag_ohm: 42.52
+  z_phase_deg: 65.1
+  z_mag_ci_pct: 162.2
   unconstrained: true
 - freq_hz: 40.0
-  z_mag_ohm: 48.54
-  z_phase_deg: 63.8
-  z_mag_ci_pct: 182.0
+  z_mag_ohm: 47.38
+  z_phase_deg: 64.6
+  z_mag_ci_pct: 171.7
   unconstrained: true
 - freq_hz: 42.4
-  z_mag_ohm: 54.49
-  z_phase_deg: 62.9
-  z_mag_ci_pct: 193.5
+  z_mag_ohm: 53.33
+  z_phase_deg: 63.6
+  z_mag_ci_pct: 182.8
   unconstrained: true
 - freq_hz: 44.9
-  z_mag_ohm: 61.87
-  z_phase_deg: 61.5
-  z_mag_ci_pct: 200.0
+  z_mag_ohm: 60.75
+  z_phase_deg: 62.1
+  z_mag_ci_pct: 196.0
   unconstrained: true
 - freq_hz: 47.6
-  z_mag_ohm: 71.21
-  z_phase_deg: 59.3
+  z_mag_ohm: 70.2
+  z_phase_deg: 59.8
   z_mag_ci_pct: 200.0
   unconstrained: true
 - freq_hz: 50.4
-  z_mag_ohm: 83.25
-  z_phase_deg: 55.9
+  z_mag_ohm: 82.49
+  z_phase_deg: 56.3
   z_mag_ci_pct: 200.0
   unconstrained: true
 - freq_hz: 53.4
-  z_mag_ohm: 99.01
-  z_phase_deg: 50.8
+  z_mag_ohm: 98.71
+  z_phase_deg: 50.9
   z_mag_ci_pct: 200.0
   unconstrained: true
 - freq_hz: 56.6
-  z_mag_ohm: 119.43
-  z_phase_deg: 43.1
+  z_mag_ohm: 119.9
+  z_phase_deg: 42.6
   z_mag_ci_pct: 200.0
   unconstrained: true
 - freq_hz: 59.9
-  z_mag_ohm: 143.9
-  z_phase_deg: 31.3
+  z_mag_ohm: 145.11
+  z_phase_deg: 29.9
   z_mag_ci_pct: 200.0
   unconstrained: true
 - freq_hz: 63.5
-  z_mag_ohm: 165.68
-  z_phase_deg: 14.4
-  z_mag_ci_pct: 163.6
+  z_mag_ohm: 166.06
+  z_phase_deg: 11.7
+  z_mag_ci_pct: 139.3
   unconstrained: true
 - freq_hz: 67.3
-  z_mag_ohm: 170.36
-  z_phase_deg: -5.9
-  z_mag_ci_pct: 79.4
+  z_mag_ohm: 167.06
+  z_phase_deg: -9.5
+  z_mag_ci_pct: 78.9
   unconstrained: true
 - freq_hz: 71.3
-  z_mag_ohm: 153.58
-  z_phase_deg: -24.7
-  z_mag_ci_pct: 141.7
+  z_mag_ohm: 147.03
+  z_phase_deg: -28.1
+  z_mag_ci_pct: 145.7
   unconstrained: true
 - freq_hz: 75.5
-  z_mag_ohm: 128.69
-  z_phase_deg: -38.5
-  z_mag_ci_pct: 170.1
+  z_mag_ohm: 121.53
+  z_phase_deg: -41.3
+  z_mag_ci_pct: 163.0
   unconstrained: true
 - freq_hz: 80.0
-  z_mag_ohm: 106.21
-  z_phase_deg: -47.7
-  z_mag_ci_pct: 161.0
+  z_mag_ohm: 99.77
+  z_phase_deg: -49.9
+  z_mag_ci_pct: 149.3
   unconstrained: true
 - freq_hz: 84.8
-  z_mag_ohm: 88.55
-  z_phase_deg: -53.7
-  z_mag_ci_pct: 140.6
+  z_mag_ohm: 83.06
+  z_phase_deg: -55.5
+  z_mag_ci_pct: 128.2
   unconstrained: true
 - freq_hz: 89.8
-  z_mag_ohm: 75.06
-  z_phase_deg: -57.7
-  z_mag_ci_pct: 120.0
+  z_mag_ohm: 70.41
+  z_phase_deg: -59.1
+  z_mag_ci_pct: 108.2
   unconstrained: true
 - freq_hz: 95.1
-  z_mag_ohm: 64.68
-  z_phase_deg: -60.3
-  z_mag_ci_pct: 102.1
+  z_mag_ohm: 60.7
+  z_phase_deg: -61.5
+  z_mag_ci_pct: 91.3
   unconstrained: true
 - freq_hz: 100.8
-  z_mag_ohm: 56.54
-  z_phase_deg: -62.0
-  z_mag_ci_pct: 87.4
+  z_mag_ohm: 53.09
+  z_phase_deg: -63.1
+  z_mag_ci_pct: 77.4
   unconstrained: true
 - freq_hz: 106.8
-  z_mag_ohm: 50.02
-  z_phase_deg: -63.0
-  z_mag_ci_pct: 75.4
+  z_mag_ohm: 47.0
+  z_phase_deg: -64.0
+  z_mag_ci_pct: 66.1
   unconstrained: true
 - freq_hz: 113.1
-  z_mag_ohm: 44.71
-  z_phase_deg: -63.6
-  z_mag_ci_pct: 65.7
+  z_mag_ohm: 42.02
+  z_phase_deg: -64.5
+  z_mag_ci_pct: 57.0
   unconstrained: true
 - freq_hz: 119.9
-  z_mag_ohm: 40.3
-  z_phase_deg: -63.8
-  z_mag_ci_pct: 57.8
+  z_mag_ohm: 37.88
+  z_phase_deg: -64.6
+  z_mag_ci_pct: 49.5
   unconstrained: true
 - freq_hz: 127.0
-  z_mag_ohm: 36.58
-  z_phase_deg: -63.7
-  z_mag_ci_pct: 51.4
+  z_mag_ohm: 34.38
+  z_phase_deg: -64.5
+  z_mag_ci_pct: 43.4
   unconstrained: true
 - freq_hz: 134.5
-  z_mag_ohm: 33.41
-  z_phase_deg: -63.4
-  z_mag_ci_pct: 46.1
+  z_mag_ohm: 31.4
+  z_phase_deg: -64.2
+  z_mag_ci_pct: 38.4
   unconstrained: true
 - freq_hz: 142.5
-  z_mag_ohm: 30.67
-  z_phase_deg: -62.9
-  z_mag_ci_pct: 41.8
+  z_mag_ohm: 28.82
+  z_phase_deg: -63.6
+  z_mag_ci_pct: 34.2
   unconstrained: true
 - freq_hz: 151.0
-  z_mag_ohm: 28.29
-  z_phase_deg: -62.2
-  z_mag_ci_pct: 38.2
+  z_mag_ohm: 26.56
+  z_phase_deg: -62.9
+  z_mag_ci_pct: 30.7
   unconstrained: true
 - freq_hz: 160.0
-  z_mag_ohm: 26.19
-  z_phase_deg: -61.3
-  z_mag_ci_pct: 35.2
+  z_mag_ohm: 24.58
+  z_phase_deg: -62.0
+  z_mag_ci_pct: 27.9
   unconstrained: true
 - freq_hz: 169.5
-  z_mag_ohm: 24.34
-  z_phase_deg: -60.4
-  z_mag_ci_pct: 32.7
+  z_mag_ohm: 22.83
+  z_phase_deg: -61.0
+  z_mag_ci_pct: 25.4
   unconstrained: true
 - freq_hz: 179.6
-  z_mag_ohm: 22.69
-  z_phase_deg: -59.2
-  z_mag_ci_pct: 30.5
+  z_mag_ohm: 21.26
+  z_phase_deg: -59.9
+  z_mag_ci_pct: 23.4
   unconstrained: true
 - freq_hz: 190.3
-  z_mag_ohm: 21.22
-  z_phase_deg: -58.0
-  z_mag_ci_pct: 28.6
+  z_mag_ohm: 19.86
+  z_phase_deg: -58.6
+  z_mag_ci_pct: 21.6
   unconstrained: true
 - freq_hz: 201.6
-  z_mag_ohm: 19.89
-  z_phase_deg: -56.6
-  z_mag_ci_pct: 27.0
+  z_mag_ohm: 18.59
+  z_phase_deg: -57.2
+  z_mag_ci_pct: 20.1
   unconstrained: true
 - freq_hz: 213.6
-  z_mag_ohm: 18.7
-  z_phase_deg: -55.1
-  z_mag_ci_pct: 25.5
+  z_mag_ohm: 17.45
+  z_phase_deg: -55.7
+  z_mag_ci_pct: 18.8
   unconstrained: true
 - freq_hz: 226.3
-  z_mag_ohm: 17.62
-  z_phase_deg: -53.5
-  z_mag_ci_pct: 24.1
+  z_mag_ohm: 16.42
+  z_phase_deg: -54.1
+  z_mag_ci_pct: 17.6
   unconstrained: true
 - freq_hz: 239.7
-  z_mag_ohm: 16.64
-  z_phase_deg: -51.8
-  z_mag_ci_pct: 22.8
+  z_mag_ohm: 15.49
+  z_phase_deg: -52.3
+  z_mag_ci_pct: 16.6
   unconstrained: true
 - freq_hz: 254.0
-  z_mag_ohm: 15.75
-  z_phase_deg: -50.0
-  z_mag_ci_pct: 21.5
+  z_mag_ohm: 14.63
+  z_phase_deg: -50.4
+  z_mag_ci_pct: 15.6
   unconstrained: true
 - freq_hz: 269.1
-  z_mag_ohm: 14.94
-  z_phase_deg: -48.0
-  z_mag_ci_pct: 20.4
-  unconstrained: true
+  z_mag_ohm: 13.86
+  z_phase_deg: -48.4
+  z_mag_ci_pct: 14.7
+  unconstrained: false
 - freq_hz: 285.1
-  z_mag_ohm: 14.21
-  z_phase_deg: -46.0
-  z_mag_ci_pct: 19.2
-  unconstrained: true
+  z_mag_ohm: 13.16
+  z_phase_deg: -46.2
+  z_mag_ci_pct: 13.8
+  unconstrained: false
 - freq_hz: 302.0
-  z_mag_ohm: 13.55
-  z_phase_deg: -43.8
-  z_mag_ci_pct: 18.1
-  unconstrained: true
-- freq_hz: 320.0
-  z_mag_ohm: 12.95
-  z_phase_deg: -41.5
-  z_mag_ci_pct: 17.1
-  unconstrained: true
-- freq_hz: 339.0
-  z_mag_ohm: 12.4
-  z_phase_deg: -39.1
-  z_mag_ci_pct: 16.1
-  unconstrained: true
-- freq_hz: 359.2
-  z_mag_ohm: 11.91
-  z_phase_deg: -36.6
-  z_mag_ci_pct: 15.1
-  unconstrained: true
-- freq_hz: 380.5
-  z_mag_ohm: 11.48
-  z_phase_deg: -34.0
-  z_mag_ci_pct: 14.3
-  unconstrained: false
-- freq_hz: 403.2
-  z_mag_ohm: 11.08
-  z_phase_deg: -31.3
-  z_mag_ci_pct: 13.6
-  unconstrained: false
-- freq_hz: 427.1
-  z_mag_ohm: 10.74
-  z_phase_deg: -28.5
+  z_mag_ohm: 12.52
+  z_phase_deg: -43.9
   z_mag_ci_pct: 13.0
   unconstrained: false
-- freq_hz: 452.5
-  z_mag_ohm: 10.44
-  z_phase_deg: -25.6
-  z_mag_ci_pct: 12.6
-  unconstrained: false
-- freq_hz: 479.5
-  z_mag_ohm: 10.18
-  z_phase_deg: -22.7
-  z_mag_ci_pct: 12.3
-  unconstrained: false
-- freq_hz: 508.0
-  z_mag_ohm: 9.96
-  z_phase_deg: -19.7
-  z_mag_ci_pct: 12.1
-  unconstrained: false
-- freq_hz: 538.2
-  z_mag_ohm: 9.78
-  z_phase_deg: -16.6
-  z_mag_ci_pct: 12.1
-  unconstrained: false
-- freq_hz: 570.2
-  z_mag_ohm: 9.64
-  z_phase_deg: -13.4
-  z_mag_ci_pct: 12.1
-  unconstrained: false
-- freq_hz: 604.1
-  z_mag_ohm: 9.53
-  z_phase_deg: -10.3
-  z_mag_ci_pct: 12.1
-  unconstrained: false
-- freq_hz: 640.0
-  z_mag_ohm: 9.47
-  z_phase_deg: -7.1
+- freq_hz: 320.0
+  z_mag_ohm: 11.94
+  z_phase_deg: -41.5
   z_mag_ci_pct: 12.2
   unconstrained: false
-- freq_hz: 678.1
-  z_mag_ohm: 9.44
-  z_phase_deg: -3.9
-  z_mag_ci_pct: 12.1
+- freq_hz: 339.0
+  z_mag_ohm: 11.42
+  z_phase_deg: -39.0
+  z_mag_ci_pct: 11.5
   unconstrained: false
-- freq_hz: 718.4
-  z_mag_ohm: 9.44
-  z_phase_deg: -0.7
-  z_mag_ci_pct: 12.1
+- freq_hz: 359.2
+  z_mag_ohm: 10.95
+  z_phase_deg: -36.3
+  z_mag_ci_pct: 10.8
   unconstrained: false
-- freq_hz: 761.1
-  z_mag_ohm: 9.48
-  z_phase_deg: 2.4
-  z_mag_ci_pct: 11.9
-  unconstrained: false
-- freq_hz: 806.3
-  z_mag_ohm: 9.56
-  z_phase_deg: 5.5
-  z_mag_ci_pct: 11.6
-  unconstrained: false
-- freq_hz: 854.3
-  z_mag_ohm: 9.67
-  z_phase_deg: 8.6
-  z_mag_ci_pct: 11.2
-  unconstrained: false
-- freq_hz: 905.1
-  z_mag_ohm: 9.82
-  z_phase_deg: 11.5
-  z_mag_ci_pct: 10.7
-  unconstrained: false
-- freq_hz: 958.9
-  z_mag_ohm: 10.0
-  z_phase_deg: 14.4
+- freq_hz: 380.5
+  z_mag_ohm: 10.53
+  z_phase_deg: -33.5
   z_mag_ci_pct: 10.2
   unconstrained: false
-- freq_hz: 1015.9
-  z_mag_ohm: 10.22
-  z_phase_deg: 17.2
-  z_mag_ci_pct: 9.6
+- freq_hz: 403.2
+  z_mag_ohm: 10.16
+  z_phase_deg: -30.6
+  z_mag_ci_pct: 9.7
   unconstrained: false
-- freq_hz: 1076.3
-  z_mag_ohm: 10.47
-  z_phase_deg: 19.9
+- freq_hz: 427.1
+  z_mag_ohm: 9.84
+  z_phase_deg: -27.6
+  z_mag_ci_pct: 9.2
+  unconstrained: false
+- freq_hz: 452.5
+  z_mag_ohm: 9.55
+  z_phase_deg: -24.4
   z_mag_ci_pct: 8.9
   unconstrained: false
-- freq_hz: 1140.4
-  z_mag_ohm: 10.76
-  z_phase_deg: 22.5
+- freq_hz: 479.5
+  z_mag_ohm: 9.32
+  z_phase_deg: -21.2
+  z_mag_ci_pct: 8.7
+  unconstrained: false
+- freq_hz: 508.0
+  z_mag_ohm: 9.12
+  z_phase_deg: -17.8
+  z_mag_ci_pct: 8.5
+  unconstrained: false
+- freq_hz: 538.2
+  z_mag_ohm: 8.96
+  z_phase_deg: -14.5
+  z_mag_ci_pct: 8.4
+  unconstrained: false
+- freq_hz: 570.2
+  z_mag_ohm: 8.85
+  z_phase_deg: -11.0
+  z_mag_ci_pct: 8.4
+  unconstrained: false
+- freq_hz: 604.1
+  z_mag_ohm: 8.77
+  z_phase_deg: -7.5
+  z_mag_ci_pct: 8.4
+  unconstrained: false
+- freq_hz: 640.0
+  z_mag_ohm: 8.74
+  z_phase_deg: -4.0
   z_mag_ci_pct: 8.3
   unconstrained: false
-- freq_hz: 1208.2
-  z_mag_ohm: 11.09
-  z_phase_deg: 24.9
-  z_mag_ci_pct: 7.7
+- freq_hz: 678.1
+  z_mag_ohm: 8.74
+  z_phase_deg: -0.6
+  z_mag_ci_pct: 8.2
   unconstrained: false
-- freq_hz: 1280.0
-  z_mag_ohm: 11.45
-  z_phase_deg: 27.2
-  z_mag_ci_pct: 7.1
+- freq_hz: 718.4
+  z_mag_ohm: 8.78
+  z_phase_deg: 2.9
+  z_mag_ci_pct: 8.1
   unconstrained: false
-- freq_hz: 1356.1
-  z_mag_ohm: 11.85
-  z_phase_deg: 29.4
+- freq_hz: 761.1
+  z_mag_ohm: 8.86
+  z_phase_deg: 6.3
+  z_mag_ci_pct: 7.8
+  unconstrained: false
+- freq_hz: 806.3
+  z_mag_ohm: 8.98
+  z_phase_deg: 9.6
+  z_mag_ci_pct: 7.6
+  unconstrained: false
+- freq_hz: 854.3
+  z_mag_ohm: 9.14
+  z_phase_deg: 12.8
+  z_mag_ci_pct: 7.2
+  unconstrained: false
+- freq_hz: 905.1
+  z_mag_ohm: 9.33
+  z_phase_deg: 15.9
+  z_mag_ci_pct: 6.9
+  unconstrained: false
+- freq_hz: 958.9
+  z_mag_ohm: 9.57
+  z_phase_deg: 18.9
   z_mag_ci_pct: 6.5
   unconstrained: false
-- freq_hz: 1436.8
-  z_mag_ohm: 12.29
-  z_phase_deg: 31.5
+- freq_hz: 1015.9
+  z_mag_ohm: 9.84
+  z_phase_deg: 21.8
   z_mag_ci_pct: 6.1
   unconstrained: false
-- freq_hz: 1522.2
-  z_mag_ohm: 12.77
-  z_phase_deg: 33.4
+- freq_hz: 1076.3
+  z_mag_ohm: 10.14
+  z_phase_deg: 24.5
   z_mag_ci_pct: 5.7
+  unconstrained: false
+- freq_hz: 1140.4
+  z_mag_ohm: 10.49
+  z_phase_deg: 27.1
+  z_mag_ci_pct: 5.3
+  unconstrained: false
+- freq_hz: 1208.2
+  z_mag_ohm: 10.87
+  z_phase_deg: 29.5
+  z_mag_ci_pct: 5.1
+  unconstrained: false
+- freq_hz: 1280.0
+  z_mag_ohm: 11.29
+  z_phase_deg: 31.8
+  z_mag_ci_pct: 4.8
+  unconstrained: false
+- freq_hz: 1356.1
+  z_mag_ohm: 11.75
+  z_phase_deg: 33.9
+  z_mag_ci_pct: 4.7
+  unconstrained: false
+- freq_hz: 1436.8
+  z_mag_ohm: 12.25
+  z_phase_deg: 35.9
+  z_mag_ci_pct: 4.6
+  unconstrained: false
+- freq_hz: 1522.2
+  z_mag_ohm: 12.79
+  z_phase_deg: 37.7
+  z_mag_ci_pct: 4.6
   unconstrained: false
 - freq_hz: 1612.7
-  z_mag_ohm: 13.28
-  z_phase_deg: 35.2
-  z_mag_ci_pct: 5.4
+  z_mag_ohm: 13.37
+  z_phase_deg: 39.4
+  z_mag_ci_pct: 4.6
   unconstrained: false
 - freq_hz: 1708.6
-  z_mag_ohm: 13.84
-  z_phase_deg: 36.8
-  z_mag_ci_pct: 5.3
+  z_mag_ohm: 13.99
+  z_phase_deg: 40.9
+  z_mag_ci_pct: 4.7
   unconstrained: false
 - freq_hz: 1810.2
-  z_mag_ohm: 14.43
-  z_phase_deg: 38.3
-  z_mag_ci_pct: 5.2
+  z_mag_ohm: 14.65
+  z_phase_deg: 42.2
+  z_mag_ci_pct: 4.8
   unconstrained: false
 - freq_hz: 1917.8
-  z_mag_ohm: 15.07
-  z_phase_deg: 39.7
-  z_mag_ci_pct: 5.3
+  z_mag_ohm: 15.35
+  z_phase_deg: 43.4
+  z_mag_ci_pct: 4.9
   unconstrained: false
 - freq_hz: 2031.9
-  z_mag_ohm: 15.75
-  z_phase_deg: 40.9
-  z_mag_ci_pct: 5.3
+  z_mag_ohm: 16.09
+  z_phase_deg: 44.5
+  z_mag_ci_pct: 5.1
   unconstrained: false
 - freq_hz: 2152.7
-  z_mag_ohm: 16.47
-  z_phase_deg: 42.0
-  z_mag_ci_pct: 5.4
+  z_mag_ohm: 16.88
+  z_phase_deg: 45.5
+  z_mag_ci_pct: 5.2
   unconstrained: false
 - freq_hz: 2280.7
-  z_mag_ohm: 17.24
-  z_phase_deg: 43.0
-  z_mag_ci_pct: 5.5
+  z_mag_ohm: 17.71
+  z_phase_deg: 46.3
+  z_mag_ci_pct: 5.3
   unconstrained: false
 - freq_hz: 2416.3
-  z_mag_ohm: 18.04
-  z_phase_deg: 43.8
-  z_mag_ci_pct: 5.6
+  z_mag_ohm: 18.59
+  z_phase_deg: 46.9
+  z_mag_ci_pct: 5.4
   unconstrained: false
 - freq_hz: 2560.0
-  z_mag_ohm: 18.89
-  z_phase_deg: 44.5
-  z_mag_ci_pct: 5.7
+  z_mag_ohm: 19.5
+  z_phase_deg: 47.5
+  z_mag_ci_pct: 5.5
   unconstrained: false
 - freq_hz: 2712.2
-  z_mag_ohm: 19.78
-  z_phase_deg: 45.1
-  z_mag_ci_pct: 5.8
+  z_mag_ohm: 20.47
+  z_phase_deg: 47.9
+  z_mag_ci_pct: 5.6
   unconstrained: false
 - freq_hz: 2873.5
-  z_mag_ohm: 20.72
-  z_phase_deg: 45.5
-  z_mag_ci_pct: 5.8
+  z_mag_ohm: 21.47
+  z_phase_deg: 48.2
+  z_mag_ci_pct: 5.7
   unconstrained: false
 - freq_hz: 3044.4
-  z_mag_ohm: 21.7
-  z_phase_deg: 45.8
-  z_mag_ci_pct: 5.8
+  z_mag_ohm: 22.52
+  z_phase_deg: 48.3
+  z_mag_ci_pct: 5.7
   unconstrained: false
 - freq_hz: 3225.4
-  z_mag_ohm: 22.71
-  z_phase_deg: 46.0
-  z_mag_ci_pct: 5.9
+  z_mag_ohm: 23.61
+  z_phase_deg: 48.4
+  z_mag_ci_pct: 5.8
   unconstrained: false
 - freq_hz: 3417.2
-  z_mag_ohm: 23.77
-  z_phase_deg: 46.1
+  z_mag_ohm: 24.74
+  z_phase_deg: 48.3
   z_mag_ci_pct: 5.9
   unconstrained: false
 - freq_hz: 3620.4
-  z_mag_ohm: 24.87
-  z_phase_deg: 46.1
-  z_mag_ci_pct: 5.9
-  unconstrained: false
-- freq_hz: 3835.7
-  z_mag_ohm: 26.0
-  z_phase_deg: 46.0
-  z_mag_ci_pct: 5.9
-  unconstrained: false
-- freq_hz: 4063.7
-  z_mag_ohm: 27.16
-  z_phase_deg: 45.7
+  z_mag_ohm: 25.9
+  z_phase_deg: 48.2
   z_mag_ci_pct: 6.0
   unconstrained: false
-- freq_hz: 4305.4
-  z_mag_ohm: 28.35
-  z_phase_deg: 45.4
+- freq_hz: 3835.7
+  z_mag_ohm: 27.11
+  z_phase_deg: 47.9
   z_mag_ci_pct: 6.1
   unconstrained: false
+- freq_hz: 4063.7
+  z_mag_ohm: 28.34
+  z_phase_deg: 47.6
+  z_mag_ci_pct: 6.2
+  unconstrained: false
+- freq_hz: 4305.4
+  z_mag_ohm: 29.6
+  z_phase_deg: 47.1
+  z_mag_ci_pct: 6.4
+  unconstrained: false
 - freq_hz: 4561.4
-  z_mag_ohm: 29.57
-  z_phase_deg: 45.0
-  z_mag_ci_pct: 6.3
+  z_mag_ohm: 30.89
+  z_phase_deg: 46.5
+  z_mag_ci_pct: 6.7
   unconstrained: false
 - freq_hz: 4832.6
-  z_mag_ohm: 30.81
-  z_phase_deg: 44.4
-  z_mag_ci_pct: 6.6
-  unconstrained: false
-- freq_hz: 5120.0
-  z_mag_ohm: 32.07
-  z_phase_deg: 43.8
+  z_mag_ohm: 32.2
+  z_phase_deg: 45.9
   z_mag_ci_pct: 7.0
   unconstrained: false
+- freq_hz: 5120.0
+  z_mag_ohm: 33.53
+  z_phase_deg: 45.2
+  z_mag_ci_pct: 7.3
+  unconstrained: false
 - freq_hz: 5424.5
-  z_mag_ohm: 33.34
-  z_phase_deg: 43.1
-  z_mag_ci_pct: 7.5
+  z_mag_ohm: 34.86
+  z_phase_deg: 44.4
+  z_mag_ci_pct: 7.7
   unconstrained: false
 - freq_hz: 5747.0
-  z_mag_ohm: 34.61
-  z_phase_deg: 42.4
-  z_mag_ci_pct: 8.1
+  z_mag_ohm: 36.2
+  z_phase_deg: 43.5
+  z_mag_ci_pct: 8.2
   unconstrained: false
 - freq_hz: 6088.7
-  z_mag_ohm: 35.89
-  z_phase_deg: 41.5
+  z_mag_ohm: 37.54
+  z_phase_deg: 42.6
   z_mag_ci_pct: 8.8
   unconstrained: false
 - freq_hz: 6450.8
-  z_mag_ohm: 37.16
-  z_phase_deg: 40.6
-  z_mag_ci_pct: 9.5
+  z_mag_ohm: 38.87
+  z_phase_deg: 41.6
+  z_mag_ci_pct: 9.4
   unconstrained: false
 - freq_hz: 6834.4
-  z_mag_ohm: 38.41
-  z_phase_deg: 39.7
-  z_mag_ci_pct: 10.4
+  z_mag_ohm: 40.18
+  z_phase_deg: 40.6
+  z_mag_ci_pct: 10.0
   unconstrained: false
 - freq_hz: 7240.8
-  z_mag_ohm: 39.65
-  z_phase_deg: 38.7
-  z_mag_ci_pct: 11.3
+  z_mag_ohm: 41.48
+  z_phase_deg: 39.5
+  z_mag_ci_pct: 10.7
   unconstrained: false
 - freq_hz: 7671.3
-  z_mag_ohm: 40.87
-  z_phase_deg: 37.7
-  z_mag_ci_pct: 12.3
+  z_mag_ohm: 42.74
+  z_phase_deg: 38.4
+  z_mag_ci_pct: 11.4
   unconstrained: false
 - freq_hz: 8127.5
-  z_mag_ohm: 42.06
-  z_phase_deg: 36.6
-  z_mag_ci_pct: 13.3
+  z_mag_ohm: 43.98
+  z_phase_deg: 37.3
+  z_mag_ci_pct: 12.1
   unconstrained: false
 - freq_hz: 8610.8
-  z_mag_ohm: 43.21
-  z_phase_deg: 35.5
-  z_mag_ci_pct: 14.3
+  z_mag_ohm: 45.18
+  z_phase_deg: 36.1
+  z_mag_ci_pct: 12.9
   unconstrained: false
 - freq_hz: 9122.8
-  z_mag_ohm: 44.32
-  z_phase_deg: 34.4
-  z_mag_ci_pct: 15.3
-  unconstrained: true
+  z_mag_ohm: 46.33
+  z_phase_deg: 34.9
+  z_mag_ci_pct: 13.6
+  unconstrained: false
 - freq_hz: 9665.3
-  z_mag_ohm: 45.39
-  z_phase_deg: 33.3
-  z_mag_ci_pct: 16.4
-  unconstrained: true
+  z_mag_ohm: 47.44
+  z_phase_deg: 33.8
+  z_mag_ci_pct: 14.4
+  unconstrained: false
 - freq_hz: 10240.0
-  z_mag_ohm: 46.41
-  z_phase_deg: 32.1
-  z_mag_ci_pct: 17.4
+  z_mag_ohm: 48.5
+  z_phase_deg: 32.6
+  z_mag_ci_pct: 15.1
   unconstrained: true
 - freq_hz: 10848.9
-  z_mag_ohm: 47.39
-  z_phase_deg: 31.0
-  z_mag_ci_pct: 18.4
+  z_mag_ohm: 49.51
+  z_phase_deg: 31.4
+  z_mag_ci_pct: 15.9
   unconstrained: true
 - freq_hz: 11494.0
-  z_mag_ohm: 48.31
-  z_phase_deg: 29.9
-  z_mag_ci_pct: 19.4
+  z_mag_ohm: 50.46
+  z_phase_deg: 30.3
+  z_mag_ci_pct: 16.6
   unconstrained: true
 - freq_hz: 12177.5
-  z_mag_ohm: 49.18
-  z_phase_deg: 28.8
-  z_mag_ci_pct: 20.4
+  z_mag_ohm: 51.36
+  z_phase_deg: 29.1
+  z_mag_ci_pct: 17.3
   unconstrained: true
 - freq_hz: 12901.6
-  z_mag_ohm: 50.0
-  z_phase_deg: 27.7
-  z_mag_ci_pct: 21.3
+  z_mag_ohm: 52.21
+  z_phase_deg: 28.0
+  z_mag_ci_pct: 17.9
   unconstrained: true
 - freq_hz: 13668.8
-  z_mag_ohm: 50.77
-  z_phase_deg: 26.7
-  z_mag_ci_pct: 22.2
+  z_mag_ohm: 53.0
+  z_phase_deg: 26.9
+  z_mag_ci_pct: 18.6
   unconstrained: true
 - freq_hz: 14481.5
-  z_mag_ohm: 51.48
-  z_phase_deg: 25.6
-  z_mag_ci_pct: 23.0
+  z_mag_ohm: 53.73
+  z_phase_deg: 25.9
+  z_mag_ci_pct: 19.2
   unconstrained: true
 - freq_hz: 15342.7
-  z_mag_ohm: 52.15
-  z_phase_deg: 24.6
-  z_mag_ci_pct: 23.8
+  z_mag_ohm: 54.41
+  z_phase_deg: 24.9
+  z_mag_ci_pct: 19.7
   unconstrained: true
 - freq_hz: 16255.0
-  z_mag_ohm: 52.76
-  z_phase_deg: 23.7
-  z_mag_ci_pct: 24.5
+  z_mag_ohm: 55.04
+  z_phase_deg: 23.9
+  z_mag_ci_pct: 20.3
   unconstrained: true
 - freq_hz: 17221.6
-  z_mag_ohm: 53.33
-  z_phase_deg: 22.8
-  z_mag_ci_pct: 25.2
+  z_mag_ohm: 55.62
+  z_phase_deg: 22.9
+  z_mag_ci_pct: 20.8
   unconstrained: true
 - freq_hz: 18245.6
-  z_mag_ohm: 53.85
-  z_phase_deg: 21.9
-  z_mag_ci_pct: 25.9
+  z_mag_ohm: 56.16
+  z_phase_deg: 22.0
+  z_mag_ci_pct: 21.2
   unconstrained: true
 - freq_hz: 19330.5
-  z_mag_ohm: 54.33
-  z_phase_deg: 21.0
-  z_mag_ci_pct: 26.5
+  z_mag_ohm: 56.65
+  z_phase_deg: 21.2
+  z_mag_ci_pct: 21.6
   unconstrained: true
 unconstrained_bands:
 - - 20.0
-  - 359.2
-- - 9122.8
+  - 254.0
+- - 10240.0
   - 19330.5
 probe_suggestions:
 - rank: 1
   probe_r_ohm: 22.0
   probe_label: 22R
-  expected_uncertainty_reduction_pct: 45.5
+  expected_uncertainty_reduction_pct: 44.4
   target_band_hz:
   - 25.0
   - 1600.0
@@ -674,7 +675,7 @@ probe_suggestions:
 - rank: 2
   probe_r_ohm: 10.0
   probe_label: 10R
-  expected_uncertainty_reduction_pct: 41.1
+  expected_uncertainty_reduction_pct: 39.7
   target_band_hz:
   - 25.0
   - 4000.0
@@ -682,7 +683,7 @@ probe_suggestions:
 - rank: 3
   probe_r_ohm: 4.7
   probe_label: 4.7R
-  expected_uncertainty_reduction_pct: 31.8
+  expected_uncertainty_reduction_pct: 30.1
   target_band_hz:
   - 200.0
   - 6000.0
@@ -690,20 +691,24 @@ probe_suggestions:
 - rank: 4
   probe_r_ohm: 2.2
   probe_label: 2.2R
-  expected_uncertainty_reduction_pct: 20.4
+  expected_uncertainty_reduction_pct: 19.0
   target_band_hz:
   - 2000.0
   - 12000.0
   rationale: naked_probe(2.2R) constrains Le / HF impedance rise
 state_residuals:
 - state_id: S0002
-  rms_residual_db: 1.45
-  max_residual_db: 7.57
+  rms_residual_db: 1.42
+  max_residual_db: 7.53
   flagged_mismatch: true
 - state_id: S0004
-  rms_residual_db: 2.94
-  max_residual_db: 4.62
+  rms_residual_db: 1.12
+  max_residual_db: 3.74
   flagged_mismatch: true
+- state_id: S0005
+  rms_residual_db: 0.62
+  max_residual_db: 1.3
+  flagged_mismatch: false
 history:
 - updated_utc: 2026-12-13T03:25:12Z
   fit_rms_db: 1.39
@@ -717,4 +722,10 @@ history:
   re_ohm: 8.922
   fs_hz: 66.1
   le_mh: 0.019
-summary: 'Impedance estimate for right woofer: Re=8.92 Ohm, fs=66.1 Hz, Qms=3.30, Le=0.02 mH, R2=49.0 Ohm || L2=0.97 mH (fit RMS=1.10 dB from 188 obs across 3 measurement(s)).'
+- updated_utc: 2026-12-13T03:46:09Z
+  fit_rms_db: 0.96
+  observations_count: 278
+  re_ohm: 8.228
+  fs_hz: 65.5
+  le_mh: 0.02
+summary: 'Impedance estimate for right woofer: Re=8.23 Ohm, fs=65.5 Hz, Qms=3.42, Le=0.02 mH, R2=52.0 Ohm || L2=1.05 mH (fit RMS=0.96 dB from 278 obs across 4 measurement(s)).'

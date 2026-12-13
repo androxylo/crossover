@@ -485,3 +485,13 @@ object_id: M0012
 summary: computed digest v1 for M0012
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:46:09Z
+action: impedance_estimated
+actor: cli
+side: right
+object_id: woofer
+summary: 'Impedance estimate for right woofer: Re=8.23 Ohm, fs=65.5 Hz, Qms=3.42, Le=0.02 mH, R2=52.0 Ohm || L2=1.05 mH (fit RMS=0.96 dB from 278 obs across 4 measurement(s)).'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
