@@ -515,3 +515,33 @@ object_id: N0009
 summary: added note N0009
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:52:08Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0013
+summary: captured M0013 (right, Summed, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:52:08Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0013
+summary: computed digest v1 for M0013
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:52:08Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0013
+summary: 'problems updated: new=["P045", "P046"] improved=["P008", "P012", "P039", "P026", "P036", "P028", "P028", "P029"] regressed=["P008", "P017", "P012", "P006", "P023", "P024", "P030", "P044", "P038"] resolved=["P025", "P033", "P040", "P041", "P042", "P043"]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
