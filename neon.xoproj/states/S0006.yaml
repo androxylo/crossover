@@ -1,0 +1,77 @@
+schema: roomfir.xo_state/1
+id: S0006
+side: right
+title: Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order)
+parent: S0005
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-variable step staying 2nd-order (keeping 1.2R pre-LC resistor): increase tweeter HP shunt inductor from 0.13mH to 0.18mH to lower tweeter HP corner, damp the 4.3-5.0 kHz peak, raise Z_min, and move phase closer to a deep null.'
+created: 2026-12-13T04:06:38Z
+author: mcp
+tags:
+- baseline
+- rudimentary
+change:
+  summary: tweeter.T_HP.L1 0.13mH -> 0.18mH
+  ops:
+  - op: set_value
+    target: tweeter.T_HP.L1
+    to: 0.18mH
+  hypothesis: Increasing T_HP.L1 from 0.13mH to 0.18mH lowers the tweeter HP cutoff, shifts crossover lower toward ~2.1-2.2 kHz, deepens the reverse-polarity null, and improves Z_min.
+  expected:
+  - measurement_kind: null_reverse
+    band_hz:
+    - 1500.0
+    - 6000.0
+    metric: null_depth_db
+    direction: down
+    tolerance_db: 2.0
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.18mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 9.2uF
+          measured: 9.2uF
+        L1:
+          L: 0.6mH
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R

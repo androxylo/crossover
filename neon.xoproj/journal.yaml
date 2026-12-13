@@ -615,3 +615,13 @@ object_id: N0011
 summary: added note N0011
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T04:06:38Z
+action: state_created
+actor: mcp
+side: right
+object_id: S0006
+summary: 'S0006 (right) from S0005: tweeter.T_HP.L1 0.13mH -> 0.18mH'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
