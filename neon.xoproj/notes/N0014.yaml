@@ -1,0 +1,7 @@
+id: N0014
+created: 2026-12-13T13:18:50Z
+author: cli
+side: right
+state_id: S0008
+measurement_id: M0017
+text: 'S0008 live reverse-polarity null (M0017, W_LP.L1 0.6 -> 1.0 mH, keeping 13 uF woofer shunt, 1.2R pre-LC, 10.1 uF Jantzen Alumen, 0.18 mH tweeter shunt; tweeter inverted): Pass 1/2 SNR 59.7/68.4 dB, Pass 1/2 RMS 0.40 dB. HUGE breakthrough: raw null minimum plunged -7.00 dB from -47.06 dB (M0016) straight down to -54.06 dB @ 1836.5 Hz (-10.4 dB deeper at 1750 Hz, 1/6-oct smoothed -52.92 dB @ 1863 Hz), matching our recalibrated +0.062 ms coaxial offset prediction (1801 Hz) within 35 Hz (1.9%). Both the no-DCR roomfir model and the coil-DCR model agree that adding ~2-3 uF in parallel to W_LP.C1 (13 -> 15-16 uF) deepens the null even further without overshoot and keeps Z_min >= 3.25 Ohm; after locking the null we will raise T_HP.L1 (0.18 -> ~0.27-0.33 mH) to close the ~1.8 kHz underlap between the lowered woofer and the tweeter.'
