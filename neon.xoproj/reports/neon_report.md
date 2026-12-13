@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (10 states, 20 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0010"); champion L=None R=Some("S0005").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (10 states, 21 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0010"); champion L=None R=Some("S0005").
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0010` (Swap tweeter shunt L1 from 0.18mH (0.18R) to 0.27mH (0.25R))
-- **States:** 10 | **Measurements:** 20 | **Stale digests:** 0
+- **States:** 10 | **Measurements:** 21 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -157,10 +157,12 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Hypothesis:** Swapping T_HP.L1 from 0.18mH to 0.27mH recovers ~+1.5 to +2.1 dB across 1.5-1.8 kHz on M0020 summed while preserving a deep &gt;20 dB reverse-polarity null and raising Z_min from 3.39 to ~3.73 Ohm.
 - **Measurements:**
   - `M0020` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 69.0 dB), gated SNR 73.3 dB
+  - `M0021` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 64.4 dB), gated SNR 73.3 dB, null -14.9 dB @ 1701 Hz
 - **Verdict (`C0006` vs `S0009`):** `Improved` (Medium) — M0019 (S0009) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=Improved, confidence=Medium; 2 significant delta(s), 0 anomaly(ies).
 - **Verdict (`C0007` vs `S0005`):** `NoSignificantChange` (Low) — M0013 (S0005) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=NoSignificantChange, confidence=Low; 1 significant delta(s), 0 anomaly(ies).
 - **Bench notes & impressions:**
   - `N0017` (2026-12-13): S0010 live summed capture (M0020, T_HP.L1 0.18 mH / 0.18R -&gt; 0.27 mH / 0.25R, keeping 1.2R pre-LC, 10.1 uF Jantzen Alumen solo, 1.0 mH / 0.51R + 16 uF woofer; user prefers keeping either 0.18 or 0.27 mH tweeter coil and custom-winding woofer L1 &lt;= 1.0 mH at ~0.25R DCR): Pass 1/2 SNR 59.4/69.0 dB, Pass 1/2 RMS 0.68 dB. Single-change verdict C0006 (M0019 -&gt; M0020) = Improved (control residual 0.31 dB ok): B3 (1.5-6 kHz) dev_rms dropped 2.48 -&gt; 1.78 dB (-0.69 dB, now flatter than S0005 champion's 2.01 dB!) and level_mean hit -0.04 dB (dead flat!), B4 dev_rms improved 1.39 -&gt; 1.24 dB, B5 improved 4.82 -&gt; 4.55 dB, Z_min jumped to 3.73 Ohm. 1500-2500 Hz recovered +1.34 to +2.49 dB (matching model +1.53/+2.12 dB closely) while 5 kHz hump dropped -1.39 dB vs S0005. Next: flip tweeter to inverted (0 parts changed) for M0021 reverse-polarity null on S0010 to measure exact phase alignment with 0.27 mH, then parallel ~2.2-3.3 uF onto the 10.1 uF Alumen (staying inverted) to close the last ~1.5 dB at 1.4-1.7 kHz and lock in a -30+ dB null.
+  - `N0018` (2026-12-13): S0010 live reverse-polarity null (M0021, tweeter inverted, no part changes from M0020): Pass 1/2 SNR 58.6/64.4 dB (Pass 1/2 RMS 2.03 dB warning - watch bench noise). Paired with M0020: official 4.5 ms xo null = -14.9 dB @ 1701 Hz (equiv phase error 20.3 deg; 6.5 ms un-broadened = -15.82 dB @ 1638 Hz, min -55.4 dB). Matches our model prediction that raising T_HP.L1 from 0.18 to 0.27 mH without increasing T_HP.C1 opens phase error by ~6 deg while filling the 1.5-2.5 kHz summed response. User confirmed large parallel cap/resistor inventory for exact values. Next single-part step (keep tweeter inverted): parallel ~3.3 uF across the 10.1 uF Jantzen Alumen (T_HP.C1 -&gt; ~13.4 uF) - fills the last ~1.5 dB dip at 1.4-1.7 kHz (global flattest B3), keeps the Alumen &gt;75% dominant, preserves Z_min = 3.63 Ohm bench / 3.43 Ohm final, and drops the null to -25 to -32 dB (with optional +1.5-2 uF on woofer C1 right after if any remaining phase gap persists).
 
 ## Driver Characterization & Bench Notes
 
@@ -373,4 +375,7 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 | `2026-12-13T13:54:04Z` | `problem_updated` | right | `M0020` | problems updated: new=\[\] improved=\["P039", "P014", "P008", "P010"\] regressed=\["P039", "P010", "P008", "P014"\] resolved=\[\] |
 | `2026-12-13T13:54:04Z` | `comparison_created` | right | `C0007` | C0007: M0013 vs M0020 -&gt; NoSignificantChange |
 | `2026-12-13T13:54:34Z` | `note_added` | right | `N0017` | added note N0017 |
+| `2026-12-13T13:58:23Z` | `measurement_captured` | right | `M0021` | captured M0021 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-13T13:58:23Z` | `digest_computed` | right | `M0021` | computed digest v1 for M0021 |
+| `2026-12-13T13:59:22Z` | `note_added` | right | `N0018` | added note N0018 |
 
