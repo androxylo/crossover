@@ -335,3 +335,13 @@ object_id: N0006
 summary: added note N0006
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:24:29Z
+action: state_created
+actor: mcp
+side: right
+object_id: S0004
+summary: 'S0004 (right) from S0003: set woofer.W_LP.order; replaced woofer.W_LP'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

@@ -1,0 +1,80 @@
+schema: roomfir.xo_state/1
+id: S0004
+side: right
+title: Add 9.2uF shunt cap on woofer (2nd-order LP 0.6mH / 9.2uF)
+parent: S0003
+based_on: null
+asymmetry_reason: null
+rationale: Single-variable step upgrading woofer from 1st-order (0.6mH) to 2nd-order LP (0.6mH / 9.2uF) with tweeter chain unchanged so we can isolate woofer slope/phase effect and refine the woofer impedance model.
+created: 2026-12-13T03:24:29Z
+author: mcp
+tags:
+- baseline
+- rudimentary
+change:
+  summary: set woofer.W_LP.order; replaced woofer.W_LP
+  ops:
+  - op: replace_block
+    way: woofer
+    block_id: W_LP
+    block:
+      block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 9.2uF
+          measured: 9.2uF
+        L1:
+          L: 0.6mH
+  hypothesis: Adding 9.2uF shunt cap steepens woofer rolloff above ~2.1 kHz, lowers acoustic crossover frequency, reduces woofer upper-band bleed into B3/B4, and shifts woofer phase by ~-90 deg across the crossover.
+  expected:
+  - measurement_kind: summed
+    band_hz:
+    - 1500.0
+    - 6000.0
+    metric: dev_rms_db
+    direction: not_worse
+    tolerance_db: 1.5
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.13mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 9.2uF
+          measured: 9.2uF
+        L1:
+          L: 0.6mH
