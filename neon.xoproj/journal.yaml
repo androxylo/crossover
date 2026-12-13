@@ -835,3 +835,13 @@ object_id: N0016
 summary: added note N0016
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:53:29Z
+action: state_created
+actor: cli
+side: right
+object_id: S0010
+summary: 'S0010 (right) from S0009: replaced tweeter.T_HP.L1'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

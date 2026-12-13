@@ -1,0 +1,72 @@
+schema: roomfir.xo_state/1
+id: S0010
+side: right
+title: Swap tweeter shunt L1 from 0.18mH (0.18R) to 0.27mH (0.25R)
+parent: S0009
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-part swap on tweeter HP keeping 1.2R pre-LC, 10.1uF Jantzen Alumen, and 1.0mH(0.51R)/16uF woofer: swap T_HP.L1 from 0.18mH (0.18R) to 0.27mH (0.25R) (both on-hand coils; user prefers keeping either 0.18mH or 0.27mH in final build while custom-winding woofer L1 <= 1.0mH at ~0.25R DCR). Pulls tweeter HP down to fill the 1.4-1.9 kHz underlap and raises Z_min to ~3.73 Ohm.'
+created: 2026-12-13T13:53:29Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: replaced tweeter.T_HP.L1
+  ops:
+  - op: replace_part
+    target: tweeter.T_HP.L1
+    part:
+      L: 0.27mH
+      dcr: 0.25R
+  hypothesis: Swapping T_HP.L1 from 0.18mH to 0.27mH recovers ~+1.5 to +2.1 dB across 1.5-1.8 kHz on M0020 summed while preserving a deep >20 dB reverse-polarity null and raising Z_min from 3.39 to ~3.73 Ohm.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 16uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
