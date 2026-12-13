@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (5 states, 12 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0005"); champion L=None R=None.
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (5 states, 13 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0005"); champion L=None R=None.
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0005` (Add 4.3R + 22uF Zobel across woofer to damp 2.35 kHz LC peak)
-- **States:** 5 | **Measurements:** 12 | **Stale digests:** 0
+- **States:** 5 | **Measurements:** 13 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -17,6 +17,10 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
   - `P1`: 21 in (0.533 m), 15 deg inward toward listening position
 
 ## Acoustic & Electrical Curves
+
+### Summed, Solo & Reverse-Null Response
+
+![Summed, Solo & Reverse-Null Response](charts/neon_summed_and_null.svg)
 
 ### Naked Driver Responses (Unfiltered)
 
@@ -87,9 +91,12 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Expected:** level_mean_db Down @ 1500–6000 Hz (-3.5 dB)
 - **Measurements:**
   - `M0012` (`DriverSolo`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 59.3 dB), gated SNR 61.7 dB
+  - `M0013` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 69.1 dB), gated SNR 73.7 dB
 - **Verdict (`C0003` vs `S0004`):** `Regressed` (Medium) — M0011 (S0004) -&gt; M0012 (S0005) \[DriverSolo, P1\]: verdict=Regressed, confidence=Medium; 7 significant delta(s), 0 anomaly(ies).
+- **Verdict (`C0004` vs `S0004`):** `Improved` (Medium) — M0010 (S0004) -&gt; M0013 (S0005) \[Summed, P1\]: verdict=Improved, confidence=Medium; 4 significant delta(s), 0 anomaly(ies).
 - **Bench notes & impressions:**
   - `N0009` (2026-12-13): Added 4.3R + 22uF Zobel across right woofer (S0005: 0.6mH/9.2uF + Zobel 4.3R/22uF) and captured woofer solo M0012 (Pass 1 51.0 dB SNR, Pass 2 59.3 dB SNR, Pass 1/2 RMS 0.56 dB). Textbook result: the +7.4 dB LC resonance peak at 2348 Hz dropped by -12.87 dB (-28.14 -&gt; -41.01 dB, clean -6 dB corner around 2.1 kHz) with smooth ~18 dB/oct acoustic rolloff (-30 dB @ 5.6 kHz, -47 dB @ 10 kHz). Refitted woofer impedance Z(f) across 278 obs (fit RMS improved 1.10 -&gt; 0.96 dB; S0005 residual only 0.62 dB RMS, flagged_mismatch=false!). What-if now predicts S0005 as-is (just plugging existing tweeter back in) will hit -25.8 dB reverse null @ 2387 Hz (XO 2394 Hz); upgrading tweeter HP to 3rd-order (5.6uF / 0.47mH / 10.1uF, KEEPING 1.2R pre-LC &amp; 4.3R/8R L-pad) pushes null to -28.7 dB @ 1975 Hz, flattens B4 by -2.2 dB, and raises Z_min from 2.66 to 4.01 Ohm.
+  - `N0010` (2026-12-13): Captured M0013 summed on S0005 (tweeter normal polarity; Pass 1 60.2 dB SNR / 0.26% THD, Pass 2 69.1 dB SNR, Pass 1/2 RMS 0.39 dB, gated SNR 73.7 dB). Verdict S0004 -&gt; S0005: IMPROVED (Medium confidence, 0 anomalies). Major convergence: B2 mean +0.54 dB / RMS 1.75 dB, B3 crossover mean -0.37 dB / RMS 2.01 dB (down from 5.53 dB RMS on baseline S0002 — flat across 1.6-2.8 kHz: -34.9 / -35.0 / -34.0 dB!), B4 tweeter passband mean -0.97 dB / RMS 1.56 dB (down from +7.89 dB on S0002). Model accuracy validated: what-if predicted B2 +0.96 dB (measured +0.97 dB), B3 -3.78 dB (measured -3.55 dB), B4 -0.05 dB (measured 0.00 dB) — within 0.01-0.23 dB of physical reality! Next: invert tweeter polarity on S0005 to measure live reverse-polarity null (predicted -25.8 dB @ 2387 Hz).
 
 ## Driver Characterization & Bench Notes
 
@@ -144,45 +151,47 @@ AMP+--[0.6mH]--T1--T2-- WOOFER(+)
 | `P003` | Right | High | Peak | 175–248 | Resolved | Peak +12.1 dB at 247 Hz (Q=4.7) |
 | `P004` | Right | High | Peak | 74–104 | Resolved | Peak +14.5 dB at 88 Hz (Q=11.4) |
 | `P005` | Right | High | Peak | 40–56 | Resolved | Peak +14.1 dB at 47 Hz (Q=7.4) |
-| `P006` | Right | High | Dip | 1552–2195 | Resolved | Dip -4.6 dB at 1858 Hz (Q=8.5) |
+| `P006` | Right | Low | Dip | 1552–2195 | Regressed | Dip -1.6 dB at 1866 Hz (Q=14.0) |
 | `P007` | Right | High | Peak | 261–370 | Resolved | Peak +7.7 dB at 311 Hz (Q=2.1) |
-| `P008` | Right | High | Peak | 4160–5883 | Improving | Peak +5.7 dB at 4197 Hz (Q=1.7) |
+| `P008` | Right | High | Peak | 4160–5883 | Improving | Peak +5.3 dB at 4294 Hz (Q=1.7) |
 | `P009` | Right | High | Dip | 1923–2720 | Resolved | Dip -3.8 dB at 2583 Hz (Q=1.7) |
 | `P010` | Right | Low | Dip | 2949–4171 | Resolved | Dip -8.9 dB at 3524 Hz (Q=18.7) |
-| `P011` | Right | Medium | Peak | 9109–12881 | Improving | Peak +2.6 dB at 9450 Hz (Q=14.7) |
-| `P012` | Right | High | Peak | 5687–8043 | Improving | Peak +4.2 dB at 7122 Hz (Q=1.7) |
+| `P011` | Right | Medium | Peak | 9109–12881 | Improving | Peak +2.4 dB at 9427 Hz (Q=13.4) |
+| `P012` | Right | High | Peak | 5687–8043 | Improving | Peak +4.5 dB at 7104 Hz (Q=1.8) |
 | `P013` | Right | High | Peak | 347–491 | Resolved | Peak +4.8 dB at 413 Hz (Q=13.0) |
-| `P014` | Right | Low | Dip | 509–720 | Regressed | Dip -2.6 dB at 558 Hz (Q=18.7) |
+| `P014` | Right | Medium | Dip | 509–720 | Regressed | Dip -2.4 dB at 510 Hz (Q=4.7) |
 | `P015` | Right | Medium | Dip | 1243–1758 | Resolved | Dip -2.4 dB at 1281 Hz (Q=0.5) |
 | `P016` | Right | High | Peak | 477–674 | Resolved | Peak +3.5 dB at 567 Hz (Q=21.3) |
-| `P017` | Right | High | Peak | 963–1362 | Regressed | Peak +4.0 dB at 1149 Hz (Q=3.7) |
-| `P018` | Right | High | Peak | 12245–17317 | Regressed | Peak +6.3 dB at 13051 Hz (Q=40.0) |
+| `P017` | Right | High | Peak | 963–1362 | Regressed | Peak +5.7 dB at 1140 Hz (Q=3.5) |
+| `P018` | Right | High | Peak | 12245–17317 | Regressed | Peak +6.2 dB at 13052 Hz (Q=40.0) |
 | `P019` | Right | Low | Dip | 801–1133 | Resolved | Dip -2.2 dB at 952 Hz (Q=18.5) |
 | `P020` | Right | Low | Dip | 6840–9673 | Resolved | Dip -1.9 dB at 8134 Hz (Q=37.2) |
 | `P021` | Right | Low | Tilt | 20–200 | Resolved | Band B1 (lf) tilt +9.20 dB/oct (target +0.00) |
 | `P022` | Right | High | Shelf | 200–1500 | Resolved | Band B2 (woofer_passband) shelf +2.9 dB vs target |
-| `P023` | Right | Low | Tilt | 200–1500 | Regressed | Band B2 (woofer_passband) tilt +0.86 dB/oct (target +0.00) |
-| `P024` | Right | Low | Tilt | 1500–6000 | Resolved | Band B3 (xo:X1) tilt +4.30 dB/oct (target +0.00) |
-| `P025` | Right | Medium | Shelf | 6000–10000 | Improving | Band B4 (tweeter_passband) shelf -2.0 dB vs target |
-| `P026` | Right | High | Shelf | 10000–20000 | Regressed | Band B5 (air) shelf -5.6 dB vs target |
-| `P027` | Right | Low | Tilt | 10000–20000 | Regressed | Band B5 (air) tilt -4.86 dB/oct (target +0.00) |
-| `P028` | Right | Medium | StoredEnergy | 161–213 | Regressed | Stored-energy resonance at 188 Hz (+15.8 dB late residual) |
-| `P029` | Right | Medium | StoredEnergy | 336–444 | Regressed | Stored-energy resonance at 386 Hz (+12.6 dB late residual) |
-| `P030` | Right | Medium | StoredEnergy | 411–543 | Regressed | Stored-energy resonance at 473 Hz (+10.1 dB late residual) |
+| `P023` | Right | Low | Tilt | 200–1500 | Regressed | Band B2 (woofer_passband) tilt +1.21 dB/oct (target +0.00) |
+| `P024` | Right | Low | Tilt | 1500–6000 | Regressed | Band B3 (xo:X1) tilt +2.19 dB/oct (target +0.00) |
+| `P025` | Right | Medium | Shelf | 6000–10000 | Resolved | Band B4 (tweeter_passband) shelf -2.0 dB vs target |
+| `P026` | Right | High | Shelf | 10000–20000 | Improving | Band B5 (air) shelf -4.4 dB vs target |
+| `P027` | Right | Low | Tilt | 10000–20000 | Regressed | Band B5 (air) tilt -4.90 dB/oct (target +0.00) |
+| `P028` | Right | Medium | StoredEnergy | 161–213 | Improving | Stored-energy resonance at 177 Hz (+10.9 dB late residual) |
+| `P029` | Right | Medium | StoredEnergy | 336–444 | Improving | Stored-energy resonance at 386 Hz (+9.8 dB late residual) |
+| `P030` | Right | Medium | StoredEnergy | 411–543 | Regressed | Stored-energy resonance at 473 Hz (+11.2 dB late residual) |
 | `P031` | Right | Medium | StoredEnergy | 1231–1628 | Resolved | Stored-energy resonance at 1416 Hz (+7.8 dB late residual) |
 | `P032` | Right | Medium | StoredEnergy | 10288–13606 | Resolved | Stored-energy resonance at 11831 Hz (+7.2 dB late residual) |
-| `P033` | Right | Medium | StoredEnergy | 7819–10341 | Regressed | Stored-energy resonance at 8011 Hz (+8.0 dB late residual) |
+| `P033` | Right | Medium | StoredEnergy | 7819–10341 | Resolved | Stored-energy resonance at 8011 Hz (+8.0 dB late residual) |
 | `P034` | Right | Medium | StoredEnergy | 3690–4881 | Resolved | Stored-energy resonance at 4244 Hz (+7.0 dB late residual) |
-| `P035` | Right | Low | Dip | 9339–13207 | Regressed | Dip -6.5 dB at 11101 Hz (Q=40.0) |
-| `P036` | Right | Medium | StoredEnergy | 17553–23214 | Regressed | Stored-energy resonance at 20186 Hz (+17.5 dB late residual) |
+| `P035` | Right | Low | Dip | 9339–13207 | Regressed | Dip -6.7 dB at 11102 Hz (Q=40.0) |
+| `P036` | Right | Medium | StoredEnergy | 17553–23214 | Improving | Stored-energy resonance at 20186 Hz (+15.5 dB late residual) |
 | `P037` | Right | Medium | StoredEnergy | 549–725 | Resolved | Stored-energy resonance at 631 Hz (+10.2 dB late residual) |
-| `P038` | Right | Medium | StoredEnergy | 133–176 | Resolved | Stored-energy resonance at 153 Hz (+8.9 dB late residual) |
-| `P039` | Right | High | Peak | 2238–3164 | Open | Peak +12.1 dB at 2661 Hz (Q=4.7) |
-| `P040` | Right | Low | Dip | 394–558 | Open | Dip -3.3 dB at 469 Hz (Q=25.9) |
-| `P041` | Right | Medium | Peak | 1269–1795 | Open | Peak +2.8 dB at 1509 Hz (Q=2.0) |
-| `P042` | Right | Medium | Shelf | 1500–6000 | Open | Band B3 (xo:X1) shelf +2.1 dB vs target |
-| `P043` | Right | Medium | StoredEnergy | 3103–4103 | Open | Stored-energy resonance at 3568 Hz (+8.8 dB late residual) |
-| `P044` | Right | Medium | StoredEnergy | 14761–19521 | Open | Stored-energy resonance at 16975 Hz (+7.8 dB late residual) |
+| `P038` | Right | Medium | StoredEnergy | 133–176 | Regressed | Stored-energy resonance at 153 Hz (+9.2 dB late residual) |
+| `P039` | Right | High | Peak | 2238–3164 | Improving | Peak +3.2 dB at 2797 Hz (Q=5.5) |
+| `P040` | Right | Low | Dip | 394–558 | Resolved | Dip -3.3 dB at 469 Hz (Q=25.9) |
+| `P041` | Right | Medium | Peak | 1269–1795 | Resolved | Peak +2.8 dB at 1509 Hz (Q=2.0) |
+| `P042` | Right | Medium | Shelf | 1500–6000 | Resolved | Band B3 (xo:X1) shelf +2.1 dB vs target |
+| `P043` | Right | Medium | StoredEnergy | 3103–4103 | Resolved | Stored-energy resonance at 3568 Hz (+8.8 dB late residual) |
+| `P044` | Right | Medium | StoredEnergy | 14761–19521 | Regressed | Stored-energy resonance at 17222 Hz (+9.3 dB late residual) |
+| `P045` | Right | Medium | Peak | 647–915 | Open | Peak +2.2 dB at 769 Hz (Q=0.8) |
+| `P046` | Right | Medium | Peak | 1763–2494 | Open | Peak +1.9 dB at 2097 Hz (Q=11.8) |
 
 ## Comparison & Verdict History
 
@@ -191,6 +200,7 @@ AMP+--[0.6mH]--T1--T2-- WOOFER(+)
 | `C0001` | Iteration | `M0001` -> `M0009` | Improved | Low | M0001 (S0002) -&gt; M0009 (S0003) \[Summed, P1\]: verdict=Improved, confidence=Low; 8 significant delta(s), 0 anomaly(ies). |
 | `C0002` | Iteration | `M0009` -> `M0010` | Regressed | Low | M0009 (S0003) -&gt; M0010 (S0004) \[Summed, P1\]: verdict=Regressed, confidence=Low; 4 significant delta(s), 1 anomaly(ies). |
 | `C0003` | Iteration | `M0011` -> `M0012` | Regressed | Medium | M0011 (S0004) -&gt; M0012 (S0005) \[DriverSolo, P1\]: verdict=Regressed, confidence=Medium; 7 significant delta(s), 0 anomaly(ies). |
+| `C0004` | Iteration | `M0010` -> `M0013` | Improved | Medium | M0010 (S0004) -&gt; M0013 (S0005) \[Summed, P1\]: verdict=Improved, confidence=Medium; 4 significant delta(s), 0 anomaly(ies). |
 
 ## Chronological Project Journal
 
@@ -248,4 +258,10 @@ AMP+--[0.6mH]--T1--T2-- WOOFER(+)
 | `2026-12-13T03:46:09Z` | `impedance_estimated` | right | `woofer` | Impedance estimate for right woofer: Re=8.23 Ohm, fs=65.5 Hz, Qms=3.42, Le=0.02 mH, R2=52.0 Ohm \|\| L2=1.05 mH (fit RMS=0.96 dB from 278 obs across 4 measurement(s)). |
 | `2026-12-13T03:46:20Z` | `comparison_created` | right | `C0003` | C0003: M0011 vs M0012 -&gt; Regressed |
 | `2026-12-13T03:46:57Z` | `note_added` | right | `N0009` | added note N0009 |
+| `2026-12-13T03:52:08Z` | `measurement_captured` | right | `M0013` | captured M0013 (right, Summed, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-13T03:52:08Z` | `digest_computed` | right | `M0013` | computed digest v1 for M0013 |
+| `2026-12-13T03:52:08Z` | `problem_updated` | right | `M0013` | problems updated: new=\["P045", "P046"\] improved=\["P008", "P012", "P039", "P026", "P036", "P028", "P028", "P029"\] regressed=\["P008", "P017", "P012", "P006", "P023", "P024", "P030", "P044", "P038"\] resolved=\["P025", "P033", "P040", "P041", "P042", "P043"\] |
+| `2026-12-13T03:52:23Z` | `problem_updated` | right | `M0013` | problems updated: new=\[\] improved=\["P008", "P012", "P028"\] regressed=\["P008", "P012", "P028"\] resolved=\[\] |
+| `2026-12-13T03:52:23Z` | `comparison_created` | right | `C0004` | C0004: M0010 vs M0013 -&gt; Improved |
+| `2026-12-13T03:52:40Z` | `note_added` | right | `N0010` | added note N0010 |
 
