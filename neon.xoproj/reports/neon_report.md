@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (6 states, 15 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0006"); champion L=None R=Some("S0005").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (7 states, 16 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0007"); champion L=None R=Some("S0005").
 
 - **Project slug:** `neon`
-- **Focus side / state:** `right` / `S0006` (Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order))
-- **States:** 6 | **Measurements:** 15 | **Stale digests:** 0
+- **Focus side / state:** `right` / `S0007` (Swap woofer shunt cap C1 from 9.2uF to 13uF (staying 2nd-order, keeping 10.1uF Alumen))
+- **States:** 7 | **Measurements:** 16 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -96,7 +96,7 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
   - `N0010` (2026-12-13): Captured M0013 summed on S0005 (tweeter normal polarity; Pass 1 60.2 dB SNR / 0.26% THD, Pass 2 69.1 dB SNR, Pass 1/2 RMS 0.39 dB, gated SNR 73.7 dB). Verdict S0004 -&gt; S0005: IMPROVED (Medium confidence, 0 anomalies). Major convergence: B2 mean +0.54 dB / RMS 1.75 dB, B3 crossover mean -0.37 dB / RMS 2.01 dB (down from 5.53 dB RMS on baseline S0002 — flat across 1.6-2.8 kHz: -34.9 / -35.0 / -34.0 dB!), B4 tweeter passband mean -0.97 dB / RMS 1.56 dB (down from +7.89 dB on S0002). Model accuracy validated: what-if predicted B2 +0.96 dB (measured +0.97 dB), B3 -3.78 dB (measured -3.55 dB), B4 -0.05 dB (measured 0.00 dB) — within 0.01-0.23 dB of physical reality! Next: invert tweeter polarity on S0005 to measure live reverse-polarity null (predicted -25.8 dB @ 2387 Hz).
   - `N0011` (2026-12-13): Captured S0005 reverse-polarity null test M0014 (tweeter inverted; Pass 1 59.1 dB SNR / 0.27% THD, Pass 2 68.5 dB SNR, Pass 1/2 RMS 0.56 dB). Null test (M0014 vs M0013): centered normal-polarity null at 2332 Hz (within 55 Hz of 2387 Hz prediction!), depth = -10.1 dB (equiv phase error = 34.5 deg; broad -8.7 to -10.1 dB trough across 2.18-2.87 kHz). Promoted S0005 to current right-side CHAMPION (B2 +0.54 dB / 1.75 dB RMS, B3 -0.37 dB / 2.01 dB RMS, B4 -0.97 dB / 1.56 dB RMS). Physical diagnosis of remaining 34.5 deg phase error: woofer (0.6mH/9.2uF + Zobel) now rolls off at ~3rd-order acoustic (~18 dB/oct) while tweeter is still on the 2nd-order underdamped HP (10.1uF/0.13mH), leaving ~35 deg insufficient tweeter phase lead + 4.3-5.0 kHz hump + Z_min 2.66 Ohm. Next step (S0006): upgrade tweeter HP to 3rd-order (keeping 1.2R pre-LC &amp; 4.3R/8R L-pad) to close the remaining 34.5 deg phase gap to &lt; 5 deg for a deep -25 to -35 dB V-notch null and raise Z_min &gt; 4.0 Ohm.
 
-### Step 5 — `S0006`: Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order) [ACTIVE] (2026-12-13)
+### Step 5 — `S0006`: Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order) (2026-12-13)
 
 - **Parent state:** `S0005`
 - **Rationale:** Single-variable step staying 2nd-order (keeping 1.2R pre-LC resistor): increase tweeter HP shunt inductor from 0.13mH to 0.18mH to lower tweeter HP corner, damp the 4.3-5.0 kHz peak, raise Z_min, and move phase closer to a deep null.
@@ -107,6 +107,18 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
   - `M0015` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 68.1 dB), gated SNR 74.2 dB
 - **Bench notes & impressions:**
   - `N0012` (2026-12-13): Single-variable 2nd-order step S0006: swapped tweeter shunt L1 0.13mH -&gt; 0.18mH (keeping 1.2R pre-LC, 10.1uF, 4.3R/8R L-pad, woofer unchanged; tweeter still inverted). Captured reverse-null M0015 (Pass 1 59.5 dB SNR / 0.30% THD, Pass 2 68.1 dB SNR, Pass 1/2 RMS 0.49 dB). Comparing M0015 vs M0014 empirically nailed the sign of the phase offset: increasing L1 (less tweeter phase lead) moved the null trough slightly shallower (-44.5 -&gt; -43.4 dB @ 2184 Hz, and +4.8/+5.1 dB shallower at 2.5-2.9 kHz), matching what-if's direction (-25.8 -&gt; -19.6 dB) while raising Z_min from 2.66 -&gt; 3.17 Ohm. Pure 2nd-order what-if sweep confirms the exact fix while staying 2nd-order: increase woofer shunt C1 from 9.2uF -&gt; ~12uF (e.g. parallel +2.7-3.3uF with existing 9.2uF) to add woofer phase lag -&gt; predicts -36.1 dB null @ 2159 Hz (XO 2167 Hz), and/or reduce tweeter C1 10.1uF -&gt; 6.8-8.2uF (also raises Z_min to 3.6-4.0 Ohm).
+
+### Step 6 — `S0007`: Swap woofer shunt cap C1 from 9.2uF to 13uF (staying 2nd-order, keeping 10.1uF Alumen) [ACTIVE] (2026-12-13)
+
+- **Parent state:** `S0006`
+- **Rationale:** Single-variable 2nd-order step keeping the Jantzen Alumen 10.1uF tweeter cap and 1.2R pre-LC resistor: increase woofer shunt C1 from 9.2uF to 13uF to add woofer phase lag and pull the woofer corner down to lock in phase with the 0.18mH/10.1uF tweeter HP.
+- **Change:** woofer.W_LP.C1 9.2uF -&gt; 13uF
+- **Hypothesis:** Increasing W_LP.C1 from 9.2uF to 13uF aligns woofer and tweeter acoustic phase around ~2.15 kHz and deepens the reverse-polarity null significantly relative to M0015.
+- **Expected:** null_depth_db Down @ 1500–6000 Hz
+- **Measurements:**
+  - `M0016` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 67.9 dB), gated SNR 74.1 dB
+- **Bench notes & impressions:**
+  - `N0013` (2026-12-13): S0007 live reverse-polarity null (M0016, W_LP.C1 9.2 -&gt; 13 uF, tweeter inverted, keeping 1.2R pre-LC and Jantzen Alumen 10.1 uF untouched): Pass 1/2 SNR 58.8/67.9 dB, RMS 0.62 dB. Null deepened by 3.06 dB at 2200 Hz (-43.74 -&gt; -46.80 dB; raw min -47.06 dB @ 2215.8 Hz, ~-10.8 dB below M0013), proving increased woofer phase lag moves in the right direction. Crucially, fitting all four live UMIK-1 curves simultaneously (M0013 sum + M0014/M0015/M0016 reverse nulls) revealed the true coaxial acoustic offset of the recessed W6-2313 tweeter dome is tau = +0.062 ms (+21.3 mm behind woofer, vs +0.0203 ms from S0002 sum-only fit). Updated drivers/timing_fits.yaml to +0.062 ms (matching S0005/S0006/S0007 live nulls within ~1 dB). Next single-part step: increase W_LP.L1 from 0.6 mH to ~1.0-1.2 mH (keeping 13 uF, 10.1 uF Alumen, 0.18 mH, 1.2R) - predicted null -25 to -30 dB @ 1750-1800 Hz with Z_min = 3.24 Ohm.
 
 ## Driver Characterization & Bench Notes
 
@@ -130,12 +142,13 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 | `S0003` | right | `S0002` | Active | - | Add 8R shunt across tweeter (forms 4.3R/8R L-pad after HP) |
 | `S0004` | right | `S0003` | Active | - | Add 9.2uF shunt cap on woofer (2nd-order LP 0.6mH / 9.2uF) |
 | `S0005` | right | `S0004` | Active | CHAMPION | Add 4.3R + 22uF Zobel across woofer to damp 2.35 kHz LC peak |
-| `S0006` | right | `S0005` | Active | ACTIVE | Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order) |
+| `S0006` | right | `S0005` | Active | - | Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order) |
+| `S0007` | right | `S0006` | Active | ACTIVE | Swap woofer shunt cap C1 from 9.2uF to 13uF (staying 2nd-order, keeping 10.1uF Alumen) |
 
-## Current Circuit Description (`S0006`)
+## Current Circuit Description (`S0007`)
 
 Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.18mH shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
-Woofer (normal): 2nd-order low-pass \[0.6mH series -&gt; 9.2uF (meas 9.2uF) shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 1.17 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Woofer (normal): 2nd-order low-pass \[0.6mH series -&gt; 13uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 1.26 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
 ### ASCII Ladders
 
@@ -149,7 +162,7 @@ AMP+--[1.2R]--[10.1uF]--T1--[4.3R]--T2-- TWEETER(+)
 **Way `woofer`:**
 ```text
 AMP+--[0.6mH]--T1--T2-- WOOFER(+)
-  T1 (W_LP -> GND): 9.2uF
+  T1 (W_LP -> GND): 13uF
   T2 (W_ZOB -> GND): 4.3R+22uF
 ```
 
@@ -283,4 +296,8 @@ AMP+--[0.6mH]--T1--T2-- WOOFER(+)
 | `2026-12-13T04:07:05Z` | `measurement_captured` | right | `M0015` | captured M0015 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
 | `2026-12-13T04:07:05Z` | `digest_computed` | right | `M0015` | computed digest v1 for M0015 |
 | `2026-12-13T04:08:06Z` | `note_added` | right | `N0012` | added note N0012 |
+| `2026-12-13T04:12:30Z` | `state_created` | right | `S0007` | S0007 (right) from S0006: woofer.W_LP.C1 9.2uF -&gt; 13uF |
+| `2026-12-13T04:13:28Z` | `measurement_captured` | right | `M0016` | captured M0016 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-13T04:13:28Z` | `digest_computed` | right | `M0016` | computed digest v1 for M0016 |
+| `2026-12-13T04:20:05Z` | `note_added` | right | `N0013` | added note N0013 |
 
