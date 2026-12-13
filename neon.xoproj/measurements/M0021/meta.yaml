@@ -1,0 +1,38 @@
+schema: roomfir.xo_measurement/1
+id: M0021
+side: right
+state: S0010
+session: SE0002
+taken: 2026-12-13T13:58:23Z
+kind: null_reverse
+active_ways:
+- woofer
+- tweeter
+inactive_handling: disconnected
+polarity_override:
+  tweeter: inverted
+effective_polarity:
+  tweeter: inverted
+  woofer: normal
+crossover: X1
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 20.0
+  end_hz: 20000.0
+  length_s: 2.0
+source:
+  file: raw/a60b990861c937422ff0633cd8e23633eff5115df0413d188f15edc8cd85318d.wav
+  sha256: a60b990861c937422ff0633cd8e23633eff5115df0413d188f15edc8cd85318d
+  original_name: M0021_NullReverse.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0
+warnings:
+- Pass 1 (broadband) and Pass 2 (xo-detail 750-12000 Hz) differed by 2.03 dB RMS; check bench stability or background noise
