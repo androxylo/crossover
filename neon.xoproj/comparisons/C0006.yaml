@@ -1,0 +1,112 @@
+schema: roomfir.xo_comparison/1
+id: C0006
+type: iteration
+side: right
+a:
+  measurement: M0019
+  state: S0009
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+b:
+  measurement: M0020
+  state: S0010
+  digest_version: 1
+  config_sha: 84eaf0277637ecef
+kind: summed
+position: P1
+state_diff:
+  summary: replaced tweeter.T_HP.L1
+  ops:
+  - op: replace_part
+    target: tweeter.T_HP.L1
+    part:
+      L: 0.27mH
+      dcr: 0.25R
+  attribution: single_change
+normalization:
+  band: B2
+  offset_db: -0.23
+  control_band_residual_db: 0.31
+  threshold_db: 0.38
+  ok: true
+verdict: improved
+confidence: medium
+summary: 'M0019 (S0009) -> M0020 (S0010) [Summed, P1]: verdict=Improved, confidence=Medium; 2 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.96
+  b: 1.95
+  delta: -0.0
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B2
+  metric: level_mean_db
+  a: 1.04
+  b: 1.04
+  delta: 0.0
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 2.48
+  b: 1.78
+  delta: -0.69
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B3
+  metric: level_mean_db
+  a: -0.81
+  b: -0.04
+  delta: 0.78
+  threshold: 0.38
+  significant: true
+  better: true
+- id: B4
+  metric: dev_rms_db
+  a: 1.39
+  b: 1.24
+  delta: -0.15
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B4
+  metric: level_mean_db
+  a: -0.69
+  b: -0.68
+  delta: 0.01
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B5
+  metric: dev_rms_db
+  a: 4.82
+  b: 4.55
+  delta: -0.27
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B5
+  metric: level_mean_db
+  a: -4.62
+  b: -4.3
+  delta: 0.32
+  threshold: 0.38
+  significant: false
+  better: true
+problems:
+  resolved: []
+  improved:
+  - P039
+  - P014
+  - P008
+  - P010
+  regressed:
+  - P039
+  - P010
+  - P008
+  - P014
+  new: []
