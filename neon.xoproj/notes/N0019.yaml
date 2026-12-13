@@ -1,0 +1,7 @@
+id: N0019
+created: 2026-12-13T14:10:09Z
+author: cli
+side: right
+state_id: S0011
+measurement_id: M0022
+text: 'S0011 live reverse-polarity null (M0022, T_HP.C1 10.1 -> 12.8 uF = 10.1 Alumen || 2.7 uF, tweeter inverted): Pass 1/2 SNR 58.3/67.0 dB, Pass 1/2 RMS 0.64 dB. CRITICAL empirical finding: null became shallower (-53.2 -> -48.66 dB @ 1567 Hz on 4.5 ms gate; -55.4 -> -50.25 dB @ 1494 Hz on 6.5 ms gate)! This matches roomfir''s full Hilbert+fs=800Hz tweeter phase model (S0008 -24.9 -> S0009 -27.8 -> S0010 -22.6 -> S0011 -20.9 dB): pushing T_HP.C1 above 10.1 uF moves XO down into the tweeter''s fs ~850 Hz mechanical phase-lead skirt where woofer C1 can no longer match phase. Conversely, keeping the 10.1 uF Jantzen Alumen PURE SOLO on S0010 (0.27 mH / 0.25R) and moving that exact 2.7 uF cap over to woofer W_LP.C1 (16 -> 18.7-19 uF) predicts a bullseye -36.3 dB @ 1565 Hz null on bench 0.51R (Z_min=3.50 Ohm) and -49.6 dB @ 1568 Hz on final 0.25R (Z_min=3.25 Ohm) while preserving S0010''s record-flat B3 (dB3 = -0.05 dB)!'
