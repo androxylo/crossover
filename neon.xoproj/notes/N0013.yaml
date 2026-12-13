@@ -1,0 +1,7 @@
+id: N0013
+created: 2026-12-13T04:20:05Z
+author: cli
+side: right
+state_id: S0007
+measurement_id: M0016
+text: 'S0007 live reverse-polarity null (M0016, W_LP.C1 9.2 -> 13 uF, tweeter inverted, keeping 1.2R pre-LC and Jantzen Alumen 10.1 uF untouched): Pass 1/2 SNR 58.8/67.9 dB, RMS 0.62 dB. Null deepened by 3.06 dB at 2200 Hz (-43.74 -> -46.80 dB; raw min -47.06 dB @ 2215.8 Hz, ~-10.8 dB below M0013), proving increased woofer phase lag moves in the right direction. Crucially, fitting all four live UMIK-1 curves simultaneously (M0013 sum + M0014/M0015/M0016 reverse nulls) revealed the true coaxial acoustic offset of the recessed W6-2313 tweeter dome is tau = +0.062 ms (+21.3 mm behind woofer, vs +0.0203 ms from S0002 sum-only fit). Updated drivers/timing_fits.yaml to +0.062 ms (matching S0005/S0006/S0007 live nulls within ~1 dB). Next single-part step: increase W_LP.L1 from 0.6 mH to ~1.0-1.2 mH (keeping 13 uF, 10.1 uF Alumen, 0.18 mH, 1.2R) - predicted null -25 to -30 dB @ 1750-1800 Hz with Z_min = 3.24 Ohm.'

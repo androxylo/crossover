@@ -3,7 +3,7 @@ entries:
     side: right
     crossover: X1
     position: P1
-    tau_ms: 0.0203
-    acoustic_offset_mm: 6.9
-    residual_rms_db: 0.29
-    state_id: S0002
+    tau_ms: 0.062
+    acoustic_offset_mm: 21.3
+    residual_rms_db: 0.95
+    state_id: S0007
