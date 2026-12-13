@@ -1,0 +1,7 @@
+id: N0010
+created: 2026-12-13T03:52:40Z
+author: cli
+side: right
+state_id: S0005
+measurement_id: M0013
+text: 'Captured M0013 summed on S0005 (tweeter normal polarity; Pass 1 60.2 dB SNR / 0.26% THD, Pass 2 69.1 dB SNR, Pass 1/2 RMS 0.39 dB, gated SNR 73.7 dB). Verdict S0004 -> S0005: IMPROVED (Medium confidence, 0 anomalies). Major convergence: B2 mean +0.54 dB / RMS 1.75 dB, B3 crossover mean -0.37 dB / RMS 2.01 dB (down from 5.53 dB RMS on baseline S0002 — flat across 1.6-2.8 kHz: -34.9 / -35.0 / -34.0 dB!), B4 tweeter passband mean -0.97 dB / RMS 1.56 dB (down from +7.89 dB on S0002). Model accuracy validated: what-if predicted B2 +0.96 dB (measured +0.97 dB), B3 -3.78 dB (measured -3.55 dB), B4 -0.05 dB (measured 0.00 dB) — within 0.01-0.23 dB of physical reality! Next: invert tweeter polarity on S0005 to measure live reverse-polarity null (predicted -25.8 dB @ 2387 Hz).'
