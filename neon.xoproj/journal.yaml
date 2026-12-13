@@ -735,3 +735,13 @@ object_id: N0014
 summary: added note N0014
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:35:38Z
+action: state_created
+actor: cli
+side: right
+object_id: S0009
+summary: 'S0009 (right) from S0008: woofer.W_LP.C1 13uF -> 16uF; replaced woofer.W_LP.L1'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty

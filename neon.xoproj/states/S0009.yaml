@@ -1,0 +1,74 @@
+schema: roomfir.xo_state/1
+id: S0009
+side: right
+title: Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR)
+parent: S0008
+based_on: null
+asymmetry_reason: null
+rationale: 'Single acoustic part change keeping W_LP.L1=1.0mH (recording actual 0.51R bench DCR; final self-wound coil will be <=1.0mH / ~0.25R DCR), 1.2R tweeter pre-LC, 10.1uF Jantzen Alumen, and 0.18mH tweeter shunt: bump W_LP.C1 from 13uF to 16uF to close the remaining ~10-14 deg phase lag.'
+created: 2026-12-13T13:35:38Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: woofer.W_LP.C1 13uF -> 16uF; replaced woofer.W_LP.L1
+  ops:
+  - op: set_value
+    target: woofer.W_LP.C1
+    to: 16uF
+  - op: replace_part
+    target: woofer.W_LP.L1
+    part:
+      L: 1.0mH
+      dcr: 0.51R
+  hypothesis: Increasing W_LP.C1 from 13uF to 16uF deepens the reverse-polarity null substantially below M0017 (-54.06 dB @ 1837 Hz) without overshooting zero phase, keeping Z_min >= 3.35 Ohm.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.18mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 16uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
