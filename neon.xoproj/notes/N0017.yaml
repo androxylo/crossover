@@ -1,0 +1,7 @@
+id: N0017
+created: 2026-12-13T13:54:34Z
+author: cli
+side: right
+state_id: S0010
+measurement_id: M0020
+text: 'S0010 live summed capture (M0020, T_HP.L1 0.18 mH / 0.18R -> 0.27 mH / 0.25R, keeping 1.2R pre-LC, 10.1 uF Jantzen Alumen solo, 1.0 mH / 0.51R + 16 uF woofer; user prefers keeping either 0.18 or 0.27 mH tweeter coil and custom-winding woofer L1 <= 1.0 mH at ~0.25R DCR): Pass 1/2 SNR 59.4/69.0 dB, Pass 1/2 RMS 0.68 dB. Single-change verdict C0006 (M0019 -> M0020) = Improved (control residual 0.31 dB ok): B3 (1.5-6 kHz) dev_rms dropped 2.48 -> 1.78 dB (-0.69 dB, now flatter than S0005 champion''s 2.01 dB!) and level_mean hit -0.04 dB (dead flat!), B4 dev_rms improved 1.39 -> 1.24 dB, B5 improved 4.82 -> 4.55 dB, Z_min jumped to 3.73 Ohm. 1500-2500 Hz recovered +1.34 to +2.49 dB (matching model +1.53/+2.12 dB closely) while 5 kHz hump dropped -1.39 dB vs S0005. Next: flip tweeter to inverted (0 parts changed) for M0021 reverse-polarity null on S0010 to measure exact phase alignment with 0.27 mH, then parallel ~2.2-3.3 uF onto the 10.1 uF Alumen (staying inverted) to close the last ~1.5 dB at 1.4-1.7 kHz and lock in a -30+ dB null.'

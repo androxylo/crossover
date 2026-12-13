@@ -915,3 +915,13 @@ object_id: C0007
 summary: 'C0007: M0013 vs M0020 -> NoSignificantChange'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:54:34Z
+action: note_added
+actor: cli
+side: right
+object_id: N0017
+summary: added note N0017
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
