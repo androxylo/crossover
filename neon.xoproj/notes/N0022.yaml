@@ -1,0 +1,7 @@
+id: N0022
+created: 2026-12-13T14:46:29Z
+author: cli
+side: right
+state_id: S0013
+measurement_id: M0025
+text: 'S0013 PROMOTED TO RIGHT-SIDE CHAMPION! Live summed capture M0025 (normal polarity, keeping Audyn 22 uF + Jantzen Zobel 22 uF + 4.3R + pure solo 10.1 uF Jantzen Alumen + on-hand 0.27 mH / 0.25R tweeter coil + 1.2R pre-LC): Pass 1/2 SNR 59.2/68.4 dB, Pass 1/2 RMS 0.41 dB. Official xo null (M0024 vs M0025) = -21.8 dB @ 1613.0 Hz (shape=deep_narrow, equiv phase error 9.3 deg, MEETS_TARGET=TRUE - first state to pass the -20 dB target!). Single-change verdict C0008 (M0020 -> M0025) = Improved (control band residual 0.16 dB ok). Phase 2 CSD ringing & resonance audit on M0025 (4.5 ms gated, compared against S0005, M0005 naked woofer, M0006 naked tweeter) identified two primary targets: (1) 3059 Hz & 6264 Hz ringing ridges (-15.2 / -14.1 dB @ 2 ms vs -24.9 / -22.2 dB naked tweeter) sitting right on T_HP''s 3047 Hz LC resonance (10.1 uF / 0.27 mH, +1.09 dB electrical peaking) - damped cleanly by increasing T_R1 from 1.2R -> 1.5-1.8R (optionally shifting 0.6R from T_R2 4.3 -> 3.6R); (2) 5.0 kHz coaxial horn peak (-31.7 dB, +3.5-4 dB above passband) - damped cleanly with a 5 kHz parallel RLC notch (e.g. 3.3R || 0.13 mH || 7.8 uF using on-hand 0.13 mH coil). Woofer 9-12 kHz cone breakup is already buried -39 dB below tweeter.'
