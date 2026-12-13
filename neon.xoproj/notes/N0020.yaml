@@ -1,0 +1,7 @@
+id: N0020
+created: 2026-12-13T14:21:23Z
+author: cli
+side: right
+state_id: S0012
+measurement_id: M0023
+text: 'S0012 live reverse-polarity null (M0023, branched from S0010 keeping 10.1 uF Jantzen Alumen pure solo + 0.27 mH / 0.25R tweeter coil + 1.2R pre-LC; woofer W_LP.C1 16 -> 18.2 uF, tweeter inverted): Pass 1/2 SNR 58.7/66.8 dB, Pass 1/2 RMS 1.06 dB. Confirmed exact right direction: null deepened by -2.97 dB at 1600 Hz (4.5 ms min -54.16 dB @ 1660 Hz, ~-16.9 dB below M0020 vs -14.9 dB on S0010; 6.5 ms un-broadened -56.36 dB @ 1658 Hz = -17.61 dB rel M0020 vs -15.54 dB on S0010), closing ~4.1 deg of phase error (~1.86 deg/uF) with ~16 deg still to go. Refined timing_fits.yaml tau to +0.076 ms (matching S0009-S0012 simultaneously). Next single-part step (keep tweeter inverted): bump W_LP.C1 from 18.2 -> ~22 uF (+3.8-4.0 uF parallel) - predicted -33 to -43 dB bullseye null @ ~1525 Hz with zero change to S0010''s flat B3 (-0.04 dB). Follow-up option right after: trim W_ZOB.C from 22 -> 15 uF (keeping 4.3R) to lift final 0.25R-coil Z_min from 3.04 up to 3.40 Ohm while holding a -31 to -37 dB null @ ~1600 Hz!'
