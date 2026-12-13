@@ -1,0 +1,7 @@
+id: N0018
+created: 2026-12-13T13:59:22Z
+author: cli
+side: right
+state_id: S0010
+measurement_id: M0021
+text: 'S0010 live reverse-polarity null (M0021, tweeter inverted, no part changes from M0020): Pass 1/2 SNR 58.6/64.4 dB (Pass 1/2 RMS 2.03 dB warning - watch bench noise). Paired with M0020: official 4.5 ms xo null = -14.9 dB @ 1701 Hz (equiv phase error 20.3 deg; 6.5 ms un-broadened = -15.82 dB @ 1638 Hz, min -55.4 dB). Matches our model prediction that raising T_HP.L1 from 0.18 to 0.27 mH without increasing T_HP.C1 opens phase error by ~6 deg while filling the 1.5-2.5 kHz summed response. User confirmed large parallel cap/resistor inventory for exact values. Next single-part step (keep tweeter inverted): parallel ~3.3 uF across the 10.1 uF Jantzen Alumen (T_HP.C1 -> ~13.4 uF) - fills the last ~1.5 dB dip at 1.4-1.7 kHz (global flattest B3), keeps the Alumen >75% dominant, preserves Z_min = 3.63 Ohm bench / 3.43 Ohm final, and drops the null to -25 to -32 dB (with optional +1.5-2 uF on woofer C1 right after if any remaining phase gap persists).'
