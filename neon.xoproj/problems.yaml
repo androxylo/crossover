@@ -214,6 +214,14 @@ problems:
     measurement: M0013
     value: 5.3
     trend: improving
+  - state: S0005
+    measurement: M0013
+    value: 7.3
+    trend: regressed
+  - state: S0005
+    measurement: M0013
+    value: 5.3
+    trend: improving
 - id: P009
   side: right
   kind: dip
@@ -343,6 +351,14 @@ problems:
   - state: S0004
     measurement: M0010
     value: 4.2
+    trend: improving
+  - state: S0005
+    measurement: M0013
+    value: 5.4
+    trend: regressed
+  - state: S0005
+    measurement: M0013
+    value: 4.5
     trend: improving
   - state: S0005
     measurement: M0013
@@ -739,6 +755,14 @@ problems:
     measurement: M0013
     value: 15.5
     trend: improving
+  - state: S0005
+    measurement: M0013
+    value: 10.9
+    trend: improving
+  - state: S0005
+    measurement: M0013
+    value: 15.5
+    trend: regressed
   - state: S0005
     measurement: M0013
     value: 10.9
