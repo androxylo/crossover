@@ -10,7 +10,7 @@ active_state:
   right: S0013
 champion_state:
   left: null
-  right: S0005
+  right: S0013
 speaker:
   ways:
   - woofer
