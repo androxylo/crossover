@@ -1,0 +1,7 @@
+id: N0009
+created: 2026-12-13T03:46:57Z
+author: cli
+side: right
+state_id: S0005
+measurement_id: M0012
+text: 'Added 4.3R + 22uF Zobel across right woofer (S0005: 0.6mH/9.2uF + Zobel 4.3R/22uF) and captured woofer solo M0012 (Pass 1 51.0 dB SNR, Pass 2 59.3 dB SNR, Pass 1/2 RMS 0.56 dB). Textbook result: the +7.4 dB LC resonance peak at 2348 Hz dropped by -12.87 dB (-28.14 -> -41.01 dB, clean -6 dB corner around 2.1 kHz) with smooth ~18 dB/oct acoustic rolloff (-30 dB @ 5.6 kHz, -47 dB @ 10 kHz). Refitted woofer impedance Z(f) across 278 obs (fit RMS improved 1.10 -> 0.96 dB; S0005 residual only 0.62 dB RMS, flagged_mismatch=false!). What-if now predicts S0005 as-is (just plugging existing tweeter back in) will hit -25.8 dB reverse null @ 2387 Hz (XO 2394 Hz); upgrading tweeter HP to 3rd-order (5.6uF / 0.47mH / 10.1uF, KEEPING 1.2R pre-LC & 4.3R/8R L-pad) pushes null to -28.7 dB @ 1975 Hz, flattens B4 by -2.2 dB, and raises Z_min from 2.66 to 4.01 Ohm.'
