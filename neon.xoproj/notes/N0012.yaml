@@ -1,0 +1,7 @@
+id: N0012
+created: 2026-12-13T04:08:06Z
+author: cli
+side: right
+state_id: S0006
+measurement_id: M0015
+text: 'Single-variable 2nd-order step S0006: swapped tweeter shunt L1 0.13mH -> 0.18mH (keeping 1.2R pre-LC, 10.1uF, 4.3R/8R L-pad, woofer unchanged; tweeter still inverted). Captured reverse-null M0015 (Pass 1 59.5 dB SNR / 0.30% THD, Pass 2 68.1 dB SNR, Pass 1/2 RMS 0.49 dB). Comparing M0015 vs M0014 empirically nailed the sign of the phase offset: increasing L1 (less tweeter phase lead) moved the null trough slightly shallower (-44.5 -> -43.4 dB @ 2184 Hz, and +4.8/+5.1 dB shallower at 2.5-2.9 kHz), matching what-if''s direction (-25.8 -> -19.6 dB) while raising Z_min from 2.66 -> 3.17 Ohm. Pure 2nd-order what-if sweep confirms the exact fix while staying 2nd-order: increase woofer shunt C1 from 9.2uF -> ~12uF (e.g. parallel +2.7-3.3uF with existing 9.2uF) to add woofer phase lag -> predicts -36.1 dB null @ 2159 Hz (XO 2167 Hz), and/or reduce tweeter C1 10.1uF -> 6.8-8.2uF (also raises Z_min to 3.6-4.0 Ohm).'

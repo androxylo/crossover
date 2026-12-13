@@ -645,3 +645,13 @@ object_id: M0015
 summary: computed digest v1 for M0015
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T04:08:06Z
+action: note_added
+actor: cli
+side: right
+object_id: N0012
+summary: added note N0012
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
