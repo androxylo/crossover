@@ -1,0 +1,86 @@
+schema: roomfir.xo_state/1
+id: S0005
+side: right
+title: Add 4.3R + 22uF Zobel across woofer to damp 2.35 kHz LC peak
+parent: S0004
+based_on: null
+asymmetry_reason: null
+rationale: Compensate the W6-2313 woofer's high voice-coil inductance (~0.97 mH) with a 4.3R + 22uF Zobel across the woofer terminals so the 0.6mH/9.2uF 2nd-order LP sees a flat resistive load instead of ringing by +7.4 dB at 2.35 kHz.
+created: 2026-12-13T03:45:28Z
+author: mcp
+tags:
+- baseline
+- rudimentary
+change:
+  summary: added woofer.W_ZOB
+  ops:
+  - op: add_block
+    way: woofer
+    after: end
+    block:
+      block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
+  hypothesis: Adding 4.3R + 22uF Zobel across the woofer flattens the +7.4 dB resonant peak at 2348 Hz, drops B3 by ~3-4 dB, and aligns woofer phase for a much deeper reverse-polarity null (~-21 dB) when tweeter is reconnected.
+  expected:
+  - measurement_kind: driver_solo
+    band_hz:
+    - 1500.0
+    - 6000.0
+    metric: level_mean_db
+    direction: down
+    amount_db: -3.5
+    tolerance_db: 1.5
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.13mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 9.2uF
+          measured: 9.2uF
+        L1:
+          L: 0.6mH
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R

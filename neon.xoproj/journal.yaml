@@ -455,3 +455,13 @@ object_id: N0008
 summary: added note N0008
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:45:28Z
+action: state_created
+actor: mcp
+side: right
+object_id: S0005
+summary: 'S0005 (right) from S0004: added woofer.W_ZOB'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
