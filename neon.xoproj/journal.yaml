@@ -895,3 +895,23 @@ object_id: C0006
 summary: 'C0006: M0019 vs M0020 -> Improved'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:54:04Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0020
+summary: 'problems updated: new=[] improved=["P039", "P014", "P008", "P010"] regressed=["P039", "P010", "P008", "P014"] resolved=[]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:54:04Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0007
+summary: 'C0007: M0013 vs M0020 -> NoSignificantChange'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
