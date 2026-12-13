@@ -1,0 +1,7 @@
+id: N0006
+created: 2026-12-13T03:12:37Z
+author: cli
+side: right
+state_id: S0003
+measurement_id: M0009
+text: 'Captured M0009 summed on S0003 with tweeter back to normal polarity (Pass 1 58.6 dB SNR / 0.16% THD, Pass 2 67.1 dB SNR, gated SNR 73.1 dB). Null test M0008 (inverted) vs M0009 (normal) confirmed inverted design polarity: normal polarity cancels by -12.8 dB relative to inverted across the crossover. Iteration verdict C0001 (S0002 -> S0003): IMPROVED across all bands — B4 tweeter shelf dropped from +7.89 dB to +2.87 dB (-5.03 dB, RMS 7.93 -> 3.08 dB), B5 air RMS 4.35 -> 1.51 dB (72.9% in tolerance), B3 crossover RMS 5.53 -> 3.98 dB. Next goal: move to a phase-aligned 2nd-order LP + 3rd-order HP (normal polarity) around ~1.9 kHz to push reverse null from -12.8 dB past -25 to -35 dB.'

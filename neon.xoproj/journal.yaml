@@ -325,3 +325,13 @@ object_id: C0001
 summary: 'C0001: M0001 vs M0009 -> Improved'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T03:12:37Z
+action: note_added
+actor: cli
+side: right
+object_id: N0006
+summary: added note N0006
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
