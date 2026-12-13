@@ -845,3 +845,33 @@ object_id: S0010
 summary: 'S0010 (right) from S0009: replaced tweeter.T_HP.L1'
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:53:49Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0020
+summary: captured M0020 (right, Summed, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:53:50Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0020
+summary: computed digest v1 for M0020
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T13:53:50Z
+action: problem_updated
+actor: cli
+side: right
+object_id: M0020
+summary: 'problems updated: new=[] improved=["P017", "P039", "P014", "P008", "P010", "P024", "P036", "P029", "P030"] regressed=["P018", "P039", "P010", "P008", "P020", "P045", "P047", "P011", "P023", "P027", "P028"] resolved=["P032", "P046", "P048"]'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
