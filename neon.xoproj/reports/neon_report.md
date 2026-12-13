@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (4 states, 10 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0004"); champion L=None R=None.
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (4 states, 11 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0004"); champion L=None R=None.
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0004` (Add 9.2uF shunt cap on woofer (2nd-order LP 0.6mH / 9.2uF))
-- **States:** 4 | **Measurements:** 10 | **Stale digests:** 0
+- **States:** 4 | **Measurements:** 11 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -76,9 +76,11 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Expected:** dev_rms_db NotWorse @ 1500–6000 Hz
 - **Measurements:**
   - `M0010` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 71.2 dB), gated SNR 76.1 dB
+  - `M0011` (`DriverSolo`, ways `[woofer]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 65.6 dB), gated SNR 65.7 dB
 - **Verdict (`C0002` vs `S0003`):** `Regressed` (Low) — M0009 (S0003) -&gt; M0010 (S0004) \[Summed, P1\]: verdict=Regressed, confidence=Low; 4 significant delta(s), 1 anomaly(ies).
 - **Bench notes & impressions:**
   - `N0007` (2026-12-13): Single-variable test S0004: added 9.2uF shunt cap across woofer (0.6mH/9.2uF 2nd-order LP, tweeter chain unchanged). Captured M0010 summed (Pass 1 61.3 dB SNR / 0.32% THD, Pass 2 71.2 dB SNR, Pass 1/2 RMS 0.52 dB). Major physical discovery: B3 jumped +7.64 dB with a sharp +10 dB peak at 2752 Hz (-25.26 dB vs -35.5 dB passband), which acoustic-ratio woofer impedance estimation (M0005 + M0003, fit RMS 1.39 dB) explained cleanly — the W6-2313 woofer has ~0.71 mH real voice-coil inductance (not the datasheet 0.02 mH!), so 0.6mH \|\| 0.71mH resonated with 9.2uF near 2.8 kHz. Next: capture S0004 woofer solo (disconnect tweeter briefly) to nail woofer Le/R2 to &lt;0.5 dB, then add a woofer Zobel (~4.7R + 27uF) and upgrade tweeter HP to 3rd-order (4.7uF/0.47mH/10.1uF + existing 4.3R/8R L-pad, remove 1.2R), which what-if predicts will deliver a -32.3 dB null @ 2030 Hz (XO 2035 Hz, Z_min 3.39 Ohm).
+  - `N0008` (2026-12-13): Captured right woofer solo M0011 on S0004 (0.6mH / 9.2uF 2nd-order LP, Pass 1 55.6 dB SNR / 0.60% THD, Pass 2 65.6 dB SNR, Pass 1/2 RMS 0.84 dB, align +0.090 samples). Directly confirmed the +7.4 dB inductive LC resonance peak at 2348 Hz (-28.62 dB vs -36.0 dB passband), with steep rolloff above 3 kHz (-27 dB at 5.6 kHz, -46 dB at 10 kHz — crushing the 12 kHz cone breakup). Refitted woofer impedance Z(f) from M0005+M0011 (fit RMS improved 1.39 -&gt; 1.10 dB; high voice-coil inductance L2 ~ 0.97 mH). Locked design constraint: ALWAYS KEEP the 1.2R pre-LC resistor on the tweeter (T_R1) to tame tweeter resonances. Updated what-if roadmap keeping T_R1=1.2R: Step 1 add woofer Zobel (~4.7-5.6R + 22-33uF -&gt; kills 2.35 kHz peak, predicts -21.8 dB null @ 2358 Hz); Step 2 upgrade tweeter HP to 3rd-order (4.7uF / 0.39-0.47mH / 10.1uF + existing 1.2R pre-LC &amp; 4.3R/8R L-pad, normal polarity -&gt; predicts -29.7 to -33.8 dB null @ 2.0-2.2 kHz with Z_min = 4.07 Ohm).
 
 ## Driver Characterization & Bench Notes
 
@@ -224,4 +226,8 @@ AMP+--[0.6mH]--T1-- WOOFER(+)
 | `2026-12-13T03:25:11Z` | `comparison_created` | right | `C0002` | C0002: M0009 vs M0010 -&gt; Regressed |
 | `2026-12-13T03:25:12Z` | `impedance_estimated` | right | `woofer` | Impedance estimate for right woofer: Re=3.72 Ohm, fs=48.4 Hz, Qms=6.45, Le=0.02 mH, R2=83.2 Ohm \|\| L2=0.71 mH (fit RMS=1.39 dB from 98 obs across 2 measurement(s)). |
 | `2026-12-13T03:26:14Z` | `note_added` | right | `N0007` | added note N0007 |
+| `2026-12-13T03:31:07Z` | `measurement_captured` | right | `M0011` | captured M0011 (right, DriverSolo, ways=woofer, pos=P1, timing=None, start=20Hz) |
+| `2026-12-13T03:31:07Z` | `digest_computed` | right | `M0011` | computed digest v1 for M0011 |
+| `2026-12-13T03:31:19Z` | `impedance_estimated` | right | `woofer` | Impedance estimate for right woofer: Re=8.92 Ohm, fs=66.1 Hz, Qms=3.30, Le=0.02 mH, R2=49.0 Ohm \|\| L2=0.97 mH (fit RMS=1.10 dB from 188 obs across 3 measurement(s)). |
+| `2026-12-13T03:32:47Z` | `note_added` | right | `N0008` | added note N0008 |
 
