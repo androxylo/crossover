@@ -111,8 +111,8 @@ problems:
   range_hz:
   - 1552.0
   - 2195.0
-  title: Dip -1.6 dB at 1866 Hz (Q=14.0)
-  severity: low
+  title: Dip -8.8 dB at 1791 Hz (Q=6.1)
+  severity: high
   status: regressed
   opened:
     state: S0002
@@ -130,6 +130,10 @@ problems:
   - state: S0005
     measurement: M0013
     value: 1.6
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 8.8
     trend: regressed
 - id: P007
   side: right
@@ -158,7 +162,7 @@ problems:
   range_hz:
   - 4160.0
   - 5883.0
-  title: Peak +5.3 dB at 4294 Hz (Q=1.7)
+  title: Peak +3.9 dB at 5099 Hz (Q=12.3)
   severity: high
   status: improving
   opened:
@@ -222,6 +226,14 @@ problems:
     measurement: M0013
     value: 5.3
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 4.8
+    trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 3.9
+    trend: improving
 - id: P009
   side: right
   kind: dip
@@ -253,9 +265,9 @@ problems:
   range_hz:
   - 2949.0
   - 4171.0
-  title: Dip -8.9 dB at 3524 Hz (Q=18.7)
-  severity: low
-  status: resolved
+  title: Dip -1.7 dB at 3829 Hz (Q=4.6)
+  severity: medium
+  status: improving
   opened:
     state: S0002
     measurement: M0001
@@ -273,7 +285,14 @@ problems:
     measurement: M0010
     value: 0.0
     trend: resolved
-  resolved_by: S0004
+  - state: S0009
+    measurement: M0019
+    value: 3.9
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 1.7
+    trend: improving
 - id: P011
   side: right
   kind: peak
@@ -283,7 +302,7 @@ problems:
   - 12881.0
   title: Peak +2.4 dB at 9427 Hz (Q=13.4)
   severity: medium
-  status: improving
+  status: resolved
   opened:
     state: S0002
     measurement: M0001
@@ -305,6 +324,11 @@ problems:
     measurement: M0013
     value: 2.4
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P012
   side: right
   kind: peak
@@ -314,7 +338,7 @@ problems:
   - 8043.0
   title: Peak +4.5 dB at 7104 Hz (Q=1.8)
   severity: high
-  status: improving
+  status: resolved
   opened:
     state: S0002
     measurement: M0001
@@ -368,6 +392,11 @@ problems:
     measurement: M0013
     value: 4.5
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P013
   side: right
   kind: peak
@@ -395,9 +424,9 @@ problems:
   range_hz:
   - 509.0
   - 720.0
-  title: Dip -2.4 dB at 510 Hz (Q=4.7)
-  severity: medium
-  status: regressed
+  title: Dip -3.7 dB at 510 Hz (Q=4.6)
+  severity: high
+  status: improving
   opened:
     state: S0002
     measurement: M0001
@@ -415,6 +444,14 @@ problems:
     measurement: M0013
     value: 2.4
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 4.0
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 3.7
+    trend: improving
 - id: P015
   side: right
   kind: dip
@@ -466,7 +503,7 @@ problems:
   range_hz:
   - 963.0
   - 1362.0
-  title: Peak +5.7 dB at 1140 Hz (Q=3.5)
+  title: Peak +6.8 dB at 1079 Hz (Q=4.6)
   severity: high
   status: regressed
   opened:
@@ -486,6 +523,10 @@ problems:
     measurement: M0013
     value: 5.7
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 6.8
+    trend: regressed
 - id: P018
   side: right
   kind: peak
@@ -493,7 +534,7 @@ problems:
   range_hz:
   - 12245.0
   - 17317.0
-  title: Peak +6.2 dB at 13052 Hz (Q=40.0)
+  title: Peak +10.9 dB at 14070 Hz (Q=40.0)
   severity: high
   status: regressed
   opened:
@@ -512,6 +553,10 @@ problems:
   - state: S0005
     measurement: M0013
     value: 6.2
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 10.9
     trend: regressed
 - id: P019
   side: right
@@ -540,9 +585,9 @@ problems:
   range_hz:
   - 6840.0
   - 9673.0
-  title: Dip -1.9 dB at 8134 Hz (Q=37.2)
-  severity: low
-  status: resolved
+  title: Dip -2.2 dB at 7460 Hz (Q=4.6)
+  severity: medium
+  status: improving
   opened:
     state: S0002
     measurement: M0001
@@ -552,7 +597,14 @@ problems:
     measurement: M0009
     value: 0.0
     trend: resolved
-  resolved_by: S0003
+  - state: S0009
+    measurement: M0019
+    value: 4.8
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 2.2
+    trend: improving
 - id: P021
   side: right
   kind: tilt
@@ -602,7 +654,7 @@ problems:
   - 1500.0
   title: Band B2 (woofer_passband) tilt +1.21 dB/oct (target +0.00)
   severity: low
-  status: regressed
+  status: resolved
   opened:
     state: S0002
     measurement: M0001
@@ -620,6 +672,11 @@ problems:
     measurement: M0013
     value: 1.21
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P024
   side: right
   kind: tilt
@@ -627,7 +684,7 @@ problems:
   range_hz:
   - 1500.0
   - 6000.0
-  title: Band B3 (xo:X1) tilt +2.19 dB/oct (target +0.00)
+  title: Band B3 (xo:X1) tilt +3.49 dB/oct (target +0.00)
   severity: low
   status: regressed
   opened:
@@ -646,6 +703,10 @@ problems:
   - state: S0005
     measurement: M0013
     value: 2.19
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 3.49
     trend: regressed
 - id: P025
   side: right
@@ -682,7 +743,7 @@ problems:
   range_hz:
   - 10000.0
   - 20000.0
-  title: Band B5 (air) shelf -4.4 dB vs target
+  title: Band B5 (air) shelf -4.6 dB vs target
   severity: high
   status: improving
   opened:
@@ -702,6 +763,10 @@ problems:
     measurement: M0013
     value: 4.44
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 4.62
+    trend: improving
 - id: P027
   side: right
   kind: tilt
@@ -709,9 +774,9 @@ problems:
   range_hz:
   - 10000.0
   - 20000.0
-  title: Band B5 (air) tilt -4.90 dB/oct (target +0.00)
+  title: Band B5 (air) tilt -4.27 dB/oct (target +0.00)
   severity: low
-  status: regressed
+  status: improving
   opened:
     state: S0002
     measurement: M0001
@@ -729,15 +794,19 @@ problems:
     measurement: M0013
     value: 4.9
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 4.27
+    trend: improving
 - id: P028
   side: right
   kind: stored_energy
   range_hz:
   - 161.0
   - 213.0
-  title: Stored-energy resonance at 177 Hz (+10.9 dB late residual)
+  title: Stored-energy resonance at 180 Hz (+15.0 dB late residual)
   severity: medium
-  status: improving
+  status: regressed
   opened:
     state: S0002
     measurement: M0001
@@ -767,15 +836,19 @@ problems:
     measurement: M0013
     value: 10.9
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 15.0
+    trend: regressed
 - id: P029
   side: right
   kind: stored_energy
   range_hz:
   - 336.0
   - 444.0
-  title: Stored-energy resonance at 386 Hz (+9.8 dB late residual)
+  title: Stored-energy resonance at 386 Hz (+13.0 dB late residual)
   severity: medium
-  status: improving
+  status: regressed
   opened:
     state: S0002
     measurement: M0001
@@ -793,13 +866,17 @@ problems:
     measurement: M0013
     value: 9.8
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 13.0
+    trend: regressed
 - id: P030
   side: right
   kind: stored_energy
   range_hz:
   - 411.0
   - 543.0
-  title: Stored-energy resonance at 473 Hz (+11.2 dB late residual)
+  title: Stored-energy resonance at 452 Hz (+11.6 dB late residual)
   severity: medium
   status: regressed
   opened:
@@ -818,6 +895,10 @@ problems:
   - state: S0005
     measurement: M0013
     value: 11.2
+    trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 11.6
     trend: regressed
 - id: P031
   side: right
@@ -844,9 +925,9 @@ problems:
   range_hz:
   - 10288.0
   - 13606.0
-  title: Stored-energy resonance at 11831 Hz (+7.2 dB late residual)
+  title: Stored-energy resonance at 10389 Hz (+8.3 dB late residual)
   severity: medium
-  status: resolved
+  status: regressed
   opened:
     state: S0002
     measurement: M0001
@@ -856,16 +937,19 @@ problems:
     measurement: M0009
     value: 0.0
     trend: resolved
-  resolved_by: S0003
+  - state: S0009
+    measurement: M0019
+    value: 8.3
+    trend: regressed
 - id: P033
   side: right
   kind: stored_energy
   range_hz:
   - 7819.0
   - 10341.0
-  title: Stored-energy resonance at 8011 Hz (+8.0 dB late residual)
+  title: Stored-energy resonance at 8487 Hz (+8.3 dB late residual)
   severity: medium
-  status: resolved
+  status: regressed
   opened:
     state: S0002
     measurement: M0001
@@ -883,7 +967,10 @@ problems:
     measurement: M0013
     value: 0.0
     trend: resolved
-  resolved_by: S0005
+  - state: S0009
+    measurement: M0019
+    value: 8.3
+    trend: regressed
 - id: P034
   side: right
   kind: stored_energy
@@ -910,7 +997,7 @@ problems:
   range_hz:
   - 9339.0
   - 13207.0
-  title: Dip -6.7 dB at 11102 Hz (Q=40.0)
+  title: Dip -10.8 dB at 11110 Hz (Q=40.0)
   severity: low
   status: regressed
   opened:
@@ -926,15 +1013,19 @@ problems:
     measurement: M0013
     value: 6.7
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 10.8
+    trend: regressed
 - id: P036
   side: right
   kind: stored_energy
   range_hz:
   - 17553.0
   - 23214.0
-  title: Stored-energy resonance at 20186 Hz (+15.5 dB late residual)
+  title: Stored-energy resonance at 20186 Hz (+17.8 dB late residual)
   severity: medium
-  status: improving
+  status: regressed
   opened:
     state: S0003
     measurement: M0009
@@ -948,6 +1039,10 @@ problems:
     measurement: M0013
     value: 15.5
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 17.8
+    trend: regressed
 - id: P037
   side: right
   kind: stored_energy
@@ -975,7 +1070,7 @@ problems:
   - 176.0
   title: Stored-energy resonance at 153 Hz (+9.2 dB late residual)
   severity: medium
-  status: regressed
+  status: resolved
   opened:
     state: S0003
     measurement: M0009
@@ -989,6 +1084,11 @@ problems:
     measurement: M0013
     value: 9.2
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P039
   side: right
   kind: peak
@@ -996,9 +1096,9 @@ problems:
   range_hz:
   - 2238.0
   - 3164.0
-  title: Peak +3.2 dB at 2797 Hz (Q=5.5)
+  title: Peak +4.2 dB at 2728 Hz (Q=4.4)
   severity: high
-  status: improving
+  status: regressed
   opened:
     state: S0004
     measurement: M0010
@@ -1008,6 +1108,10 @@ problems:
     measurement: M0013
     value: 3.2
     trend: improving
+  - state: S0009
+    measurement: M0019
+    value: 4.2
+    trend: regressed
 - id: P040
   side: right
   kind: dip
@@ -1095,7 +1199,7 @@ problems:
   - 19521.0
   title: Stored-energy resonance at 17222 Hz (+9.3 dB late residual)
   severity: medium
-  status: regressed
+  status: resolved
   opened:
     state: S0004
     measurement: M0010
@@ -1105,6 +1209,11 @@ problems:
     measurement: M0013
     value: 9.3
     trend: regressed
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P045
   side: right
   kind: peak
@@ -1114,11 +1223,17 @@ problems:
   - 915.0
   title: Peak +2.2 dB at 769 Hz (Q=0.8)
   severity: medium
-  status: open
+  status: resolved
   opened:
     state: S0005
     measurement: M0013
     value: 2.2
+  history:
+  - state: S0009
+    measurement: M0019
+    value: 0.0
+    trend: resolved
+  resolved_by: S0009
 - id: P046
   side: right
   kind: peak
@@ -1126,10 +1241,42 @@ problems:
   range_hz:
   - 1763.0
   - 2494.0
-  title: Peak +1.9 dB at 2097 Hz (Q=11.8)
+  title: Peak +2.7 dB at 2187 Hz (Q=2.4)
   severity: medium
-  status: open
+  status: regressed
   opened:
     state: S0005
     measurement: M0013
     value: 1.9
+  history:
+  - state: S0009
+    measurement: M0019
+    value: 2.7
+    trend: regressed
+- id: P047
+  side: right
+  kind: dip
+  band: B3
+  range_hz:
+  - 3711.0
+  - 5248.0
+  title: Dip -1.7 dB at 4413 Hz (Q=17.7)
+  severity: low
+  status: open
+  opened:
+    state: S0009
+    measurement: M0019
+    value: 1.7
+- id: P048
+  side: right
+  kind: stored_energy
+  range_hz:
+  - 6575.0
+  - 8695.0
+  title: Stored-energy resonance at 7561 Hz (+8.7 dB late residual)
+  severity: medium
+  status: open
+  opened:
+    state: S0009
+    measurement: M0019
+    value: 8.7
