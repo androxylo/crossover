@@ -2,11 +2,11 @@
 
 External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxial driver. Baseline starts from a rudimentary crossover measured in neon.mdat (right speaker, P1 at 21 in / 15 deg inward).
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (9 states, 19 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0009"); champion L=None R=Some("S0005").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (10 states, 20 measurements, 0 stale digests); active L=Some("S0001") R=Some("S0010"); champion L=None R=Some("S0005").
 
 - **Project slug:** `neon`
-- **Focus side / state:** `right` / `S0009` (Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR))
-- **States:** 9 | **Measurements:** 19 | **Stale digests:** 0
+- **Focus side / state:** `right` / `S0010` (Swap tweeter shunt L1 from 0.18mH (0.18R) to 0.27mH (0.25R))
+- **States:** 10 | **Measurements:** 20 | **Stale digests:** 0
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -135,7 +135,7 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Bench notes & impressions:**
   - `N0014` (2026-12-13): S0008 live reverse-polarity null (M0017, W_LP.L1 0.6 -&gt; 1.0 mH, keeping 13 uF woofer shunt, 1.2R pre-LC, 10.1 uF Jantzen Alumen, 0.18 mH tweeter shunt; tweeter inverted): Pass 1/2 SNR 59.7/68.4 dB, Pass 1/2 RMS 0.40 dB. HUGE breakthrough: raw null minimum plunged -7.00 dB from -47.06 dB (M0016) straight down to -54.06 dB @ 1836.5 Hz (-10.4 dB deeper at 1750 Hz, 1/6-oct smoothed -52.92 dB @ 1863 Hz), matching our recalibrated +0.062 ms coaxial offset prediction (1801 Hz) within 35 Hz (1.9%). Both the no-DCR roomfir model and the coil-DCR model agree that adding ~2-3 uF in parallel to W_LP.C1 (13 -&gt; 15-16 uF) deepens the null even further without overshoot and keeps Z_min &gt;= 3.25 Ohm; after locking the null we will raise T_HP.L1 (0.18 -&gt; ~0.27-0.33 mH) to close the ~1.8 kHz underlap between the lowered woofer and the tweeter.
 
-### Step 8 — `S0009`: Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR) [ACTIVE] (2026-12-13)
+### Step 8 — `S0009`: Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR) (2026-12-13)
 
 - **Parent state:** `S0008`
 - **Rationale:** Single acoustic part change keeping W_LP.L1=1.0mH (recording actual 0.51R bench DCR; final self-wound coil will be &lt;=1.0mH / ~0.25R DCR), 1.2R tweeter pre-LC, 10.1uF Jantzen Alumen, and 0.18mH tweeter shunt: bump W_LP.C1 from 13uF to 16uF to close the remaining ~10-14 deg phase lag.
@@ -148,6 +148,19 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 - **Bench notes & impressions:**
   - `N0015` (2026-12-13): S0009 live reverse-polarity null (M0018, W_LP.C1 13 -&gt; 16 uF, recording actual W_LP.L1 DCR = 0.51 Ohm; final custom-wound coil target &lt;= 1.0 mH @ ~0.25 Ohm DCR; tweeter still inverted, keeping 1.2R pre-LC and 10.1 uF Jantzen Alumen untouched): Pass 1/2 SNR 58.7/68.2 dB, Pass 1/2 RMS 0.61 dB, 4000 Hz repeatability 0.00 dB vs M0017. MASSIVE null lock-in: 4.5 ms gated curves.csv plunged -3.76 dB to -57.82 dB @ 1836.5 Hz (1/6-oct -55.79 dB), and un-broadened 6.5 ms gated IR (still before first room reflection) hits -65.17 dB @ 1819.3 Hz (-8.0 dB deeper than M0017's -57.18 dB and -21.3 dB deeper than M0015's -43.90 dB; 15 ms window reaches -66.24 dB). Matches our +0.0625 ms / 0.51R DCR model (-65.2 dB) within 0.03 dB! Next: either (A) flip tweeter to normal for M0019 summed check on S0009 to measure exact underlap dip &amp; xo null/verdict, or (B) keep tweeter inverted and raise T_HP.L1 from 0.18 to ~0.27 mH (then +2.2-3.3 uF parallel to Alumen) to fill the ~1.8 kHz underlap and lift Z_min to ~3.67 Ohm (3.43 Ohm on final 0.25R coil), followed by resonance/ringing damping.
   - `N0016` (2026-12-13): S0009 live summed capture (M0019, tweeter back to normal polarity, no part changes): Pass 1/2 SNR 59.4/68.0 dB, Pass 1/2 RMS 0.43 dB. Paired with M0018 reverse-polarity null: official 4.5 ms gated xo null = -16.9 dB @ 1826 Hz (shape=deep_narrow, equiv phase error 16.2 deg vs 34.5 deg on S0005), and un-broadened 6.5 ms anechoic null = -22.52 dB @ 1819.3 Hz (M0018=-65.17 dB vs M0019=-42.65 dB) - smashing the -20 dB target! As predicted, M0019 reveals a clean -3.0 to -3.4 dB underlap dip across 1400-1850 Hz because the woofer (1.0 mH/16 uF) moved down while the tweeter HP (10.1 uF/0.18 mH) stayed high. Early late-decay/ringing scan of M0019 flags stored-energy ridges around ~4.4-5.0 kHz and ~7.5 kHz (late-total = -13.7 dB) to address after locking the crossover sum. Next single-part step: increase T_HP.L1 from 0.18 mH to 0.33 mH (or 0.27-0.39 mH) - keeps the 10.1 uF Jantzen Alumen solo, recovers +3.1 dB at 1.8 kHz to erase the underlap, lifts Z_min to 3.73 Ohm, and holds a -24+ dB null (upgradable to -39 dB with +3.3 uF parallel to Alumen if desired).
+
+### Step 9 — `S0010`: Swap tweeter shunt L1 from 0.18mH (0.18R) to 0.27mH (0.25R) [ACTIVE] (2026-12-13)
+
+- **Parent state:** `S0009`
+- **Rationale:** Single-part swap on tweeter HP keeping 1.2R pre-LC, 10.1uF Jantzen Alumen, and 1.0mH(0.51R)/16uF woofer: swap T_HP.L1 from 0.18mH (0.18R) to 0.27mH (0.25R) (both on-hand coils; user prefers keeping either 0.18mH or 0.27mH in final build while custom-winding woofer L1 &lt;= 1.0mH at ~0.25R DCR). Pulls tweeter HP down to fill the 1.4-1.9 kHz underlap and raises Z_min to ~3.73 Ohm.
+- **Change:** replaced tweeter.T_HP.L1
+- **Hypothesis:** Swapping T_HP.L1 from 0.18mH to 0.27mH recovers ~+1.5 to +2.1 dB across 1.5-1.8 kHz on M0020 summed while preserving a deep &gt;20 dB reverse-polarity null and raising Z_min from 3.39 to ~3.73 Ohm.
+- **Measurements:**
+  - `M0020` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 69.0 dB), gated SNR 73.3 dB
+- **Verdict (`C0006` vs `S0009`):** `Improved` (Medium) — M0019 (S0009) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=Improved, confidence=Medium; 2 significant delta(s), 0 anomaly(ies).
+- **Verdict (`C0007` vs `S0005`):** `NoSignificantChange` (Low) — M0013 (S0005) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=NoSignificantChange, confidence=Low; 1 significant delta(s), 0 anomaly(ies).
+- **Bench notes & impressions:**
+  - `N0017` (2026-12-13): S0010 live summed capture (M0020, T_HP.L1 0.18 mH / 0.18R -&gt; 0.27 mH / 0.25R, keeping 1.2R pre-LC, 10.1 uF Jantzen Alumen solo, 1.0 mH / 0.51R + 16 uF woofer; user prefers keeping either 0.18 or 0.27 mH tweeter coil and custom-winding woofer L1 &lt;= 1.0 mH at ~0.25R DCR): Pass 1/2 SNR 59.4/69.0 dB, Pass 1/2 RMS 0.68 dB. Single-change verdict C0006 (M0019 -&gt; M0020) = Improved (control residual 0.31 dB ok): B3 (1.5-6 kHz) dev_rms dropped 2.48 -&gt; 1.78 dB (-0.69 dB, now flatter than S0005 champion's 2.01 dB!) and level_mean hit -0.04 dB (dead flat!), B4 dev_rms improved 1.39 -&gt; 1.24 dB, B5 improved 4.82 -&gt; 4.55 dB, Z_min jumped to 3.73 Ohm. 1500-2500 Hz recovered +1.34 to +2.49 dB (matching model +1.53/+2.12 dB closely) while 5 kHz hump dropped -1.39 dB vs S0005. Next: flip tweeter to inverted (0 parts changed) for M0021 reverse-polarity null on S0010 to measure exact phase alignment with 0.27 mH, then parallel ~2.2-3.3 uF onto the 10.1 uF Alumen (staying inverted) to close the last ~1.5 dB at 1.4-1.7 kHz and lock in a -30+ dB null.
 
 ## Driver Characterization & Bench Notes
 
@@ -174,11 +187,12 @@ External passive 2-way crossover design for the Tang Band W6-2313 6.5-inch coaxi
 | `S0006` | right | `S0005` | Active | - | Swap tweeter shunt inductor L1 from 0.13mH to 0.18mH (staying 2nd-order) |
 | `S0007` | right | `S0006` | Active | - | Swap woofer shunt cap C1 from 9.2uF to 13uF (staying 2nd-order, keeping 10.1uF Alumen) |
 | `S0008` | right | `S0007` | Active | - | Increase woofer series L1 from 0.6mH to 1.0mH (2nd-order phase alignment) |
-| `S0009` | right | `S0008` | Active | ACTIVE | Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR) |
+| `S0009` | right | `S0008` | Active | - | Increase woofer shunt cap C1 from 13uF to 16uF (and record 0.51R bench L1 DCR) |
+| `S0010` | right | `S0009` | Active | ACTIVE | Swap tweeter shunt L1 from 0.18mH (0.18R) to 0.27mH (0.25R) |
 
-## Current Circuit Description (`S0009`)
+## Current Circuit Description (`S0010`)
 
-Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.18mH shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
 Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 16uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 799 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
 ### ASCII Ladders
@@ -186,7 +200,7 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 16uF shunt\
 **Way `tweeter`:**
 ```text
 AMP+--[1.2R]--[10.1uF]--T1--[4.3R]--T2-- TWEETER(+)
-  T1 (T_HP -> GND): 0.18mH
+  T1 (T_HP -> GND): 0.27mH
   T2 (T_R_SHUNT -> GND): 8R
 ```
 
@@ -206,49 +220,49 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 | `P003` | Right | High | Peak | 175–248 | Resolved | Peak +12.1 dB at 247 Hz (Q=4.7) |
 | `P004` | Right | High | Peak | 74–104 | Resolved | Peak +14.5 dB at 88 Hz (Q=11.4) |
 | `P005` | Right | High | Peak | 40–56 | Resolved | Peak +14.1 dB at 47 Hz (Q=7.4) |
-| `P006` | Right | High | Dip | 1552–2195 | Regressed | Dip -8.8 dB at 1791 Hz (Q=6.1) |
+| `P006` | Right | High | Dip | 1552–2195 | Regressed | Dip -8.7 dB at 1767 Hz (Q=6.7) |
 | `P007` | Right | High | Peak | 261–370 | Resolved | Peak +7.7 dB at 311 Hz (Q=2.1) |
-| `P008` | Right | High | Peak | 4160–5883 | Improving | Peak +3.9 dB at 5099 Hz (Q=12.3) |
+| `P008` | Right | Medium | Peak | 4160–5883 | Improving | Peak +3.0 dB at 5004 Hz (Q=13.8) |
 | `P009` | Right | High | Dip | 1923–2720 | Resolved | Dip -3.8 dB at 2583 Hz (Q=1.7) |
-| `P010` | Right | Medium | Dip | 2949–4171 | Improving | Dip -1.7 dB at 3829 Hz (Q=4.6) |
-| `P011` | Right | Medium | Peak | 9109–12881 | Resolved | Peak +2.4 dB at 9427 Hz (Q=13.4) |
+| `P010` | Right | Medium | Dip | 2949–4171 | Improving | Dip -2.9 dB at 3822 Hz (Q=4.7) |
+| `P011` | Right | Medium | Peak | 9109–12881 | Regressed | Peak +1.7 dB at 9436 Hz (Q=17.5) |
 | `P012` | Right | High | Peak | 5687–8043 | Resolved | Peak +4.5 dB at 7104 Hz (Q=1.8) |
 | `P013` | Right | High | Peak | 347–491 | Resolved | Peak +4.8 dB at 413 Hz (Q=13.0) |
-| `P014` | Right | High | Dip | 509–720 | Improving | Dip -3.7 dB at 510 Hz (Q=4.6) |
+| `P014` | Right | Low | Dip | 509–720 | Improving | Dip -3.2 dB at 687 Hz (Q=40.0) |
 | `P015` | Right | Medium | Dip | 1243–1758 | Resolved | Dip -2.4 dB at 1281 Hz (Q=0.5) |
 | `P016` | Right | High | Peak | 477–674 | Resolved | Peak +3.5 dB at 567 Hz (Q=21.3) |
-| `P017` | Right | High | Peak | 963–1362 | Regressed | Peak +6.8 dB at 1079 Hz (Q=4.6) |
-| `P018` | Right | High | Peak | 12245–17317 | Regressed | Peak +10.9 dB at 14070 Hz (Q=40.0) |
+| `P017` | Right | High | Peak | 963–1362 | Improving | Peak +6.5 dB at 1083 Hz (Q=5.1) |
+| `P018` | Right | High | Peak | 12245–17317 | Regressed | Peak +11.5 dB at 14072 Hz (Q=40.0) |
 | `P019` | Right | Low | Dip | 801–1133 | Resolved | Dip -2.2 dB at 952 Hz (Q=18.5) |
-| `P020` | Right | Medium | Dip | 6840–9673 | Improving | Dip -2.2 dB at 7460 Hz (Q=4.6) |
+| `P020` | Right | Low | Dip | 6840–9673 | Regressed | Dip -4.0 dB at 8298 Hz (Q=13.2) |
 | `P021` | Right | Low | Tilt | 20–200 | Resolved | Band B1 (lf) tilt +9.20 dB/oct (target +0.00) |
 | `P022` | Right | High | Shelf | 200–1500 | Resolved | Band B2 (woofer_passband) shelf +2.9 dB vs target |
-| `P023` | Right | Low | Tilt | 200–1500 | Resolved | Band B2 (woofer_passband) tilt +1.21 dB/oct (target +0.00) |
-| `P024` | Right | Low | Tilt | 1500–6000 | Regressed | Band B3 (xo:X1) tilt +3.49 dB/oct (target +0.00) |
+| `P023` | Right | Low | Tilt | 200–1500 | Regressed | Band B2 (woofer_passband) tilt +0.76 dB/oct (target +0.00) |
+| `P024` | Right | Low | Tilt | 1500–6000 | Improving | Band B3 (xo:X1) tilt +1.95 dB/oct (target +0.00) |
 | `P025` | Right | Medium | Shelf | 6000–10000 | Resolved | Band B4 (tweeter_passband) shelf -2.0 dB vs target |
-| `P026` | Right | High | Shelf | 10000–20000 | Improving | Band B5 (air) shelf -4.6 dB vs target |
-| `P027` | Right | Low | Tilt | 10000–20000 | Improving | Band B5 (air) tilt -4.27 dB/oct (target +0.00) |
-| `P028` | Right | Medium | StoredEnergy | 161–213 | Regressed | Stored-energy resonance at 180 Hz (+15.0 dB late residual) |
-| `P029` | Right | Medium | StoredEnergy | 336–444 | Regressed | Stored-energy resonance at 386 Hz (+13.0 dB late residual) |
-| `P030` | Right | Medium | StoredEnergy | 411–543 | Regressed | Stored-energy resonance at 452 Hz (+11.6 dB late residual) |
+| `P026` | Right | High | Shelf | 10000–20000 | Improving | Band B5 (air) shelf -4.8 dB vs target |
+| `P027` | Right | Low | Tilt | 10000–20000 | Regressed | Band B5 (air) tilt -4.66 dB/oct (target +0.00) |
+| `P028` | Right | Medium | StoredEnergy | 161–213 | Regressed | Stored-energy resonance at 180 Hz (+17.9 dB late residual) |
+| `P029` | Right | Medium | StoredEnergy | 336–444 | Improving | Stored-energy resonance at 386 Hz (+12.1 dB late residual) |
+| `P030` | Right | Medium | StoredEnergy | 411–543 | Improving | Stored-energy resonance at 446 Hz (+10.5 dB late residual) |
 | `P031` | Right | Medium | StoredEnergy | 1231–1628 | Resolved | Stored-energy resonance at 1416 Hz (+7.8 dB late residual) |
-| `P032` | Right | Medium | StoredEnergy | 10288–13606 | Regressed | Stored-energy resonance at 10389 Hz (+8.3 dB late residual) |
-| `P033` | Right | Medium | StoredEnergy | 7819–10341 | Regressed | Stored-energy resonance at 8487 Hz (+8.3 dB late residual) |
+| `P032` | Right | Medium | StoredEnergy | 10288–13606 | Resolved | Stored-energy resonance at 10389 Hz (+8.3 dB late residual) |
+| `P033` | Right | Medium | StoredEnergy | 7819–10341 | Regressed | Stored-energy resonance at 8011 Hz (+8.3 dB late residual) |
 | `P034` | Right | Medium | StoredEnergy | 3690–4881 | Resolved | Stored-energy resonance at 4244 Hz (+7.0 dB late residual) |
-| `P035` | Right | Low | Dip | 9339–13207 | Regressed | Dip -10.8 dB at 11110 Hz (Q=40.0) |
-| `P036` | Right | Medium | StoredEnergy | 17553–23214 | Regressed | Stored-energy resonance at 20186 Hz (+17.8 dB late residual) |
+| `P035` | Right | Low | Dip | 9339–13207 | Regressed | Dip -11.0 dB at 11108 Hz (Q=40.0) |
+| `P036` | Right | Medium | StoredEnergy | 17553–23214 | Improving | Stored-energy resonance at 20186 Hz (+14.6 dB late residual) |
 | `P037` | Right | Medium | StoredEnergy | 549–725 | Resolved | Stored-energy resonance at 631 Hz (+10.2 dB late residual) |
 | `P038` | Right | Medium | StoredEnergy | 133–176 | Resolved | Stored-energy resonance at 153 Hz (+9.2 dB late residual) |
-| `P039` | Right | High | Peak | 2238–3164 | Regressed | Peak +4.2 dB at 2728 Hz (Q=4.4) |
+| `P039` | Right | High | Peak | 2238–3164 | Improving | Peak +4.1 dB at 2433 Hz (Q=2.8) |
 | `P040` | Right | Low | Dip | 394–558 | Resolved | Dip -3.3 dB at 469 Hz (Q=25.9) |
 | `P041` | Right | Medium | Peak | 1269–1795 | Resolved | Peak +2.8 dB at 1509 Hz (Q=2.0) |
 | `P042` | Right | Medium | Shelf | 1500–6000 | Resolved | Band B3 (xo:X1) shelf +2.1 dB vs target |
 | `P043` | Right | Medium | StoredEnergy | 3103–4103 | Resolved | Stored-energy resonance at 3568 Hz (+8.8 dB late residual) |
 | `P044` | Right | Medium | StoredEnergy | 14761–19521 | Resolved | Stored-energy resonance at 17222 Hz (+9.3 dB late residual) |
-| `P045` | Right | Medium | Peak | 647–915 | Resolved | Peak +2.2 dB at 769 Hz (Q=0.8) |
-| `P046` | Right | Medium | Peak | 1763–2494 | Regressed | Peak +2.7 dB at 2187 Hz (Q=2.4) |
-| `P047` | Right | Low | Dip | 3711–5248 | Open | Dip -1.7 dB at 4413 Hz (Q=17.7) |
-| `P048` | Right | Medium | StoredEnergy | 6575–8695 | Open | Stored-energy resonance at 7561 Hz (+8.7 dB late residual) |
+| `P045` | Right | Medium | Peak | 647–915 | Regressed | Peak +2.9 dB at 840 Hz (Q=1.8) |
+| `P046` | Right | Medium | Peak | 1763–2494 | Resolved | Peak +2.7 dB at 2187 Hz (Q=2.4) |
+| `P047` | Right | Low | Dip | 3711–5248 | Regressed | Dip -2.2 dB at 4406 Hz (Q=10.3) |
+| `P048` | Right | Medium | StoredEnergy | 6575–8695 | Resolved | Stored-energy resonance at 7561 Hz (+8.7 dB late residual) |
 
 ## Comparison & Verdict History
 
@@ -259,6 +273,8 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 | `C0003` | Iteration | `M0011` -> `M0012` | Regressed | Medium | M0011 (S0004) -&gt; M0012 (S0005) \[DriverSolo, P1\]: verdict=Regressed, confidence=Medium; 7 significant delta(s), 0 anomaly(ies). |
 | `C0004` | Iteration | `M0010` -> `M0013` | Improved | Medium | M0010 (S0004) -&gt; M0013 (S0005) \[Summed, P1\]: verdict=Improved, confidence=Medium; 4 significant delta(s), 0 anomaly(ies). |
 | `C0005` | Iteration | `M0013` -> `M0019` | Regressed | Low | M0013 (S0005) -&gt; M0019 (S0009) \[Summed, P1\]: verdict=Regressed, confidence=Low; 3 significant delta(s), 0 anomaly(ies). |
+| `C0006` | Iteration | `M0019` -> `M0020` | Improved | Medium | M0019 (S0009) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=Improved, confidence=Medium; 2 significant delta(s), 0 anomaly(ies). |
+| `C0007` | Iteration | `M0013` -> `M0020` | NoSignificantChange | Low | M0013 (S0005) -&gt; M0020 (S0010) \[Summed, P1\]: verdict=NoSignificantChange, confidence=Low; 1 significant delta(s), 0 anomaly(ies). |
 
 ## Chronological Project Journal
 
@@ -348,4 +364,13 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 | `2026-12-13T13:42:33Z` | `problem_updated` | right | `M0019` | problems updated: new=\[\] improved=\["P008", "P014", "P020", "P010"\] regressed=\["P008", "P020", "P014", "P010"\] resolved=\[\] |
 | `2026-12-13T13:42:33Z` | `comparison_created` | right | `C0005` | C0005: M0013 vs M0019 -&gt; Regressed |
 | `2026-12-13T13:43:30Z` | `note_added` | right | `N0016` | added note N0016 |
+| `2026-12-13T13:53:29Z` | `state_created` | right | `S0010` | S0010 (right) from S0009: replaced tweeter.T_HP.L1 |
+| `2026-12-13T13:53:49Z` | `measurement_captured` | right | `M0020` | captured M0020 (right, Summed, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-13T13:53:50Z` | `digest_computed` | right | `M0020` | computed digest v1 for M0020 |
+| `2026-12-13T13:53:50Z` | `problem_updated` | right | `M0020` | problems updated: new=\[\] improved=\["P017", "P039", "P014", "P008", "P010", "P024", "P036", "P029", "P030"\] regressed=\["P018", "P039", "P010", "P008", "P020", "P045", "P047", "P011", "P023", "P027", "P028"\] resolved=\["P032", "P046", "P048"\] |
+| `2026-12-13T13:54:04Z` | `problem_updated` | right | `M0020` | problems updated: new=\[\] improved=\["P039", "P014", "P008", "P010"\] regressed=\["P039", "P010", "P008", "P014"\] resolved=\[\] |
+| `2026-12-13T13:54:04Z` | `comparison_created` | right | `C0006` | C0006: M0019 vs M0020 -&gt; Improved |
+| `2026-12-13T13:54:04Z` | `problem_updated` | right | `M0020` | problems updated: new=\[\] improved=\["P039", "P014", "P008", "P010"\] regressed=\["P039", "P010", "P008", "P014"\] resolved=\[\] |
+| `2026-12-13T13:54:04Z` | `comparison_created` | right | `C0007` | C0007: M0013 vs M0020 -&gt; NoSignificantChange |
+| `2026-12-13T13:54:34Z` | `note_added` | right | `N0017` | added note N0017 |
 
