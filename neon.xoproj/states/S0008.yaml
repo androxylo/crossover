@@ -1,0 +1,68 @@
+schema: roomfir.xo_state/1
+id: S0008
+side: right
+title: Increase woofer series L1 from 0.6mH to 1.0mH (2nd-order phase alignment)
+parent: S0007
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-part 2nd-order step keeping 13uF woofer shunt, 1.2R tweeter pre-LC, 10.1uF Jantzen Alumen, and 0.18mH tweeter shunt: increase W_LP.L1 from 0.6mH to 1.0mH to add ~24 deg woofer phase lag and align with the recessed coaxial tweeter (+0.062 ms / 21.3 mm) while keeping Z_min = 3.24 Ohm.'
+created: 2026-12-13T13:16:31Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: woofer.W_LP.L1 0.6mH -> 1.0mH
+  ops:
+  - op: set_value
+    target: woofer.W_LP.L1
+    to: 1.0mH
+  hypothesis: Increasing W_LP.L1 from 0.6mH to 1.0mH deepens the reverse-polarity null from ~-11 dB @ 2216 Hz to ~-25 dB @ ~1800 Hz with Z_min = 3.24 Ohm.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 1.2R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.18mH
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.3R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 13uF
+        L1:
+          L: 1.0mH
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
