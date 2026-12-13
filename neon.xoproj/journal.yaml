@@ -1035,3 +1035,13 @@ object_id: N0020
 summary: added note N0020
 roomfir_version: 0.1.0
 roomfir_commit: 737c9ea1cb7f-dirty
+
+---
+timestamp: 2026-12-13T14:30:22Z
+action: state_created
+actor: cli
+side: right
+object_id: S0013
+summary: 'S0013 (right) from S0012: woofer.W_LP.C1 18.2uF -> 22uF'
+roomfir_version: 0.1.0
+roomfir_commit: 737c9ea1cb7f-dirty
