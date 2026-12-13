@@ -1,0 +1,7 @@
+id: N0021
+created: 2026-12-13T14:31:36Z
+author: cli
+side: right
+state_id: S0013
+measurement_id: M0024
+text: 'S0013 live reverse-polarity null (M0024, installed single high-quality Audyn 22 uF on W_LP.C1 [locked >= 22 uF base cap], keeping 10.1 uF Jantzen Alumen pure solo, 0.27 mH / 0.25R tweeter coil, 1.2R pre-LC, 1.0 mH / 0.51R woofer coil, tweeter inverted): Pass 1/2 SNR 58.6/67.9 dB, Pass 1/2 RMS 0.49 dB. HUGE MILESTONE - SMASHED THE -20 dB TARGET ON STANDARD 4.5 ms GATE: raw null plunged -4.86 dB (-5.63 dB at 1600 Hz!) to -59.02 dB @ 1612.7 Hz (-22.39 dB rel M0020 summed; 6.5 ms un-broadened -59.45 dB @ 1646.5 Hz = -20.91 dB rel M0020)! Both the 10.1 uF Alumen AND 22 uF Audyn now run 100% pure solo with the on-hand 0.27 mH tweeter coil. Only minor electrical caveat on final 0.25R custom woofer coil: with 22 uF Zobel cap, Z_min dips to 3.04 Ohm (3.29 Ohm bench). Trimming W_ZOB.C from 22 uF -> 12-15 uF (keeping 4.3R Zobel resistor and keeping Audyn 22 uF + Alumen 10.1 uF pure solo) lifts final Z_min to 3.40-3.62 Ohm (3.64-3.86 Ohm bench) while deepening the final-coil null to -36.6 to -37.1 dB @ 1609-1653 Hz!'
