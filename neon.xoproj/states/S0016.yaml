@@ -1,0 +1,72 @@
+schema: roomfir.xo_state/1
+id: S0016
+side: right
+title: Series bench coil probe W_LP.L1 = 0.6mH + 0.18mH (0.78mH) to bracket null phase
+parent: S0015
+based_on: null
+asymmetry_reason: null
+rationale: 'Diagnostic L-sweep step before hand-winding the final woofer coil: wire 0.6mH + 0.18mH in series (0.78mH, ~0.55R estimated bench DCR) on S0015 with tweeter inverted to directly measure the live null depth and center frequency at 0.78mH and refine the exact phase/inductance sweet spot.'
+created: 2026-12-14T01:58:42Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: replaced woofer.W_LP.L1
+  ops:
+  - op: replace_part
+    target: woofer.W_LP.L1
+    part:
+      L: 0.78mH
+      dcr: 0.55R
+  hypothesis: Lowering W_LP.L1 from 1.0mH to 0.78mH reduces woofer phase lag near 1.6 kHz and deepens the reverse-polarity null substantially past S0015 (-18.6 dB @ 1575 Hz) toward -25 to -35 dB around 1600-1650 Hz.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 22uF
+        L1:
+          L: 0.78mH
+          dcr: 0.55R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
