@@ -1,0 +1,7 @@
+id: N0029
+created: 2026-12-14T03:56:33Z
+author: cli
+side: right
+state_id: S0019
+measurement_id: M0032
+text: 'Diagnostic low-L flank probe S0019 (W_LP.L1 = 0.45 + 0.40 = 0.85 mH series, ~0.55R bench DCR, W_LP.C1 = 28.2 uF locked, tweeter inverted): Pass 1 SNR 59.4 dB / 0.29% THD, Pass 2 SNR 67.8 dB (0.68 dB RMS), gated SNR 77.0 dB. Confirmed smooth, wide valley: live null = -60.70 dB raw (-24.86 dB rel sum) @ 1563 Hz on 4.5 ms gate (digest feature -24.7 dB, Q=20.4), and -62.30 dB raw (-26.51 dB rel sum) @ 1623 Hz on 6.5 ms gate! Even 0.85 mH already beats the -20 dB target by +5 to +6.5 dB, confirming the entire 0.85-1.00 mH window with 28.2 uF locked sits in a deep -25 to -41 dB valley (peaking at -40.9 dB @ 1.00 mH bench DCR, shifting ~0.05 mH lower to ~0.93-0.95 mH at ~0.25R hand-wound DCR). Ready to wind the custom woofer coil starting at ~1.00 mH (or test 1.00+0.13 = 1.13 mH first only if desired to confirm the high-L flank bounces shallower).'
