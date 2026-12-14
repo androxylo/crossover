@@ -23,9 +23,9 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
 Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 840 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
-> _Active work-in-progress state on `right` is `S0015` (Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R). Promote it once verified better to update the champion schematic above._
+> _Active work-in-progress state on `right` is `S0017` (Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction). Promote it once verified better to update the champion schematic above._
 
-### Active Work-in-Progress Schematic (`S0015`)
+### Active Work-in-Progress Schematic (`S0017`)
 
 **Way `tweeter`:**
 ```text
@@ -36,21 +36,21 @@ AMP+--[2R]--[10.1uF]--T1--[4R]--T2-- TWEETER(+)
 
 **Way `woofer`:**
 ```text
-AMP+--[1mH]--T1--T2-- WOOFER(+)
+AMP+--[1.15mH]--T1--T2-- WOOFER(+)
   T1 (W_LP -> GND): 22uF
   T2 (W_ZOB -> GND): 4.3R+22uF
 ```
 
 Tweeter (normal): 2.0R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.0R series resistor -&gt; 15R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
-Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 840 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Woofer (normal): 2nd-order low-pass \[1.15mH (0.65R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 735 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
 ## Project Overview
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (15 states, 28 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0015"); champion L=None R=Some("S0013").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (17 states, 30 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0017"); champion L=None R=Some("S0013").
 
 - **Project slug:** `neon`
-- **Focus side / state:** `right` / `S0015` (Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R)
-- **States:** 15 | **Measurements:** 28 | **Stale digests:** 24
+- **Focus side / state:** `right` / `S0017` (Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction)
+- **States:** 17 | **Measurements:** 30 | **Stale digests:** 24
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -61,10 +61,6 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
   - `P1`: 21 in (0.533 m), 15 deg inward toward listening position
 
 ## Acoustic & Electrical Curves
-
-### Summed, Solo & Reverse-Null Response
-
-![Summed, Solo & Reverse-Null Response](charts/neon_summed_and_null.svg)
 
 ### Naked Driver Responses (Unfiltered)
 
@@ -257,7 +253,7 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 - **Bench notes & impressions:**
   - `N0023` (2026-12-14): Captured S0014 live summed M0026 (T_R1 soldered 1.2R-&gt;2.0R, T_R2 4.3R-&gt;4.0R, normal polarity, UMIK-1 0 deg cal 7211809.txt at P1, two-pass 20-20k 2s + 750-12k 4s: Pass 1 SNR 58.2 dB / 0.29% THD, Pass 2 SNR 66.6 dB, gated SNR 69.8 dB, B2 control residual 0.33 dB ok). CSD damping audit confirmed T_R1=2.0R worked as intended: electrical T_HP peaking dropped from +1.09 dB to +0.37 dB, cutting late CSD ringing across 3.5-8 kHz by 3.3-5.5 dB (6264 Hz @ 1.5 ms: -11.8 -&gt; -16.3 dB; 8000 Hz @ 1.5 ms: -10.8 -&gt; -16.3 dB; 3500 Hz @ 2.0 ms: -15.0 -&gt; -19.5 dB; 5050 Hz @ 2.0 ms: -20.2 -&gt; -24.6 dB; 6264 Hz dropped out of top CSD ridges). Verdict C0010 vs S0013 (M0025): Regressed solely due to -1.15 to -1.26 dB broadband tweeter attenuation (B3 -0.74 -&gt; -1.89 dB, B4 -1.30 -&gt; -2.56 dB, B5 -4.50 -&gt; -5.65 dB) because +0.8R pre-LC attenuates more than -0.3R post-LC restores. Locked soldered hardware recorded: T_R1=2.0R, T_HP.C1&gt;=10.1uF (Alumen), T_HP.L1=0.27mH (0.25R), W_LP.C1&gt;=22uF (Audyn), W_ZOB=4.3R + &gt;=22uF (Jantzen); floating/tunable: T_R_SHUNT (8R), W_LP.L1 (bench 1.0mH/0.51R -&gt; custom hand-wound &lt;=1.0mH @ ~0.25R). Constrained what-if optimization (both roomfir xo what-if and anchored complex model) found the exact final sweet spot with zero parallel add-on caps: hand-wound W_LP.L1 = 0.75-0.80 mH (~0.25R DCR, start winding at ~0.85 mH and unwind to dial null) + floating T_R_SHUNT = 15-18R (predicts -39 dB null @ 1613-1617 Hz, restores tweeter level cleanly, keeps T_HP damped at +0.60-0.66 dB). Immediate bench test before winding: swap floating T_R_SHUNT 8R -&gt; 15R or 18R on current 1.0mH coil to restore B3/B4 tweeter level and verify CSD stays clean.
 
-### Step 14 — `S0015`: Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R [ACTIVE] (2026-12-14)
+### Step 14 — `S0015`: Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R (2026-12-14)
 
 - **Parent state:** `S0014`
 - **Rationale:** Single-variable step on S0014 (keeping soldered T_R1=2.0R, T_R2=4.0R, T_HP=10.1uF/0.27mH, W_LP=1.0mH/22uF, W_ZOB=4.3R/22uF): raise floating T_R_SHUNT from 8R to 15R to recover the -1.2 dB tweeter level drop caused by raising T_R1 to 2.0R while retaining the 3.3-5.5 dB CSD ringing reduction across 3.5-8 kHz.
@@ -271,6 +267,28 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 - **Bench notes & impressions:**
   - `N0024` (2026-12-14): Captured S0015 live summed M0027 (single-variable floating T_R_SHUNT 8R -&gt; 15R on S0014, keeping soldered T_R1=2.0R, T_R2=4.0R, T_HP=10.1uF/0.27mH, W_LP=1.0mH(0.51R)/22uF, W_ZOB=4.3R/22uF; normal polarity, UMIK-1 0 deg cal 7211809.txt at P1): Pass 1 SNR 59.8 dB / 0.25% THD (0 clips), Pass 2 XO detail SNR 68.9 dB (Pass 1/2 RMS 0.69 dB), gated SNR 75.6 dB. Verdict C0011 (S0014 -&gt; S0015): IMPROVED (Medium confidence, 6/6 significant improvements, B2 control residual 0.17 dB ok): B3 +1.02 dB (RMS 2.35 -&gt; 1.92 dB), B4 +1.16 dB (RMS 2.52 -&gt; 1.54 dB), B5 +1.20 dB (RMS 5.56 -&gt; 4.39 dB), f6_high 18511 Hz. Matched champion S0013 (C0012: all bands within 0.13 dB, B2/B3/B5 RMS slightly cleaner, 1600 Hz XO +0.96 dB fuller) while delivering dramatic CSD ringing suppression vs S0013: 5050 Hz -6.8/-5.8 dB cleaner (@1.5/2.0 ms), 6264 Hz -5.5/-6.1 dB cleaner (-20.5 dB @ 2.0 ms, matching naked tweeter), 8000 Hz -5.3/-2.6 dB cleaner, 3059 Hz -0.8/-0.9 dB cleaner, 3500 Hz -2.3 dB cleaner @ 2.0 ms. Holding S0013 as champion until live reverse-polarity null &gt;= 20 dB is confirmed: either flip tweeter polarity now to check S0015 bench null (predicted ~-16 to -18 dB on 1.0mH/0.51R bench coil), or wind the custom low-DCR woofer coil starting around ~0.85 mH and unwind toward ~0.75 mH (~0.25R DCR), which predicts a -39.2 dB null @ 1617 Hz with S0015's exact 15R shunt and zero parallel add-on caps.
   - `N0025` (2026-12-14): Captured S0015 live reverse-polarity null M0028 (tweeter inverted, bench 1.0mH/0.51R coil, T_R1=2.0R, T_R2=4.0R, T_R_SHUNT=15R): Pass 1 SNR 58.8 dB / 0.26% THD, Pass 2 XO detail SNR 68.4 dB (Pass 1/2 RMS 0.57 dB), gated SNR 75.8 dB. Official xo null (M0028 vs M0027) = -18.6 dB @ 1575.0 Hz (shape=deep_narrow, equiv phase error 13.4 deg, meets_target=false — only 1.4 dB shy of -20 dB target on the high-DCR 1.0mH bench coil, matching prediction within 0.4 dB!). Jointly anchoring the phase model to BOTH live null pairs (S0013 -21.8 dB @ 1613 Hz and S0015 -18.6 dB @ 1575 Hz) nails the exact custom hand-wound woofer coil target (keeping ALL soldered caps 100% pure solo — do NOT parallel onto 10.1uF Alumen as it re-introduces T_HP peaking): start winding low-DCR (~0.25R) W_LP.L1 at 0.90 mH (predicts ~-25 dB null immediately) and unwind in ~0.05 mH steps toward 0.78-0.85 mH to hit the -28 to -39 dB null sweet spot @ ~1600 Hz (Z_min ~3.00 Ohm). Optional final floating T_R_SHUNT trim 15R -&gt; 18-22R after low-DCR coil raises woofer B2 by ~+0.8 dB.
+
+### Step 15 — `S0016`: Series bench coil probe W_LP.L1 = 0.6mH + 0.18mH (0.78mH) to bracket null phase (2026-12-14)
+
+- **Parent state:** `S0015`
+- **Rationale:** Diagnostic L-sweep step before hand-winding the final woofer coil: wire 0.6mH + 0.18mH in series (0.78mH, ~0.55R estimated bench DCR) on S0015 with tweeter inverted to directly measure the live null depth and center frequency at 0.78mH and refine the exact phase/inductance sweet spot.
+- **Change:** replaced woofer.W_LP.L1
+- **Hypothesis:** Lowering W_LP.L1 from 1.0mH to 0.78mH reduces woofer phase lag near 1.6 kHz and deepens the reverse-polarity null substantially past S0015 (-18.6 dB @ 1575 Hz) toward -25 to -35 dB around 1600-1650 Hz.
+- **Measurements:**
+  - `M0029` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 67.7 dB), gated SNR 75.8 dB
+- **Bench notes & impressions:**
+  - `N0026` (2026-12-14): Diagnostic L-probe S0016 (W_LP.L1 = 0.6 + 0.18 = 0.78 mH series, ~0.55R bench DCR, tweeter inverted): Pass 1 SNR 59.3 dB / 0.30% THD, Pass 2 SNR 67.7 dB (0.47 dB RMS), gated SNR 75.8 dB. CRITICAL DISCOVERY: dropping W_LP.L1 from 1.00 mH (M0028) to 0.78 mH (M0029) made the null 3.15 dB SHALLOWER at 4.5 ms (-55.72 dB @ 1515 Hz -&gt; -52.57 dB @ 1693 Hz; 6.5 ms: -57.10 -&gt; -54.80 dB, rel sum -21.0 -&gt; -17.8 dB)! This immediately broke the prior tau sign ambiguity and saved us from winding an undersized 0.75-0.80 mH coil: the woofer actually needs SLIGHTLY MORE phase lag than 1.00 mH / 22 uF, not less! 4-point live fit (S0012+S0013+S0015+S0016) now predicts wiring 1.0 + 0.15 = 1.15 mH (or 1.0 + 0.18 = 1.18 mH) as a diagnostic probe will deepen the null to ~-28 dB, and that for the final &lt;= 1.00 mH low-DCR coil the optimal pairing is 1.00 mH (~0.25R) + small parallel cap (+2.2 to +3.3 uF) on top of the soldered 22 uF Audyn.
+
+### Step 16 — `S0017`: Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction [ACTIVE] (2026-12-14)
+
+- **Parent state:** `S0015`
+- **Rationale:** Second diagnostic L-probe on S0015 (tweeter inverted): wire 1.0mH + 0.15mH in series (1.15mH, ~0.65R estimated bench DCR) to confirm that increasing woofer phase lag deepens the null beyond M0028 (1.00mH) and tightly calibrate the (L, +C_Audyn) tradeoff for a smaller, easier-to-wind dual-15AWG final coil.
+- **Change:** replaced woofer.W_LP.L1
+- **Hypothesis:** Increasing W_LP.L1 from 1.00mH to 1.15mH adds woofer phase lag and deepens the reverse-polarity null past M0028 (-18.6 dB @ 1575 Hz) toward -25 to -30 dB.
+- **Measurements:**
+  - `M0030` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 67.7 dB), gated SNR 74.2 dB
+- **Bench notes & impressions:**
+  - `N0027` (2026-12-14): Diagnostic L-probe S0017 (W_LP.L1 = 1.0 + 0.15 = 1.15 mH series, ~0.65R bench DCR, tweeter inverted): Pass 1 SNR 59.1 dB / 0.26% THD, Pass 2 SNR 67.7 dB (0.51 dB RMS), gated SNR 74.2 dB. CONFIRMED PREDICTION TO WITHIN 0.8 dB: live null plunged to -62.55 dB raw (-26.72 dB rel sum) @ 1504 Hz on 4.5 ms gate, and -65.88 dB raw (-29.58 dB rel sum) @ 1518 Hz on 6.5 ms gate! 5-point live-calibrated phase model (S0012/S0013/S0015/S0016/S0017, all matched within &lt;=0.8 dB) gives the exact (L, +C_Audyn) tradeoff for easier-to-wind coils: avoid going below 0.85 mH (requires +11 to +17 uF, crashing Z_min to 1.8-2.2 Ohm and adding +2.5-3.4 dB W_LP peaking). Best options: (1) Bench 1.00 mH (0.51R) right now + 4.7 uF on Audyn (26.7 uF) -&gt; pred -36 dB null, Z_min 2.98R; (2) Final 1.00 mH single-15AWG (~0.40R, half the wire) or dual-15AWG (~0.25R) + 3.9-4.7 uF on Audyn -&gt; -39 to -51 dB null, Z_min 2.78-2.88R; (3) Compact 0.90 mH + 6.8 uF on Audyn (28.8 uF) -&gt; -32 to -36 dB null, Z_min 2.58-2.71R; (4) Compact 0.85 mH + 8.2 uF on Audyn (30.2 uF) -&gt; -36 to -40 dB null, Z_min 2.47-2.59R.
 
 ## Driver Characterization & Bench Notes
 
@@ -303,7 +321,9 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 | `S0012` | right | `S0010` | Active | - | Keep 10.1uF Alumen solo on S0010 and increase woofer C1 16uF -&gt; 18.2uF |
 | `S0013` | right | `S0012` | Active | CHAMPION | Swap woofer C1 from 18.2uF to single Audyn 22uF base cap |
 | `S0014` | right | `S0013` | Active | - | Increase T_R1 1.2R-&gt;2.0R (soldered) and trim T_R2 4.3R-&gt;4.0R to damp 3kHz/6kHz LC ringing |
-| `S0015` | right | `S0014` | Active | ACTIVE | Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R |
+| `S0015` | right | `S0014` | Active | - | Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R |
+| `S0016` | right | `S0015` | Active | - | Series bench coil probe W_LP.L1 = 0.6mH + 0.18mH (0.78mH) to bracket null phase |
+| `S0017` | right | `S0015` | Active | ACTIVE | Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction |
 
 ## Problems Ledger
 
@@ -518,4 +538,12 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 | `2026-12-14T01:48:29Z` | `measurement_captured` | right | `M0028` | captured M0028 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
 | `2026-12-14T01:48:29Z` | `digest_computed` | right | `M0028` | computed digest v1 for M0028 |
 | `2026-12-14T01:49:36Z` | `note_added` | right | `N0025` | added note N0025 |
+| `2026-12-14T01:58:42Z` | `state_created` | right | `S0016` | S0016 (right) from S0015: replaced woofer.W_LP.L1 |
+| `2026-12-14T01:59:06Z` | `measurement_captured` | right | `M0029` | captured M0029 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-14T01:59:07Z` | `digest_computed` | right | `M0029` | computed digest v1 for M0029 |
+| `2026-12-14T02:00:17Z` | `note_added` | right | `N0026` | added note N0026 |
+| `2026-12-14T02:07:54Z` | `state_created` | right | `S0017` | S0017 (right) from S0015: replaced woofer.W_LP.L1 |
+| `2026-12-14T02:08:21Z` | `measurement_captured` | right | `M0030` | captured M0030 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-14T02:08:21Z` | `digest_computed` | right | `M0030` | computed digest v1 for M0030 |
+| `2026-12-14T02:09:40Z` | `note_added` | right | `N0027` | added note N0027 |
 
