@@ -1345,3 +1345,23 @@ object_id: S0016
 summary: 'S0016 (right) from S0015: replaced woofer.W_LP.L1'
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T01:59:06Z
+action: measurement_captured
+actor: cli
+side: right
+object_id: M0029
+summary: captured M0029 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz)
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T01:59:07Z
+action: digest_computed
+actor: cli
+side: right
+object_id: M0029
+summary: computed digest v1 for M0029
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
