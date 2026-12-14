@@ -1,0 +1,72 @@
+schema: roomfir.xo_state/1
+id: S0017
+side: right
+title: Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction
+parent: S0015
+based_on: null
+asymmetry_reason: null
+rationale: 'Second diagnostic L-probe on S0015 (tweeter inverted): wire 1.0mH + 0.15mH in series (1.15mH, ~0.65R estimated bench DCR) to confirm that increasing woofer phase lag deepens the null beyond M0028 (1.00mH) and tightly calibrate the (L, +C_Audyn) tradeoff for a smaller, easier-to-wind dual-15AWG final coil.'
+created: 2026-12-14T02:07:54Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: replaced woofer.W_LP.L1
+  ops:
+  - op: replace_part
+    target: woofer.W_LP.L1
+    part:
+      L: 1.15mH
+      dcr: 0.65R
+  hypothesis: Increasing W_LP.L1 from 1.00mH to 1.15mH adds woofer phase lag and deepens the reverse-polarity null past M0028 (-18.6 dB @ 1575 Hz) toward -25 to -30 dB.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 22uF
+        L1:
+          L: 1.15mH
+          dcr: 0.65R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
