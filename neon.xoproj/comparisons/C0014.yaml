@@ -1,0 +1,106 @@
+schema: roomfir.xo_comparison/1
+id: C0014
+type: iteration
+side: right
+a:
+  measurement: M0027
+  state: S0015
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+b:
+  measurement: M0034
+  state: S0018
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+kind: summed
+position: P1
+state_diff:
+  summary: woofer.W_LP.C1 22uF -> 28.2uF
+  ops:
+  - op: set_value
+    target: woofer.W_LP.C1
+    from: 22uF
+    to: 28.2uF
+  attribution: single_change
+normalization:
+  band: B4
+  offset_db: 0.0
+  control_band_residual_db: 0.57
+  threshold_db: 0.38
+  ok: false
+  warning: 'unaffected band B4 (tweeter_passband) changed by 0.57 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+verdict: no_significant_change
+confidence: low
+reasons:
+- 'unaffected band B4 (tweeter_passband) changed by 0.57 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+summary: 'M0027 (S0015) -> M0034 (S0018) [Summed, P1]: verdict=NoSignificantChange, confidence=Low; 0 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.53
+  b: 1.7
+  delta: 0.17
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B2
+  metric: level_mean_db
+  a: 0.62
+  b: 0.88
+  delta: 0.27
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 2.02
+  b: 2.18
+  delta: 0.16
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: level_mean_db
+  a: -0.89
+  b: -0.75
+  delta: 0.14
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B4
+  metric: dev_rms_db
+  a: 1.76
+  b: 1.74
+  delta: -0.02
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B4
+  metric: level_mean_db
+  a: -1.42
+  b: -1.42
+  delta: -0.0
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B5
+  metric: dev_rms_db
+  a: 4.66
+  b: 4.36
+  delta: -0.3
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B5
+  metric: level_mean_db
+  a: -4.47
+  b: -4.15
+  delta: 0.33
+  threshold: 0.38
+  significant: false
+  better: true
+problems:
+  resolved: []
+  improved: []
+  regressed: []
+  new: []

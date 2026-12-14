@@ -1585,3 +1585,13 @@ object_id: C0013
 summary: 'C0013: M0025 vs M0034 -> NoSignificantChange'
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T04:12:02Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0014
+summary: 'C0014: M0027 vs M0034 -> NoSignificantChange'
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
