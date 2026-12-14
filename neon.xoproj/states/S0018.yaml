@@ -1,0 +1,70 @@
+schema: roomfir.xo_state/1
+id: S0018
+side: right
+title: Add 6.2uF parallel cap onto 22uF Audyn (W_LP.C1 = 28.2uF) on 1.0mH bench coil
+parent: S0015
+based_on: null
+asymmetry_reason: null
+rationale: Lock W_LP.C1 = 28.2uF (soldered 22uF Audyn + 6.2uF parallel) on S0015 (T_R1=2.0R, T_R2=4.0R, T_R_SHUNT=15R, W_LP.L1=1.0mH/0.51R bench coil) so we can find the exact compact hand-wound L < 1.0mH for a deep null with tweeter inverted.
+created: 2026-12-14T03:50:01Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: woofer.W_LP.C1 22uF -> 28.2uF
+  ops:
+  - op: set_value
+    target: woofer.W_LP.C1
+    to: 28.2uF
+  hypothesis: Increasing W_LP.C1 from 22uF to 28.2uF on 1.0mH adds extra woofer phase lag (slightly past optimum at 1.0mH, predicting ~-25 to -32 dB null @ ~1450-1500 Hz) so a smaller ~0.88-0.93 mH low-DCR hand-wound coil will hit the exact -35+ dB null minimum.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 28.2uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
