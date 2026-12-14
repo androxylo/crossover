@@ -1235,3 +1235,13 @@ object_id: N0023
 summary: added note N0023
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T01:35:02Z
+action: state_created
+actor: cli
+side: right
+object_id: S0015
+summary: 'S0015 (right) from S0014: tweeter.T_R_SHUNT.R 8R -> 15R'
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty

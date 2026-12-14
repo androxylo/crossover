@@ -1,0 +1,70 @@
+schema: roomfir.xo_state/1
+id: S0015
+side: right
+title: Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R
+parent: S0014
+based_on: null
+asymmetry_reason: null
+rationale: 'Single-variable step on S0014 (keeping soldered T_R1=2.0R, T_R2=4.0R, T_HP=10.1uF/0.27mH, W_LP=1.0mH/22uF, W_ZOB=4.3R/22uF): raise floating T_R_SHUNT from 8R to 15R to recover the -1.2 dB tweeter level drop caused by raising T_R1 to 2.0R while retaining the 3.3-5.5 dB CSD ringing reduction across 3.5-8 kHz.'
+created: 2026-12-14T01:35:02Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: tweeter.T_R_SHUNT.R 8R -> 15R
+  ops:
+  - op: set_value
+    target: tweeter.T_R_SHUNT.R
+    to: 15R
+  hypothesis: Raising T_R_SHUNT from 8R to 15R lifts tweeter B3/B4/B5 by ~+1.2-1.3 dB (restoring B4 back to S0013 level ~-1.3 dB and improving B3 mean) while preserving the damped T_HP response (+0.60 dB electrical peaking vs S0013 +1.09 dB) and clean CSD decay.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 22uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
