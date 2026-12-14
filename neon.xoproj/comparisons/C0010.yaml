@@ -1,0 +1,109 @@
+schema: roomfir.xo_comparison/1
+id: C0010
+type: iteration
+side: right
+a:
+  measurement: M0025
+  state: S0013
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+b:
+  measurement: M0026
+  state: S0014
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+kind: summed
+position: P1
+state_diff:
+  summary: tweeter.T_R1.R 1.2R -> 2.0R; tweeter.T_R2.R 4.3R -> 4.0R
+  ops:
+  - op: set_value
+    target: tweeter.T_R1.R
+    from: 1.2R
+    to: 2.0R
+  - op: set_value
+    target: tweeter.T_R2.R
+    from: 4.3R
+    to: 4.0R
+  attribution: multi_change_ambiguous
+normalization:
+  band: B2
+  offset_db: -0.04
+  control_band_residual_db: 0.33
+  threshold_db: 0.38
+  ok: true
+verdict: regressed
+confidence: medium
+reasons:
+- 'multi-change state: attribution is ambiguous'
+summary: 'M0025 (S0013) -> M0026 (S0014) [Summed, P1]: verdict=Regressed, confidence=Medium; 6 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.7
+  b: 1.58
+  delta: -0.12
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B2
+  metric: level_mean_db
+  a: 0.64
+  b: 0.64
+  delta: 0.0
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 2.05
+  b: 2.53
+  delta: 0.48
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B3
+  metric: level_mean_db
+  a: -0.74
+  b: -1.89
+  delta: -1.15
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B4
+  metric: dev_rms_db
+  a: 1.65
+  b: 2.76
+  delta: 1.11
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B4
+  metric: level_mean_db
+  a: -1.3
+  b: -2.56
+  delta: -1.26
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B5
+  metric: dev_rms_db
+  a: 4.73
+  b: 5.82
+  delta: 1.09
+  threshold: 0.38
+  significant: true
+  better: false
+- id: B5
+  metric: level_mean_db
+  a: -4.5
+  b: -5.65
+  delta: -1.15
+  threshold: 0.38
+  significant: true
+  better: false
+problems:
+  resolved: []
+  improved: []
+  regressed: []
+  new: []

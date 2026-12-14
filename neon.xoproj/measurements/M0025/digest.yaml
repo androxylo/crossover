@@ -8,9 +8,9 @@ effective_polarity:
   woofer: normal
 analyzer:
   roomfir: 0.1.0
-  roomfir_commit: 737c9ea1cb7f-dirty
+  roomfir_commit: 1f867f4ce8aa-dirty
   digest_version: 1
-  config_sha: 84eaf0277637ecef
+  config_sha: 41abb0abf69705e1
   source_sha256: b736dce15d0b1d04600237d7e3f24412bdba01651f285df5667478bde24a0882
 quality:
   snr_db: 73.5
@@ -31,57 +31,53 @@ facts:
     note: LF below gate/floor validity (333 Hz)
   features:
   - type: peak
-    f_hz: 14074.0
-    magnitude_db: 12.2
-    q: 40.0
+    f_hz: 1088.0
+    magnitude_db: 4.5
+    q: 2.7
+  - type: peak
+    f_hz: 4998.0
+    magnitude_db: 4.0
+    q: 7.9
   - type: dip
-    f_hz: 11112.0
-    magnitude_db: -9.2
-    q: 40.0
+    f_hz: 11427.0
+    magnitude_db: -4.0
+    q: 21.1
   - type: dip
-    f_hz: 1779.0
-    magnitude_db: -9.0
+    f_hz: 1819.0
+    magnitude_db: -3.9
     q: 6.3
-  - type: peak
-    f_hz: 1054.0
-    magnitude_db: 6.3
-    q: 4.7
   - type: dip
-    f_hz: 3474.0
-    magnitude_db: -5.7
-    q: 10.4
+    f_hz: 17381.0
+    magnitude_db: -3.4
+    q: 24.3
   - type: peak
-    f_hz: 5115.0
-    magnitude_db: 4.9
-    q: 11.7
+    f_hz: 5838.0
+    magnitude_db: 3.3
+    q: 12.6
   - type: peak
-    f_hz: 5823.0
-    magnitude_db: 4.8
-    q: 11.2
+    f_hz: 2755.0
+    magnitude_db: 3.2
+    q: 5.3
+  - type: dip
+    f_hz: 15397.0
+    magnitude_db: -3.2
+    q: 4.8
   - type: peak
-    f_hz: 2474.0
-    magnitude_db: 4.7
-    q: 3.1
-  - type: dip
-    f_hz: 653.7
-    magnitude_db: -4.3
-    q: 12.7
-  - type: dip
-    f_hz: 8328.0
-    magnitude_db: -4.3
-    q: 10.6
-  - type: dip
-    f_hz: 510.2
-    magnitude_db: -3.6
-    q: 4.6
+    f_hz: 7004.0
+    magnitude_db: 2.6
+    q: 14.9
   - type: peak
-    f_hz: 838.3
-    magnitude_db: 3.4
-    q: 1.9
+    f_hz: 4124.0
+    magnitude_db: 2.5
+    q: 11.1
   - type: dip
-    f_hz: 4439.0
-    magnitude_db: -2.0
-    q: 15.0
+    f_hz: 3522.0
+    magnitude_db: -2.4
+    q: 14.5
+  - type: dip
+    f_hz: 8216.0
+    magnitude_db: -2.2
+    q: 13.6
   resonances:
   - f_hz: 20186.0
     excess_db: 17.7
@@ -112,7 +108,7 @@ evaluation:
   goals_sha: 62f3305f1e961ee6
   band_plan_sha: 53a6304ae6456446
   alignment_intent_sha: 16af9daf0e80ad74
-  summary: 'M0025 (Summed, right): ref -34.2 dB; worst band B5 (air, Bad, 4.73 dB RMS); 13 feature(s).'
+  summary: 'M0025 (Summed, right): ref -34.2 dB; worst band B5 (air, Bad, 4.73 dB RMS); 12 feature(s).'
   bands:
   - id: B1
     name: lf
