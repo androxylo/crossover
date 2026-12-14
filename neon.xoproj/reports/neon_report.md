@@ -23,9 +23,9 @@ AMP+--[1mH]--T1--T2-- WOOFER(+)
 Tweeter (normal): 1.2R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.3R series resistor -&gt; 8R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
 Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 840 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
-> _Active work-in-progress state on `right` is `S0019` (Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked). Promote it once verified better to update the champion schematic above._
+> _Active work-in-progress state on `right` is `S0020` (Series bench coil probe W_LP.L1 = 1.00mH + 0.13mH (1.13mH) with 28.2uF locked). Promote it once verified better to update the champion schematic above._
 
-### Active Work-in-Progress Schematic (`S0019`)
+### Active Work-in-Progress Schematic (`S0020`)
 
 **Way `tweeter`:**
 ```text
@@ -36,21 +36,21 @@ AMP+--[2R]--[10.1uF]--T1--[4R]--T2-- TWEETER(+)
 
 **Way `woofer`:**
 ```text
-AMP+--[0.85mH]--T1--T2-- WOOFER(+)
+AMP+--[1.13mH]--T1--T2-- WOOFER(+)
   T1 (W_LP -> GND): 28.2uF
   T2 (W_ZOB -> GND): 4.3R+22uF
 ```
 
 Tweeter (normal): 2.0R series resistor -&gt; 2nd-order high-pass \[10.1uF series -&gt; 0.27mH (0.25R DCR) shunt\] -&gt; 4.0R series resistor -&gt; 15R shunt resistor. Nominal T_HP electrical -3 dB ~= 3.20 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
-Woofer (normal): 2nd-order low-pass \[0.85mH (0.55R DCR) series -&gt; 28.2uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 1.03 kHz into 3.6R Re (approximation; X10 simulation uses impedance model).
+Woofer (normal): 2nd-order low-pass \[1.13mH (0.65R DCR) series -&gt; 28.2uF shunt\] -&gt; Zobel \[4.3R + 22uF shunt; corner ~= 1.68 kHz (approximation)\]. Nominal W_LP electrical -3 dB ~= 773 Hz into 3.6R Re (approximation; X10 simulation uses impedance model).
 
 ## Project Overview
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (19 states, 32 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0019"); champion L=None R=Some("S0013").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (20 states, 33 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0020"); champion L=None R=Some("S0013").
 
 - **Project slug:** `neon`
-- **Focus side / state:** `right` / `S0019` (Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked)
-- **States:** 19 | **Measurements:** 32 | **Stale digests:** 24
+- **Focus side / state:** `right` / `S0020` (Series bench coil probe W_LP.L1 = 1.00mH + 0.13mH (1.13mH) with 28.2uF locked)
+- **States:** 20 | **Measurements:** 33 | **Stale digests:** 24
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -301,7 +301,7 @@ Woofer (normal): 2nd-order low-pass \[0.85mH (0.55R DCR) series -&gt; 28.2uF shu
 - **Bench notes & impressions:**
   - `N0028` (2026-12-14): MASSIVE BREAKTHROUGH on S0018 (W_LP.C1 = 22 + 6.2 = 28.2 uF locked, W_LP.L1 = 1.00 mH / 0.51R bench coil, tweeter 2.0R / 10.1uF Alumen / 0.27mH / 4.0R / 15R, tweeter inverted): Pass 1 SNR 59.6 dB / 0.29% THD, Pass 2 SNR 68.6 dB, gated SNR 76.3 dB. RAZOR-SHARP LIVE REVERSE-POLARITY NULL: -66.39 dB raw (-30.57 dB rel sum) @ 1526 Hz on 4.5 ms gate (digest feature -34.2 dB, Q=40.0), and -77.15 dB raw (-40.89 dB rel sum!) @ 1513 Hz on 6.5 ms un-broadened gate (&lt;0.6 deg phase error!). 6-point live-calibrated model (S0012/S0013/S0015/S0016/S0017/S0018) nails M0031 (-39.9 dB fit vs -40.9 dB measured) and predicts with 28.2 uF locked: (1) Next bench diagnostic probe 0.45 + 0.40 = 0.85 mH -&gt; ~-21.3 dB @ 1506 Hz (or 0.60 + 0.18 + 0.15 = 0.93 mH -&gt; ~-26.8 dB) to verify the lower-L slope; (2) Final custom low-DCR (~0.25R) hand-wound coil target = 0.95 mH (pred -38.8 dB @ 1506 Hz, Z_min 2.65R; 0.92 mH -&gt; -31.3 dB; 0.90 mH -&gt; -27.6 dB).
 
-### Step 18 — `S0019`: Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked [ACTIVE] (2026-12-14)
+### Step 18 — `S0019`: Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked (2026-12-14)
 
 - **Parent state:** `S0018`
 - **Rationale:** Diagnostic low-L flank probe on S0018 (keeping W_LP.C1 = 28.2uF locked, tweeter inverted): wire 0.45mH + 0.40mH in series (0.85mH, ~0.55R estimated bench DCR) to verify the lower-inductance slope below S0018's -40.9 dB @ 1.00 mH bullseye before winding the final custom low-DCR coil.
@@ -311,6 +311,17 @@ Woofer (normal): 2nd-order low-pass \[0.85mH (0.55R DCR) series -&gt; 28.2uF shu
   - `M0032` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 67.8 dB), gated SNR 77.0 dB
 - **Bench notes & impressions:**
   - `N0029` (2026-12-14): Diagnostic low-L flank probe S0019 (W_LP.L1 = 0.45 + 0.40 = 0.85 mH series, ~0.55R bench DCR, W_LP.C1 = 28.2 uF locked, tweeter inverted): Pass 1 SNR 59.4 dB / 0.29% THD, Pass 2 SNR 67.8 dB (0.68 dB RMS), gated SNR 77.0 dB. Confirmed smooth, wide valley: live null = -60.70 dB raw (-24.86 dB rel sum) @ 1563 Hz on 4.5 ms gate (digest feature -24.7 dB, Q=20.4), and -62.30 dB raw (-26.51 dB rel sum) @ 1623 Hz on 6.5 ms gate! Even 0.85 mH already beats the -20 dB target by +5 to +6.5 dB, confirming the entire 0.85-1.00 mH window with 28.2 uF locked sits in a deep -25 to -41 dB valley (peaking at -40.9 dB @ 1.00 mH bench DCR, shifting ~0.05 mH lower to ~0.93-0.95 mH at ~0.25R hand-wound DCR). Ready to wind the custom woofer coil starting at ~1.00 mH (or test 1.00+0.13 = 1.13 mH first only if desired to confirm the high-L flank bounces shallower).
+
+### Step 19 — `S0020`: Series bench coil probe W_LP.L1 = 1.00mH + 0.13mH (1.13mH) with 28.2uF locked [ACTIVE] (2026-12-14)
+
+- **Parent state:** `S0018`
+- **Rationale:** Diagnostic high-L flank probe on S0018 (keeping W_LP.C1 = 28.2uF locked, tweeter inverted): wire 1.00mH + 0.13mH in series (1.13mH, ~0.65R estimated bench DCR) to verify the high-inductance side of the -40.9 dB @ 1.00 mH valley before winding the final custom low-DCR coil.
+- **Change:** replaced woofer.W_LP.L1
+- **Hypothesis:** Increasing W_LP.L1 from 1.00mH to 1.13mH with 28.2uF locked moves past the -40.9 dB minimum onto the high-L flank, making the null shallower (~-24 to -30 dB) and confirming 0.93-1.00 mH as the exact minimum.
+- **Measurements:**
+  - `M0033` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 68.2 dB), gated SNR 72.9 dB
+- **Bench notes & impressions:**
+  - `N0030` (2026-12-14): Diagnostic high-L flank probe S0020 (W_LP.L1 = 1.00 + 0.13 = 1.13 mH series, ~0.65R bench DCR, W_LP.C1 = 28.2 uF locked, tweeter inverted): Pass 1 SNR 59.4 dB / 0.25% THD, Pass 2 SNR 68.2 dB (0.39 dB RMS), gated SNR 72.9 dB. PERFECT SYMMETRIC BRACKET CONFIRMED: live null climbed back shallower on the high-L side to -61.56 dB raw (-25.71 dB rel sum) @ 1482 Hz on 4.5 ms gate (digest feature -30.5 dB, Q=34.5) and -64.64 dB raw (-28.83 dB rel sum) @ 1484 Hz on 6.5 ms gate! Complete 3-point live bracket at 28.2 uF locked: 0.85 mH -&gt; -26.5 dB \| 1.00 mH -&gt; -40.9 dB \[EXACT MINIMUM\] \| 1.13 mH -&gt; -28.8 dB. Ready to wind final low-DCR woofer coil: wind to ~1.00 mH on LC meter, clip in, and unwind a few turns toward ~0.95 mH (at ~0.25-0.35R DCR) to lock the -40+ dB null, then flip tweeter to normal polarity and promote to Champion.
 
 ## Driver Characterization & Bench Notes
 
@@ -347,7 +358,8 @@ Woofer (normal): 2nd-order low-pass \[0.85mH (0.55R DCR) series -&gt; 28.2uF shu
 | `S0016` | right | `S0015` | Active | - | Series bench coil probe W_LP.L1 = 0.6mH + 0.18mH (0.78mH) to bracket null phase |
 | `S0017` | right | `S0015` | Active | - | Series bench coil probe W_LP.L1 = 1.0mH + 0.15mH (1.15mH) to confirm phase direction |
 | `S0018` | right | `S0015` | Active | - | Add 6.2uF parallel cap onto 22uF Audyn (W_LP.C1 = 28.2uF) on 1.0mH bench coil |
-| `S0019` | right | `S0018` | Active | ACTIVE | Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked |
+| `S0019` | right | `S0018` | Active | - | Series bench coil probe W_LP.L1 = 0.45mH + 0.40mH (0.85mH) with 28.2uF locked |
+| `S0020` | right | `S0018` | Active | ACTIVE | Series bench coil probe W_LP.L1 = 1.00mH + 0.13mH (1.13mH) with 28.2uF locked |
 
 ## Problems Ledger
 
@@ -578,4 +590,8 @@ Woofer (normal): 2nd-order low-pass \[0.85mH (0.55R DCR) series -&gt; 28.2uF shu
 | `2026-12-14T03:56:03Z` | `measurement_captured` | right | `M0032` | captured M0032 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
 | `2026-12-14T03:56:03Z` | `digest_computed` | right | `M0032` | computed digest v1 for M0032 |
 | `2026-12-14T03:56:33Z` | `note_added` | right | `N0029` | added note N0029 |
+| `2026-12-14T04:02:38Z` | `state_created` | right | `S0020` | S0020 (right) from S0018: replaced woofer.W_LP.L1 |
+| `2026-12-14T04:03:01Z` | `measurement_captured` | right | `M0033` | captured M0033 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-14T04:03:01Z` | `digest_computed` | right | `M0033` | computed digest v1 for M0033 |
+| `2026-12-14T04:03:30Z` | `note_added` | right | `N0030` | added note N0030 |
 
