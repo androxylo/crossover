@@ -1,0 +1,36 @@
+schema: roomfir.xo_measurement/1
+id: M0030
+side: right
+state: S0017
+session: SE0002
+taken: 2026-12-14T02:08:21Z
+kind: null_reverse
+active_ways:
+- woofer
+- tweeter
+inactive_handling: disconnected
+polarity_override:
+  tweeter: inverted
+effective_polarity:
+  tweeter: inverted
+  woofer: normal
+crossover: X1
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 20.0
+  end_hz: 20000.0
+  length_s: 2.0
+source:
+  file: raw/8f7c3368efc46e6620bbd01e619be55b8fdd916f3350ee34ab63b3dc4ba938e3.wav
+  sha256: 8f7c3368efc46e6620bbd01e619be55b8fdd916f3350ee34ab63b3dc4ba938e3
+  original_name: M0030_NullReverse.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0
