@@ -7,7 +7,7 @@ sides:
 - right
 active_state:
   left: S0001
-  right: S0018
+  right: S0019
 champion_state:
   left: null
   right: S0013

@@ -1455,3 +1455,13 @@ object_id: N0028
 summary: added note N0028
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T03:55:41Z
+action: state_created
+actor: cli
+side: right
+object_id: S0019
+summary: 'S0019 (right) from S0018: replaced woofer.W_LP.L1'
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
