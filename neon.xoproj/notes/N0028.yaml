@@ -1,0 +1,7 @@
+id: N0028
+created: 2026-12-14T03:51:21Z
+author: cli
+side: right
+state_id: S0018
+measurement_id: M0031
+text: 'MASSIVE BREAKTHROUGH on S0018 (W_LP.C1 = 22 + 6.2 = 28.2 uF locked, W_LP.L1 = 1.00 mH / 0.51R bench coil, tweeter 2.0R / 10.1uF Alumen / 0.27mH / 4.0R / 15R, tweeter inverted): Pass 1 SNR 59.6 dB / 0.29% THD, Pass 2 SNR 68.6 dB, gated SNR 76.3 dB. RAZOR-SHARP LIVE REVERSE-POLARITY NULL: -66.39 dB raw (-30.57 dB rel sum) @ 1526 Hz on 4.5 ms gate (digest feature -34.2 dB, Q=40.0), and -77.15 dB raw (-40.89 dB rel sum!) @ 1513 Hz on 6.5 ms un-broadened gate (<0.6 deg phase error!). 6-point live-calibrated model (S0012/S0013/S0015/S0016/S0017/S0018) nails M0031 (-39.9 dB fit vs -40.9 dB measured) and predicts with 28.2 uF locked: (1) Next bench diagnostic probe 0.45 + 0.40 = 0.85 mH -> ~-21.3 dB @ 1506 Hz (or 0.60 + 0.18 + 0.15 = 0.93 mH -> ~-26.8 dB) to verify the lower-L slope; (2) Final custom low-DCR (~0.25R) hand-wound coil target = 0.95 mH (pred -38.8 dB @ 1506 Hz, Z_min 2.65R; 0.92 mH -> -31.3 dB; 0.90 mH -> -27.6 dB).'
