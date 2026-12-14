@@ -1,0 +1,159 @@
+schema: roomfir.xo_digest/1
+measurement: M0033
+side: right
+kind: null_reverse
+state: S0020
+effective_polarity:
+  tweeter: inverted
+  woofer: normal
+analyzer:
+  roomfir: 0.1.0
+  roomfir_commit: 1f867f4ce8aa-dirty
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+  source_sha256: 9003e00459889ba52e2a392f147a3772662aac57142d90e42082089c84edbf1e
+quality:
+  snr_db: 72.9
+  clipped_samples: 0
+  timing: none
+  phase_comparable: false
+  cal_state: 7211809.txt
+  gate_ms: 4.5
+  gate_valid_above_hz: 333.3
+  confidence: medium
+  reasons:
+  - mic calibration state is Unknown
+facts:
+  ref_level_db: -38.04
+  bandwidth:
+    f6_low_hz: null
+    f6_high_hz: 19897.0
+    note: LF below gate/floor validity (333 Hz)
+  features:
+  - type: dip
+    f_hz: 1478.0
+    magnitude_db: -30.5
+    q: 34.5
+  - type: peak
+    f_hz: 5056.0
+    magnitude_db: 6.6
+    q: 6.7
+  - type: peak
+    f_hz: 6732.0
+    magnitude_db: 5.5
+    q: 13.0
+  - type: peak
+    f_hz: 4190.0
+    magnitude_db: 5.3
+    q: 9.6
+  - type: peak
+    f_hz: 2591.0
+    magnitude_db: 3.8
+    q: 7.3
+  - type: peak
+    f_hz: 8912.0
+    magnitude_db: 3.5
+    q: 8.2
+  - type: dip
+    f_hz: 3620.0
+    magnitude_db: -3.3
+    q: 19.2
+  - type: peak
+    f_hz: 7729.0
+    magnitude_db: 3.3
+    q: 16.9
+  - type: peak
+    f_hz: 12450.0
+    magnitude_db: 2.7
+    q: 17.6
+  - type: peak
+    f_hz: 779.4
+    magnitude_db: 2.3
+    q: 3.2
+  - type: peak
+    f_hz: 10497.0
+    magnitude_db: 2.1
+    q: 12.5
+  - type: dip
+    f_hz: 8246.0
+    magnitude_db: -2.0
+    q: 40.0
+  - type: peak
+    f_hz: 14230.0
+    magnitude_db: 2.0
+    q: 9.5
+  resonances:
+  - f_hz: 20186.0
+    excess_db: 19.1
+    bandwidth_oct: 0.04
+  - f_hz: 187.5
+    excess_db: 13.4
+    bandwidth_oct: 0.19
+  - f_hz: 479.5
+    excess_db: 12.6
+    bandwidth_oct: 0.13
+  - f_hz: 386.1
+    excess_db: 12.2
+    bandwidth_oct: 0.13
+  - f_hz: 1458.0
+    excess_db: 11.8
+    bandwidth_oct: 0.06
+  - f_hz: 12003.0
+    excess_db: 9.6
+    bandwidth_oct: 0.06
+  - f_hz: 546.0
+    excess_db: 9.6
+    bandwidth_oct: 0.08
+  - f_hz: 10540.0
+    excess_db: 8.3
+    bandwidth_oct: 0.06
+  phase:
+    excess_gd_ms_by_band:
+      B2: 0.39
+      B3: 0.06
+      B4: -0.01
+      B5: 0.02
+    phase_ref: own_peak
+evaluation:
+  goals_sha: 62f3305f1e961ee6
+  band_plan_sha: 53a6304ae6456446
+  alignment_intent_sha: 16af9daf0e80ad74
+  summary: 'M0033 (NullReverse, right): ref -38.0 dB; worst band B3 (xo:X1, Acceptable, n/a); 13 feature(s).'
+  bands:
+  - id: B1
+    name: lf
+    range_hz:
+    - 20.0
+    - 200.0
+    verdict: not_applicable
+    metrics: {}
+    issues:
+    - LF below far-field gate validity; use nearfield/port measurement
+  - id: B2
+    name: woofer_passband
+    range_hz:
+    - 200.0
+    - 1500.0
+    verdict: not_applicable
+    metrics: {}
+  - id: B3
+    name: xo:X1
+    range_hz:
+    - 1500.0
+    - 6000.0
+    verdict: acceptable
+    metrics: {}
+  - id: B4
+    name: tweeter_passband
+    range_hz:
+    - 6000.0
+    - 10000.0
+    verdict: not_applicable
+    metrics: {}
+  - id: B5
+    name: air
+    range_hz:
+    - 10000.0
+    - 20000.0
+    verdict: not_applicable
+    metrics: {}
