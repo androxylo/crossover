@@ -1,0 +1,72 @@
+schema: roomfir.xo_state/1
+id: S0020
+side: right
+title: Series bench coil probe W_LP.L1 = 1.00mH + 0.13mH (1.13mH) with 28.2uF locked
+parent: S0018
+based_on: null
+asymmetry_reason: null
+rationale: 'Diagnostic high-L flank probe on S0018 (keeping W_LP.C1 = 28.2uF locked, tweeter inverted): wire 1.00mH + 0.13mH in series (1.13mH, ~0.65R estimated bench DCR) to verify the high-inductance side of the -40.9 dB @ 1.00 mH valley before winding the final custom low-DCR coil.'
+created: 2026-12-14T04:02:38Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: replaced woofer.W_LP.L1
+  ops:
+  - op: replace_part
+    target: woofer.W_LP.L1
+    part:
+      L: 1.13mH
+      dcr: 0.65R
+  hypothesis: Increasing W_LP.L1 from 1.00mH to 1.13mH with 28.2uF locked moves past the -40.9 dB minimum onto the high-L flank, making the null shallower (~-24 to -30 dB) and confirming 0.93-1.00 mH as the exact minimum.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 28.2uF
+        L1:
+          L: 1.13mH
+          dcr: 0.65R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
