@@ -1,0 +1,73 @@
+schema: roomfir.xo_state/1
+id: S0014
+side: right
+title: Increase T_R1 1.2R->2.0R (soldered) and trim T_R2 4.3R->4.0R to damp 3kHz/6kHz LC ringing
+parent: S0013
+based_on: null
+asymmetry_reason: null
+rationale: 'Two coordinated tweeter resistor changes: solder 2.0R pre-LC resistor (T_R1 1.2R->2.0R) to damp the 3.06 kHz and 6.26 kHz T_HP LC resonance ridges identified in M0025 CSD audit, while trimming post-LC series resistor T_R2 4.3R->4.0R to preserve tweeter passband level. Soldered parts now locked: T_R1=2.0R, T_HP.C1>=10.1uF (Alumen base), T_HP.L1=0.27mH (0.25R), W_LP.C1>=22uF (Audyn base), W_ZOB=4.3R + >=22uF (Jantzen base). Floating/tunable: T_R_SHUNT (8R), W_LP.L1 (bench 1.0mH/0.51R -> final custom hand-wound <=1.0mH low-DCR), plus parallel add-on caps.'
+created: 2026-12-14T01:21:30Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: tweeter.T_R1.R 1.2R -> 2.0R; tweeter.T_R2.R 4.3R -> 4.0R
+  ops:
+  - op: set_value
+    target: tweeter.T_R1.R
+    to: 2.0R
+  - op: set_value
+    target: tweeter.T_R2.R
+    to: 4.0R
+  hypothesis: Raising T_R1 from 1.2R to 2.0R damps the T_HP 3.05 kHz electrical peaking and suppresses 3.06 kHz / 6.26 kHz CSD ringing, while trimming T_R2 4.3R->4.0R keeps tweeter B4/B5 level balanced and maintains deep phase alignment around 1.6 kHz.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 8R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 22uF
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
