@@ -1285,3 +1285,13 @@ object_id: C0011
 summary: 'C0011: M0026 vs M0027 -> Improved'
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T01:37:46Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0012
+summary: 'C0012: M0025 vs M0027 -> NoSignificantChange'
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
