@@ -1,0 +1,7 @@
+id: N0024
+created: 2026-12-14T01:38:47Z
+author: cli
+side: right
+state_id: S0015
+measurement_id: M0027
+text: 'Captured S0015 live summed M0027 (single-variable floating T_R_SHUNT 8R -> 15R on S0014, keeping soldered T_R1=2.0R, T_R2=4.0R, T_HP=10.1uF/0.27mH, W_LP=1.0mH(0.51R)/22uF, W_ZOB=4.3R/22uF; normal polarity, UMIK-1 0 deg cal 7211809.txt at P1): Pass 1 SNR 59.8 dB / 0.25% THD (0 clips), Pass 2 XO detail SNR 68.9 dB (Pass 1/2 RMS 0.69 dB), gated SNR 75.6 dB. Verdict C0011 (S0014 -> S0015): IMPROVED (Medium confidence, 6/6 significant improvements, B2 control residual 0.17 dB ok): B3 +1.02 dB (RMS 2.35 -> 1.92 dB), B4 +1.16 dB (RMS 2.52 -> 1.54 dB), B5 +1.20 dB (RMS 5.56 -> 4.39 dB), f6_high 18511 Hz. Matched champion S0013 (C0012: all bands within 0.13 dB, B2/B3/B5 RMS slightly cleaner, 1600 Hz XO +0.96 dB fuller) while delivering dramatic CSD ringing suppression vs S0013: 5050 Hz -6.8/-5.8 dB cleaner (@1.5/2.0 ms), 6264 Hz -5.5/-6.1 dB cleaner (-20.5 dB @ 2.0 ms, matching naked tweeter), 8000 Hz -5.3/-2.6 dB cleaner, 3059 Hz -0.8/-0.9 dB cleaner, 3500 Hz -2.3 dB cleaner @ 2.0 ms. Holding S0013 as champion until live reverse-polarity null >= 20 dB is confirmed: either flip tweeter polarity now to check S0015 bench null (predicted ~-16 to -18 dB on 1.0mH/0.51R bench coil), or wind the custom low-DCR woofer coil starting around ~0.85 mH and unwind toward ~0.75 mH (~0.25R DCR), which predicts a -39.2 dB null @ 1617 Hz with S0015''s exact 15R shunt and zero parallel add-on caps.'
