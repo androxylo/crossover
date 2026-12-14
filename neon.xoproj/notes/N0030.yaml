@@ -1,0 +1,7 @@
+id: N0030
+created: 2026-12-14T04:03:30Z
+author: cli
+side: right
+state_id: S0020
+measurement_id: M0033
+text: 'Diagnostic high-L flank probe S0020 (W_LP.L1 = 1.00 + 0.13 = 1.13 mH series, ~0.65R bench DCR, W_LP.C1 = 28.2 uF locked, tweeter inverted): Pass 1 SNR 59.4 dB / 0.25% THD, Pass 2 SNR 68.2 dB (0.39 dB RMS), gated SNR 72.9 dB. PERFECT SYMMETRIC BRACKET CONFIRMED: live null climbed back shallower on the high-L side to -61.56 dB raw (-25.71 dB rel sum) @ 1482 Hz on 4.5 ms gate (digest feature -30.5 dB, Q=34.5) and -64.64 dB raw (-28.83 dB rel sum) @ 1484 Hz on 6.5 ms gate! Complete 3-point live bracket at 28.2 uF locked: 0.85 mH -> -26.5 dB | 1.00 mH -> -40.9 dB [EXACT MINIMUM] | 1.13 mH -> -28.8 dB. Ready to wind final low-DCR woofer coil: wind to ~1.00 mH on LC meter, clip in, and unwind a few turns toward ~0.95 mH (at ~0.25-0.35R DCR) to lock the -40+ dB null, then flip tweeter to normal polarity and promote to Champion.'
