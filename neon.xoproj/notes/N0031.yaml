@@ -1,0 +1,7 @@
+id: N0031
+created: 2026-12-14T04:13:02Z
+author: cli
+side: right
+state_id: S0018
+measurement_id: M0034
+text: 'S0018 PROMOTED TO RIGHT-SIDE CHAMPION! Captured clean full two-pass live summed M0034 (normal polarity, W_LP = 1.00mH(0.51R) / 28.2uF [22uF Audyn + 6.2uF], W_ZOB = 4.3R + 22uF Jantzen; T_R1 = 2.0R soldered, T_HP = 10.1uF Alumen / 0.27mH(0.25R), T_R2 = 4.0R, T_R_SHUNT = 15R; UMIK-1 0 deg cal 7211809.txt at P1): Pass 1 SNR 59.4 dB / 0.26% THD, Pass 2 XO detail SNR 68.7 dB (0.64 dB RMS), gated SNR 72.6 dB. OFFICIAL xo null (M0031 vs M0034) = -39.6 dB @ 1525.0 Hz (shape=deep_narrow, equiv phase error = 1.2 deg, meets_target=TRUE — nearly 20 dB deeper than target and 17.8 dB deeper than prior champion S0013!). Bandwidth extended to f6_high = 18,780 Hz; B2 dev_rms = 1.61 dB, B3 = -0.95 dB, B4 = -1.62 dB; 6.26-8 kHz CSD decay cleaner than S0013 (-3.4 to -7.0 dB @ 1.5 ms, -2.3 to -3.8 dB @ 2.0 ms). Ready for custom hand-wound low-DCR woofer coil (~0.95-0.98 mH) next.'
