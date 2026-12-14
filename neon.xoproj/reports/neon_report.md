@@ -46,11 +46,11 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 
 ## Project Overview
 
-**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (15 states, 27 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0015"); champion L=None R=Some("S0013").
+**Summary:** Project 'Neon (Tang Band W6-2313 Coaxial)' (15 states, 28 measurements, 24 stale digests); active L=Some("S0001") R=Some("S0015"); champion L=None R=Some("S0013").
 
 - **Project slug:** `neon`
 - **Focus side / state:** `right` / `S0015` (Swap floating tweeter L-pad shunt T_R_SHUNT from 8R to 15R)
-- **States:** 15 | **Measurements:** 27 | **Stale digests:** 24
+- **States:** 15 | **Measurements:** 28 | **Stale digests:** 24
 - **Measurement mic:** Dayton Audio iMM-6
 - **Target crossovers:** `X1` (woofer ↔ tweeter @ 3000 Hz, min null 20 dB)
 - **Drivers:**
@@ -265,10 +265,12 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 - **Hypothesis:** Raising T_R_SHUNT from 8R to 15R lifts tweeter B3/B4/B5 by ~+1.2-1.3 dB (restoring B4 back to S0013 level ~-1.3 dB and improving B3 mean) while preserving the damped T_HP response (+0.60 dB electrical peaking vs S0013 +1.09 dB) and clean CSD decay.
 - **Measurements:**
   - `M0027` (`Summed`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 68.9 dB), gated SNR 75.6 dB
+  - `M0028` (`NullReverse`, ways `[woofer, tweeter]`, pos `P1`) — cal=`7211809.txt`, 2-pass XO 750–12000 Hz (SNR 68.4 dB), gated SNR 75.8 dB, null -18.6 dB @ 1575 Hz
 - **Verdict (`C0011` vs `S0014`):** `Improved` (Medium) — M0026 (S0014) -&gt; M0027 (S0015) \[Summed, P1\]: verdict=Improved, confidence=Medium; 6 significant delta(s), 0 anomaly(ies).
 - **Verdict (`C0012` vs `S0013`):** `NoSignificantChange` (Medium) — M0025 (S0013) -&gt; M0027 (S0015) \[Summed, P1\]: verdict=NoSignificantChange, confidence=Medium; 0 significant delta(s), 0 anomaly(ies).
 - **Bench notes & impressions:**
   - `N0024` (2026-12-14): Captured S0015 live summed M0027 (single-variable floating T_R_SHUNT 8R -&gt; 15R on S0014, keeping soldered T_R1=2.0R, T_R2=4.0R, T_HP=10.1uF/0.27mH, W_LP=1.0mH(0.51R)/22uF, W_ZOB=4.3R/22uF; normal polarity, UMIK-1 0 deg cal 7211809.txt at P1): Pass 1 SNR 59.8 dB / 0.25% THD (0 clips), Pass 2 XO detail SNR 68.9 dB (Pass 1/2 RMS 0.69 dB), gated SNR 75.6 dB. Verdict C0011 (S0014 -&gt; S0015): IMPROVED (Medium confidence, 6/6 significant improvements, B2 control residual 0.17 dB ok): B3 +1.02 dB (RMS 2.35 -&gt; 1.92 dB), B4 +1.16 dB (RMS 2.52 -&gt; 1.54 dB), B5 +1.20 dB (RMS 5.56 -&gt; 4.39 dB), f6_high 18511 Hz. Matched champion S0013 (C0012: all bands within 0.13 dB, B2/B3/B5 RMS slightly cleaner, 1600 Hz XO +0.96 dB fuller) while delivering dramatic CSD ringing suppression vs S0013: 5050 Hz -6.8/-5.8 dB cleaner (@1.5/2.0 ms), 6264 Hz -5.5/-6.1 dB cleaner (-20.5 dB @ 2.0 ms, matching naked tweeter), 8000 Hz -5.3/-2.6 dB cleaner, 3059 Hz -0.8/-0.9 dB cleaner, 3500 Hz -2.3 dB cleaner @ 2.0 ms. Holding S0013 as champion until live reverse-polarity null &gt;= 20 dB is confirmed: either flip tweeter polarity now to check S0015 bench null (predicted ~-16 to -18 dB on 1.0mH/0.51R bench coil), or wind the custom low-DCR woofer coil starting around ~0.85 mH and unwind toward ~0.75 mH (~0.25R DCR), which predicts a -39.2 dB null @ 1617 Hz with S0015's exact 15R shunt and zero parallel add-on caps.
+  - `N0025` (2026-12-14): Captured S0015 live reverse-polarity null M0028 (tweeter inverted, bench 1.0mH/0.51R coil, T_R1=2.0R, T_R2=4.0R, T_R_SHUNT=15R): Pass 1 SNR 58.8 dB / 0.26% THD, Pass 2 XO detail SNR 68.4 dB (Pass 1/2 RMS 0.57 dB), gated SNR 75.8 dB. Official xo null (M0028 vs M0027) = -18.6 dB @ 1575.0 Hz (shape=deep_narrow, equiv phase error 13.4 deg, meets_target=false — only 1.4 dB shy of -20 dB target on the high-DCR 1.0mH bench coil, matching prediction within 0.4 dB!). Jointly anchoring the phase model to BOTH live null pairs (S0013 -21.8 dB @ 1613 Hz and S0015 -18.6 dB @ 1575 Hz) nails the exact custom hand-wound woofer coil target (keeping ALL soldered caps 100% pure solo — do NOT parallel onto 10.1uF Alumen as it re-introduces T_HP peaking): start winding low-DCR (~0.25R) W_LP.L1 at 0.90 mH (predicts ~-25 dB null immediately) and unwind in ~0.05 mH steps toward 0.78-0.85 mH to hit the -28 to -39 dB null sweet spot @ ~1600 Hz (Z_min ~3.00 Ohm). Optional final floating T_R_SHUNT trim 15R -&gt; 18-22R after low-DCR coil raises woofer B2 by ~+0.8 dB.
 
 ## Driver Characterization & Bench Notes
 
@@ -513,4 +515,7 @@ Woofer (normal): 2nd-order low-pass \[1.0mH (0.51R DCR) series -&gt; 22uF shunt\
 | `2026-12-14T01:37:46Z` | `comparison_created` | right | `C0011` | C0011: M0026 vs M0027 -&gt; Improved |
 | `2026-12-14T01:37:46Z` | `comparison_created` | right | `C0012` | C0012: M0025 vs M0027 -&gt; NoSignificantChange |
 | `2026-12-14T01:38:47Z` | `note_added` | right | `N0024` | added note N0024 |
+| `2026-12-14T01:48:29Z` | `measurement_captured` | right | `M0028` | captured M0028 (right, NullReverse, ways=woofer+tweeter, pos=P1, timing=None, start=20Hz) |
+| `2026-12-14T01:48:29Z` | `digest_computed` | right | `M0028` | computed digest v1 for M0028 |
+| `2026-12-14T01:49:36Z` | `note_added` | right | `N0025` | added note N0025 |
 
