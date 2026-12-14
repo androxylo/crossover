@@ -1,0 +1,34 @@
+schema: roomfir.xo_measurement/1
+id: M0027
+side: right
+state: S0015
+session: SE0002
+taken: 2026-12-14T01:37:35Z
+kind: summed
+active_ways:
+- woofer
+- tweeter
+inactive_handling: disconnected
+effective_polarity:
+  tweeter: normal
+  woofer: normal
+crossover: X1
+position: P1
+drive:
+  sweep_dbfs: -12.0
+timing:
+  reference: none
+gating:
+  window_ms: 4.5
+sweep:
+  start_hz: 20.0
+  end_hz: 20000.0
+  length_s: 2.0
+source:
+  file: raw/b75d938e9f5427dae3651b6cfbb09b05a83a06ce86437bd08cf2c67b1eedcbdc.wav
+  sha256: b75d938e9f5427dae3651b6cfbb09b05a83a06ce86437bd08cf2c67b1eedcbdc
+  original_name: M0027_Summed.wav
+  format: wav
+mic:
+  cal: 7211809.txt
+  angle_deg: 0.0

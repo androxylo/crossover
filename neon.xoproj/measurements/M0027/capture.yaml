@@ -1,0 +1,29 @@
+schema: roomfir.xo_capture/1
+measurement_id: M0027
+started_utc: 2026-12-14T01:37:21Z
+finished_utc: 2026-12-14T01:37:35Z
+dac_device: Speakers (3- Gungnir 2 Unison 384)
+mic_device: Microphone (UMIK-1)
+playback_rate_hz: 48000
+capture_rate_hz: 48000
+sweep_start_hz: 20.0
+sweep_end_hz: 20000.0
+sweep_duration_s: 2.0
+sweep_level_dbfs: -12.0
+playback_gain_db: -3.0
+tweeter_floor_clamped: false
+clipped_samples: 0
+snr_db: 59.78022745716497
+full_recording_file: raw/dc15712761f5a43424d094e0b659aca8013a9fd964e25ee5dcf53c67912cdd9f.wav
+full_recording_sha256: dc15712761f5a43424d094e0b659aca8013a9fd964e25ee5dcf53c67912cdd9f
+xo_detail_start_hz: 750.0
+xo_detail_end_hz: 12000.0
+xo_detail_duration_s: 4.0
+xo_detail_snr_db: 68.90420927761632
+xo_detail_agreement_rms_db: 0.69
+xo_detail_recording_file: raw/5f5887f0cc65b0167ef49e77d14f1af2d5e04619bb4d9c6d3a67edea9e5a2b2d.wav
+xo_detail_recording_sha256: 5f5887f0cc65b0167ef49e77d14f1af2d5e04619bb4d9c6d3a67edea9e5a2b2d
+log:
+- 'pass1(broadband): peak-aligned deconvolution (no timing ref): lag=1506.62 ms, snr=59.8 dB'
+- 'pass2(xo-detail): peak-aligned deconvolution (no timing ref): lag=1516.27 ms, snr=68.9 dB'
+- 'xo-detail splice [750-12000 Hz, 4.0s]: pass2 snr=68.9 dB, pass1-vs-pass2 rms=0.69 dB, align_shift=+0.446 samples'
