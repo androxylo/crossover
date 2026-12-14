@@ -1,0 +1,7 @@
+id: N0027
+created: 2026-12-14T02:09:40Z
+author: cli
+side: right
+state_id: S0017
+measurement_id: M0030
+text: 'Diagnostic L-probe S0017 (W_LP.L1 = 1.0 + 0.15 = 1.15 mH series, ~0.65R bench DCR, tweeter inverted): Pass 1 SNR 59.1 dB / 0.26% THD, Pass 2 SNR 67.7 dB (0.51 dB RMS), gated SNR 74.2 dB. CONFIRMED PREDICTION TO WITHIN 0.8 dB: live null plunged to -62.55 dB raw (-26.72 dB rel sum) @ 1504 Hz on 4.5 ms gate, and -65.88 dB raw (-29.58 dB rel sum) @ 1518 Hz on 6.5 ms gate! 5-point live-calibrated phase model (S0012/S0013/S0015/S0016/S0017, all matched within <=0.8 dB) gives the exact (L, +C_Audyn) tradeoff for easier-to-wind coils: avoid going below 0.85 mH (requires +11 to +17 uF, crashing Z_min to 1.8-2.2 Ohm and adding +2.5-3.4 dB W_LP peaking). Best options: (1) Bench 1.00 mH (0.51R) right now + 4.7 uF on Audyn (26.7 uF) -> pred -36 dB null, Z_min 2.98R; (2) Final 1.00 mH single-15AWG (~0.40R, half the wire) or dual-15AWG (~0.25R) + 3.9-4.7 uF on Audyn -> -39 to -51 dB null, Z_min 2.78-2.88R; (3) Compact 0.90 mH + 6.8 uF on Audyn (28.8 uF) -> -32 to -36 dB null, Z_min 2.58-2.71R; (4) Compact 0.85 mH + 8.2 uF on Audyn (30.2 uF) -> -36 to -40 dB null, Z_min 2.47-2.59R.'
