@@ -1,0 +1,119 @@
+schema: roomfir.xo_comparison/1
+id: C0013
+type: iteration
+side: right
+a:
+  measurement: M0025
+  state: S0013
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+b:
+  measurement: M0034
+  state: S0018
+  digest_version: 1
+  config_sha: 41abb0abf69705e1
+kind: summed
+position: P1
+state_diff:
+  summary: tweeter.T_R1.R 1.2R -> 2.0R; tweeter.T_R2.R 4.3R -> 4.0R; tweeter.T_R_SHUNT.R 8R -> 15R; woofer.W_LP.C1 22uF -> 28.2uF
+  ops:
+  - op: set_value
+    target: tweeter.T_R1.R
+    from: 1.2R
+    to: 2.0R
+  - op: set_value
+    target: tweeter.T_R2.R
+    from: 4.3R
+    to: 4.0R
+  - op: set_value
+    target: tweeter.T_R_SHUNT.R
+    from: 8R
+    to: 15R
+  - op: set_value
+    target: woofer.W_LP.C1
+    from: 22uF
+    to: 28.2uF
+  attribution: multi_change_ambiguous
+normalization:
+  band: ref
+  offset_db: -0.39
+  control_band_residual_db: 0.8
+  threshold_db: 0.38
+  ok: false
+  warning: 'unaffected band ref (ref_band) changed by 0.80 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+verdict: no_significant_change
+confidence: low
+reasons:
+- 'unaffected band ref (ref_band) changed by 0.80 dB (> 0.38 dB): mic moved, level changed, or unexpected circuit effect'
+- 'multi-change state: attribution is ambiguous'
+summary: 'M0025 (S0013) -> M0034 (S0018) [Summed, P1]: verdict=NoSignificantChange, confidence=Low; 0 significant delta(s), 0 anomaly(ies).'
+bands:
+- id: B2
+  metric: dev_rms_db
+  a: 1.7
+  b: 1.61
+  delta: -0.09
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B2
+  metric: level_mean_db
+  a: 0.64
+  b: 0.69
+  delta: 0.05
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: dev_rms_db
+  a: 2.05
+  b: 2.26
+  delta: 0.2
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B3
+  metric: level_mean_db
+  a: -0.74
+  b: -0.95
+  delta: -0.21
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B4
+  metric: dev_rms_db
+  a: 1.65
+  b: 1.91
+  delta: 0.26
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B4
+  metric: level_mean_db
+  a: -1.3
+  b: -1.62
+  delta: -0.32
+  threshold: 0.38
+  significant: false
+  better: false
+- id: B5
+  metric: dev_rms_db
+  a: 4.73
+  b: 4.55
+  delta: -0.18
+  threshold: 0.38
+  significant: false
+  better: true
+- id: B5
+  metric: level_mean_db
+  a: -4.5
+  b: -4.35
+  delta: 0.15
+  threshold: 0.38
+  significant: false
+  better: true
+problems:
+  resolved: []
+  improved: []
+  regressed: []
+  new: []

@@ -1575,3 +1575,13 @@ object_id: M0034
 summary: 'problems updated: new=["P054", "P055", "P056", "P057"] improved=["P036", "P030", "P028"] regressed=["P008", "P049", "P039", "P012", "P006", "P045", "P020", "P010", "P025", "P033", "P048", "P043"] resolved=["P011", "P017", "P029", "P031", "P035", "P052", "P053"]'
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-14T04:12:01Z
+action: comparison_created
+actor: cli
+side: right
+object_id: C0013
+summary: 'C0013: M0025 vs M0034 -> NoSignificantChange'
+roomfir_version: 0.1.0
+roomfir_commit: 1f867f4ce8aa-dirty
