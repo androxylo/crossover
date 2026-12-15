@@ -1635,3 +1635,13 @@ object_id: S0021
 summary: 'S0021 (right) from S0018: woofer.W_LP.C1: 28.2uF -> 28.42uF, part none -> Audyn 22uF + 6.2uF + Audyn 0.22uF bypass'
 roomfir_version: 0.2.0
 roomfir_commit: 07b83b52000f-dirty
+
+---
+timestamp: 2026-12-15T00:59:02Z
+action: state_promoted
+actor: cli
+side: right
+object_id: S0021
+summary: champion_state[right] = S0021
+roomfir_version: 0.2.0
+roomfir_commit: 07b83b52000f-dirty
