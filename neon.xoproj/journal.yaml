@@ -1655,3 +1655,13 @@ object_id: N0033
 summary: added note N0033
 roomfir_version: 0.2.0
 roomfir_commit: 07b83b52000f-dirty
+
+---
+timestamp: 2026-12-15T00:59:04Z
+action: report_generated
+actor: cli
+side: right
+object_id: S0021
+summary: generated report neon_right_report.md (4 chart(s))
+roomfir_version: 0.2.0
+roomfir_commit: 07b83b52000f-dirty
