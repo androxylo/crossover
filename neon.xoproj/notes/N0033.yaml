@@ -1,0 +1,6 @@
+id: N0033
+created: 2026-12-15T00:59:03Z
+author: cli
+side: right
+state_id: S0021
+text: 'S0021 (W_LP.C1 = 22uF Audyn + 6.2uF + 0.22uF Audyn bypass = 28.42uF) measured in-room at listening seat (90 deg vertical UMIK-1, 30 Hz - 20 kHz) for RoomFIR 8fS calibration: Right speaker converged to 0.47 dB RMS (+/-0.4 dB across 400 Hz - 16 kHz), XO excess GD linearized 0.53 ms -> 0.035 ms, pre-EQ L/R midband matched to 0.07 dB.'
