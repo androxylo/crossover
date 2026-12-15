@@ -1625,3 +1625,13 @@ object_id: N0032
 summary: added note N0032
 roomfir_version: 0.1.0
 roomfir_commit: 1f867f4ce8aa-dirty
+
+---
+timestamp: 2026-12-15T00:58:47Z
+action: state_created
+actor: cli
+side: right
+object_id: S0021
+summary: 'S0021 (right) from S0018: woofer.W_LP.C1: 28.2uF -> 28.42uF, part none -> Audyn 22uF + 6.2uF + Audyn 0.22uF bypass'
+roomfir_version: 0.2.0
+roomfir_commit: 07b83b52000f-dirty

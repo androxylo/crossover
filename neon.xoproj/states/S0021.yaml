@@ -1,0 +1,75 @@
+schema: roomfir.xo_state/1
+id: S0021
+side: right
+title: Add 0.22uF Audyn bypass cap onto W_LP.C1 (22 + 6.2 + 0.22 = 28.42uF)
+parent: S0018
+based_on: null
+asymmetry_reason: null
+rationale: Added small high-quality 0.22uF Audyn bypass capacitor in parallel across the 28.2uF bulk woofer shunt cap (22uF Audyn + 6.2uF) to help the bulk cap discharge faster. This exact state was installed during the 2026-12-14 RoomFIR 8fS FIR room-correction sweeps.
+created: 2026-12-15T00:58:47Z
+author: cli
+tags:
+- baseline
+- rudimentary
+change:
+  summary: 'woofer.W_LP.C1: 28.2uF -> 28.42uF, part none -> Audyn 22uF + 6.2uF + Audyn 0.22uF bypass'
+  ops:
+  - op: replace_part
+    target: woofer.W_LP.C1
+    part:
+      C: 28.42uF
+      part: Audyn 22uF + 6.2uF + Audyn 0.22uF bypass
+      note: Added high-quality 0.22uF Audyn bypass cap across 28.2uF bulk (22uF Audyn + 6.2uF) to help bulk cap discharge faster; active during 2026-12-14 RoomFIR 8fS calibration
+  hypothesis: Negligible bulk capacitance shift (+0.78%, 28.2uF -> 28.42uF) preserves S0018 -39.6 dB null alignment while improving high-frequency shunt discharge behavior.
+kind: passive
+ways:
+  tweeter:
+    driver: tweeter
+    polarity: normal
+    network:
+    - block: series_resistor
+      id: T_R1
+      parts:
+        R:
+          R: 2.0R
+    - block: highpass
+      id: T_HP
+      order: 2
+      parts:
+        C1:
+          C: 10.1uF
+        L1:
+          L: 0.27mH
+          dcr: 0.25R
+    - block: series_resistor
+      id: T_R2
+      parts:
+        R:
+          R: 4.0R
+    - block: shunt_resistor
+      id: T_R_SHUNT
+      parts:
+        R:
+          R: 15R
+  woofer:
+    driver: woofer
+    polarity: normal
+    network:
+    - block: lowpass
+      id: W_LP
+      order: 2
+      parts:
+        C1:
+          C: 28.42uF
+          part: Audyn 22uF + 6.2uF + Audyn 0.22uF bypass
+          note: Added high-quality 0.22uF Audyn bypass cap across 28.2uF bulk (22uF Audyn + 6.2uF) to help bulk cap discharge faster; active during 2026-12-14 RoomFIR 8fS calibration
+        L1:
+          L: 1.0mH
+          dcr: 0.51R
+    - block: zobel
+      id: W_ZOB
+      parts:
+        C:
+          C: 22uF
+        R:
+          R: 4.3R
